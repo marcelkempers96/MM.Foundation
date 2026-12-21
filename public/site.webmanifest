@@ -8,8 +8,8 @@
   "theme_color": "#0A5EB5",
   "icons": [
     {
-      "src": "/MiMaji-Foundation-Logo-512x512.png",
-      "sizes": "512x512",
+      "src": "/mimaji-logo.png",
+      "sizes": "1544x1018",
       "type": "image/png",
       "purpose": "any"
     }
