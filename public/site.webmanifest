@@ -1,17 +1,22 @@
 {
   "name": "MiMaji Foundation",
   "short_name": "MiMaji",
-  "description": "Clean water access for every community in East Africa.",
+  "description": "Clean water access for every community in East Africa. Water quality testing, community education, and the MajiMap data platform.",
   "start_url": "/",
-  "display": "browser",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#ffffff",
   "theme_color": "#0A5EB5",
+  "categories": ["nonprofit", "water", "education"],
+  "lang": "en",
+  "dir": "ltr",
   "icons": [
     {
       "src": "/MiMaji-Foundation-Logo-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }

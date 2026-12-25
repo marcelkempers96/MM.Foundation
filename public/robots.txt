@@ -1,11 +1,7 @@
-# MiMaji Foundation robots.txt
-# https://mimaji.org
-
 User-agent: *
 Allow: /
-Disallow: /.well-known/
+Crawl-delay: 1
 
-# Well-behaved crawlers welcome
 User-agent: Googlebot
 Allow: /
 
@@ -15,5 +11,10 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# Sitemap
+User-agent: Yandex
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
 Sitemap: https://mimaji.org/sitemap-index.xml

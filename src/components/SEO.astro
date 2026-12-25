@@ -5,7 +5,10 @@ interface Props {
   canonical?: string;
   ogImage?: string;
   type?: string;
+  keywords?: string;
 }
+
+const defaultKeywords = "clean water Africa, water crisis, water NGO Kenya, safe water access, East Africa water, MiMaji Foundation, water charity, water sanitation hygiene, WASH, water for all, clean water initiative, Nairobi water, Kenya water access, water efficiency Africa, water stress East Africa, irrigation Africa, crop water productivity, urban water management, water infrastructure failure, SDG 6 Africa, water inequality Nairobi, MajiMap";
 
 const {
   title,
@@ -13,6 +16,7 @@ const {
   canonical = Astro.url.href,
   ogImage = '/MiMaji-Foundation-Logo-512x512.png',
   type = 'website',
+  keywords = defaultKeywords,
 } = Astro.props;
 
 const siteName = 'MiMaji Foundation';
@@ -25,7 +29,7 @@ const fullTitle = title === 'Home'
 <title>{fullTitle}</title>
 <meta name="title" content={fullTitle} />
 <meta name="description" content={description} />
-<meta name="keywords" content="clean water Africa, water crisis, water NGO Kenya, safe water access, East Africa water, MiMaji Foundation, water charity, water sanitation hygiene, WASH, water for all, clean water initiative, Nairobi water, Kenya water access, water efficiency Africa, water stress East Africa, irrigation Africa, crop water productivity, urban water management, water infrastructure failure, SDG 6 Africa, water inequality Nairobi, MajiMap" />
+<meta name="keywords" content={keywords} />
 <meta name="author" content="MiMaji Foundation" />
 <meta name="publisher" content="MiMaji Foundation" />
 <meta name="copyright" content="MiMaji Foundation" />
@@ -45,6 +49,8 @@ const fullTitle = title === 'Home'
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
 <meta property="og:image:alt" content="MiMaji Foundation logo" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
 <meta property="og:site_name" content={siteName} />
 <meta property="og:locale" content="en_KE" />
 

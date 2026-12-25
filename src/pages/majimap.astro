@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="MajiMap"
   description="MajiMap is a public water data platform mapping pricing, quality, and access across Nairobi. Making water inequality visible and actionable."
+  keywords="MajiMap, water price map Nairobi, water quality data Kenya, water transparency platform, water inequality map"
 >
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
@@ -239,6 +240,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/take-action/" class="btn btn-outline">Support Our Work</a>
     </div>
   </section>
+
+  <!-- DataCatalog JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "DataCatalog",
+    "name": "MajiMap",
+    "url": "https://mimaji.org/majimap/",
+    "description": "Public water data platform mapping pricing, quality, and access across Nairobi.",
+    "creator": {"@id": "https://mimaji.org/#organization"},
+    "license": "https://mimaji.org/terms/",
+    "spatialCoverage": {"@type": "Place", "name": "Nairobi, Kenya"}
+  })} />
 </BaseLayout>
 
 <style>

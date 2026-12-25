@@ -28,6 +28,20 @@ const categoryLabels: Record<string, string> = {
   ogImage={story.data.image}
   type="article"
 >
+  <!-- Article JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": story.data.title,
+    "description": story.data.description,
+    "image": story.data.image ? new URL(story.data.image, 'https://mimaji.org').href : undefined,
+    "datePublished": story.data.date.toISOString(),
+    "dateModified": story.data.date.toISOString(),
+    "author": {"@type": "Organization", "name": "MiMaji Foundation", "url": "https://mimaji.org"},
+    "publisher": {"@id": "https://mimaji.org/#organization"},
+    "mainEntityOfPage": {"@type": "WebPage", "@id": `https://mimaji.org/stories/${story.id.replace(/\.md$/, '')}/`}
+  })} />
+
   <section class="page-hero">
     <div class="hero-badge">{categoryLabels[story.data.category]}</div>
     <h1>{story.data.title}</h1>

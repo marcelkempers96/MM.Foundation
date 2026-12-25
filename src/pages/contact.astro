@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="Contact"
   description="Get in touch with MiMaji Foundation. Partner with us, volunteer, or learn more about our clean water programs across East Africa. Based in Nairobi, Kenya."
+  keywords="contact MiMaji Foundation, water NGO contact Kenya, WhatsApp water charity"
 >
   <section class="page-hero">
     <div class="hero-badge">Reach Out</div>
@@ -84,6 +85,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
   </section>
+
+  <!-- ContactPage JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact MiMaji Foundation",
+    "url": "https://mimaji.org/contact/",
+    "mainEntity": {
+      "@type": "NGO",
+      "name": "MiMaji Foundation",
+      "email": "foundation@mimaji.org",
+      "telephone": "+254-758-434-076",
+      "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"}
+    }
+  })} />
 </BaseLayout>
 
 <style>

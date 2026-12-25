@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="About"
   description="Learn about MiMaji Foundation's mission to provide clean, safe water access to communities across East Africa. Founded in 2025, we combine technology and community partnerships."
+  keywords="MiMaji Foundation story, water charity Kenya, non-profit water access, water NGO East Africa, Nairobi water foundation"
 >
   <section class="page-hero">
     <div class="hero-badge">Our Story</div>
@@ -149,6 +150,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/programs/" class="btn btn-outline">View Programs</a>
     </div>
   </section>
+
+  <!-- NGO JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "MiMaji Foundation",
+    "url": "https://mimaji.org/about/",
+    "foundingDate": "2025",
+    "foundingLocation": {"@type": "Place", "name": "Nairobi, Kenya"},
+    "nonprofitStatus": "Nonprofit501c3",
+    "mission": "Bringing clean, safe, transparent water access to every community in East Africa through water quality testing, community education, and the MajiMap public data platform."
+  })} />
 </BaseLayout>
 
 <style>

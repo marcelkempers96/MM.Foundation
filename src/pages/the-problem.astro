@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="The Water Crisis"
   description="400 million people in Sub-Saharan Africa lack safe water. The crisis across East Africa: health, gender, prices, infrastructure, and water efficiency."
+  keywords="water crisis Africa, water scarcity Kenya, water inequality Nairobi, Kibera water prices, Sub-Saharan Africa water, waterborne disease Africa"
 >
   <section class="page-hero">
     <div class="hero-badge">Understanding the Crisis</div>
@@ -233,6 +234,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/majimap/" class="btn btn-outline">Explore MajiMap</a>
     </div>
   </section>
+
+  <!-- FAQ JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many people in Africa lack clean water?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Over 400 million people in Sub-Saharan Africa lack access to safe drinking water, the lowest access rate of any global region."}
+      },
+      {
+        "@type": "Question",
+        "name": "Why is water more expensive in Nairobi's informal settlements?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Residents in areas like Kibera pay up to 10 times more per litre than those in wealthier neighbourhoods because they depend on unregulated informal vendors who fill the gap left by insufficient municipal infrastructure."}
+      },
+      {
+        "@type": "Question",
+        "name": "What causes waterborne disease in East Africa?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Contaminated, untested water from informal sources causes cholera, typhoid, and diarrhoeal diseases, disproportionately affecting children under five."}
+      },
+      {
+        "@type": "Question",
+        "name": "How much water infrastructure in Africa fails?",
+        "acceptedAnswer": {"@type": "Answer", "text": "50% of rural water points in Sub-Saharan Africa become non-functional within 5 years of installation, according to the Rural Water Supply Network (RWSN, 2021)."}
+      }
+    ]
+  })} />
 </BaseLayout>
 
 <style>

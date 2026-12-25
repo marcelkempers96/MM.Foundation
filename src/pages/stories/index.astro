@@ -81,6 +81,16 @@ const categoryColors: Record<string, string> = {
       <a href="/resources/" class="btn btn-outline">View Resources</a>
     </div>
   </section>
+
+  <!-- CollectionPage JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "MiMaji Foundation Stories",
+    "url": "https://mimaji.org/stories/",
+    "description": "News, impact stories, and water crisis explainers from MiMaji Foundation.",
+    "isPartOf": {"@id": "https://mimaji.org/#website"}
+  })} />
 </BaseLayout>
 
 <style>

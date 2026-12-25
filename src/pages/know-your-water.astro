@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="Know Your Water"
   description="Scan a QR code on your MiMaji water bottle to instantly see the source, quality results, treatment, and delivery date. Water transparency for every household."
+  keywords="water QR code, know your water, water source verification, water quality check Kenya, MiMaji water bottle"
   ogImage="/mimaji-water-bottle-with-qr-code-label.png"
 >
   <section class="page-hero">
@@ -226,6 +227,42 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/majimap/" class="btn btn-outline">Explore MajiMap</a>
     </div>
   </section>
+
+  <!-- FAQ JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the MiMaji QR code work?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Every MiMaji water bottle carries a unique QR code. Scan it with your phone camera to instantly see the water source, treatment process, quality test results, and delivery date."}
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need an app to scan MiMaji water?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No. The QR code opens directly in your phone's browser. No app download required."}
+      },
+      {
+        "@type": "Question",
+        "name": "What information does a MiMaji QR code show?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Source location, treatment method, TDS and microbiological test results, batch date, delivery rider verification, and an issue reporting link."}
+      }
+    ]
+  })} />
+
+  <!-- HowTo JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to verify your water quality with MiMaji",
+    "description": "Scan a QR code on your MiMaji water bottle to verify source, treatment, and quality.",
+    "step": [
+      {"@type": "HowToStep", "name": "Find the QR code", "text": "Look for the QR code label on the side of your MiMaji water bottle."},
+      {"@type": "HowToStep", "name": "Scan with your phone", "text": "Open your phone's camera and point it at the QR code. No app needed."},
+      {"@type": "HowToStep", "name": "View your water's details", "text": "See the source, treatment, quality test results, and delivery date instantly in your browser."}
+    ]
+  })} />
 </BaseLayout>
 
 <style>
