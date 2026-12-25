@@ -38,6 +38,7 @@ const pageKeywords = story.data.tags
   description={story.data.description}
   ogImage={story.data.image}
   type="article"
+  keywords={pageKeywords}
 >
   <!-- Article JSON-LD -->
   <script type="application/ld+json" set:html={JSON.stringify({
