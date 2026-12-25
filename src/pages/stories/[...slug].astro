@@ -3,14 +3,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const stories = await getCollection('stories');
-  return stories.map(story => ({
+  const stories = (await getCollection('stories'))
+    .filter(s => !s.data.draft)
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  return stories.map((story, i) => ({
     params: { slug: story.id.replace(/\.md$/, '') },
-    props: { story },
+    props: {
+      story,
+      prevStory: i > 0 ? { title: stories[i - 1].data.title, slug: stories[i - 1].id.replace(/\.md$/, '') } : null,
+      nextStory: i < stories.length - 1 ? { title: stories[i + 1].data.title, slug: stories[i + 1].id.replace(/\.md$/, '') } : null,
+    },
   }));
 }
 
-const { story } = Astro.props;
+const { story, prevStory, nextStory } = Astro.props;
 const { Content } = await render(story);
 
 const categoryLabels: Record<string, string> = {
@@ -20,6 +27,10 @@ const categoryLabels: Record<string, string> = {
   news: 'News',
   explainer: 'Explainer',
 };
+
+const pageKeywords = story.data.tags
+  ? story.data.tags.join(', ') + ', MiMaji Foundation, water access East Africa'
+  : undefined;
 ---
 
 <BaseLayout
@@ -36,10 +47,25 @@ const categoryLabels: Record<string, string> = {
     "description": story.data.description,
     "image": story.data.image ? new URL(story.data.image, 'https://mimaji.org').href : undefined,
     "datePublished": story.data.date.toISOString(),
-    "dateModified": story.data.date.toISOString(),
+    "dateModified": (story.data.lastmod || story.data.date).toISOString(),
     "author": {"@type": "Organization", "name": "MiMaji Foundation", "url": "https://mimaji.org"},
     "publisher": {"@id": "https://mimaji.org/#organization"},
-    "mainEntityOfPage": {"@type": "WebPage", "@id": `https://mimaji.org/stories/${story.id.replace(/\.md$/, '')}/`}
+    "mainEntityOfPage": {"@type": "WebPage", "@id": `https://mimaji.org/stories/${story.id.replace(/\.md$/, '')}/`},
+    "keywords": story.data.tags ? story.data.tags.join(', ') : undefined,
+    "articleSection": categoryLabels[story.data.category] || story.data.category,
+    "inLanguage": "en",
+    "isPartOf": {"@id": "https://mimaji.org/#website"}
+  })} />
+
+  <!-- BreadcrumbList JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mimaji.org/"},
+      {"@type": "ListItem", "position": 2, "name": "Stories", "item": "https://mimaji.org/stories/"},
+      {"@type": "ListItem", "position": 3, "name": story.data.title}
+    ]
   })} />
 
   <section class="page-hero">
@@ -63,11 +89,30 @@ const categoryLabels: Record<string, string> = {
             day: 'numeric',
           })}
         </time>
+        {story.data.readingTime && (
+          <>
+            <span class="meta-sep">&bull;</span>
+            <span class="meta-reading">{story.data.readingTime}</span>
+          </>
+        )}
       </div>
 
       {story.data.image && (
         <div class="article-hero-image">
-          <img src={story.data.image} alt={story.data.imageAlt || story.data.title} />
+          <img
+            src={story.data.image}
+            alt={story.data.imageAlt || story.data.title}
+            width={story.data.imageWidth}
+            height={story.data.imageHeight}
+          />
+        </div>
+      )}
+
+      {story.data.tags && (
+        <div class="article-tags">
+          {story.data.tags.map(tag => (
+            <a href={`/stories/tags/${tag.toLowerCase().replace(/\s+/g, '-')}/`} class="tag-pill">{tag}</a>
+          ))}
         </div>
       )}
 
@@ -82,6 +127,23 @@ const categoryLabels: Record<string, string> = {
           <a href="/take-action/" class="share-cta">Get Involved &rarr;</a>
         </div>
       </div>
+
+      {(prevStory || nextStory) && (
+        <nav class="article-nav" aria-label="More stories">
+          {nextStory ? (
+            <a href={`/stories/${nextStory.slug}/`} class="nav-prev">
+              <span class="nav-label">&larr; Older</span>
+              <span class="nav-title">{nextStory.title}</span>
+            </a>
+          ) : <span />}
+          {prevStory ? (
+            <a href={`/stories/${prevStory.slug}/`} class="nav-next">
+              <span class="nav-label">Newer &rarr;</span>
+              <span class="nav-title">{prevStory.title}</span>
+            </a>
+          ) : <span />}
+        </nav>
+      )}
     </div>
   </article>
 </BaseLayout>
@@ -103,11 +165,16 @@ const categoryLabels: Record<string, string> = {
     font-size: 0.85rem;
     color: var(--text-light);
     margin-bottom: 2rem;
+    flex-wrap: wrap;
   }
 
   .meta-author {
     font-weight: 600;
     color: var(--blue-deep);
+  }
+
+  .meta-reading {
+    color: var(--text-light);
   }
 
   .article-hero-image {
@@ -118,8 +185,33 @@ const categoryLabels: Record<string, string> = {
 
   .article-hero-image img {
     width: 100%;
-    aspect-ratio: 16/9;
+    height: auto;
+    max-height: 500px;
     object-fit: cover;
+  }
+
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .tag-pill {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    background: var(--blue-light, #E8F1FB);
+    color: var(--blue, #0A5EB5);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .tag-pill:hover {
+    background: var(--blue, #0A5EB5);
+    color: #fff;
   }
 
   .article-content {
@@ -218,5 +310,54 @@ const categoryLabels: Record<string, string> = {
 
   .share-cta:hover {
     text-decoration: underline;
+  }
+
+  .article-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .article-nav a {
+    text-decoration: none;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border, #e8ecf1);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .article-nav a:hover {
+    border-color: var(--blue, #0A5EB5);
+    box-shadow: 0 4px 12px rgba(10, 94, 181, 0.08);
+  }
+
+  .nav-prev { text-align: left; }
+  .nav-next { text-align: right; }
+
+  .nav-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-light, #5A6C7E);
+    margin-bottom: 0.3rem;
+  }
+
+  .nav-title {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--blue-deep, #062E5A);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 600px) {
+    .article-nav {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
