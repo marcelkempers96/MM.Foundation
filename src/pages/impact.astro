@@ -137,6 +137,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Visit MiMaji Platform</a>
     </div>
   </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "SpecialAnnouncement",
+    "name": "MiMaji Foundation 2026-2027 Impact Targets",
+    "url": "https://mimaji.org/impact/",
+    "datePosted": "2026-01-01",
+    "text": "MiMaji Foundation targets: 10,000 people reached, 50 communities mapped on MajiMap, 50 schools in WASH programme",
+    "category": "https://www.wikidata.org/wiki/Q81068910",
+    "announcementLocation": {"@type": "Place", "name": "Nairobi, Kenya"}
+  })} />
 </BaseLayout>
 
 <style>

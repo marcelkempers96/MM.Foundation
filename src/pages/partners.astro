@@ -105,6 +105,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/programs/" class="btn btn-outline">View Our Programs</a>
     </div>
   </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "JoinAction",
+    "name": "Partner with MiMaji Foundation",
+    "url": "https://mimaji.org/partners/",
+    "agent": {"@id": "https://mimaji.org/#organization"},
+    "object": {"@type": "Organization", "name": "MiMaji Foundation"},
+    "description": "Become a funding, implementation, community, or technology partner for clean water access in East Africa"
+  })} />
 </BaseLayout>
 
 <style>
