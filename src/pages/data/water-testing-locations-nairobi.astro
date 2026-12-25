@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Water Testing Locations in Nairobi"
+  description="Where MiMaji Foundation conducts and plans free water quality testing across Nairobi estates. Find testing locations, water source types, and upcoming events."
+  keywords="water testing Nairobi, free water test Kenya, water quality testing locations, Nairobi estate water testing, MiMaji Foundation testing"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Reference Data</div>
+    <h1>Water Testing Locations in <em>Nairobi</em></h1>
+    <p>Where we test, what we find, and where we're heading next.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-label">Testing Map</div>
+      <div class="section-title">Nairobi Estates: Water Sources and Testing Status</div>
+      <p class="data-intro">MiMaji Foundation conducts free water quality testing events across Nairobi. This table shows the estates we cover, primary water sources, and testing status. For live data, visit <a href="/majimap/">MajiMap</a>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estate / Area</th>
+              <th>Primary Water Source</th>
+              <th>Informal Vendors</th>
+              <th>Testing Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Kibera</td><td>Vendors, boreholes</td><td>High density</td><td>Active</td></tr>
+            <tr><td>Mathare</td><td>Vendors, kiosks</td><td>High density</td><td>Active</td></tr>
+            <tr><td>Kawangware</td><td>Vendors, boreholes</td><td>High density</td><td>Active</td></tr>
+            <tr><td>Mukuru</td><td>Vendors, shallow wells</td><td>High density</td><td>Planned</td></tr>
+            <tr><td>Eastleigh</td><td>NCWSC, vendors</td><td>Medium density</td><td>Active</td></tr>
+            <tr><td>Umoja</td><td>NCWSC, boreholes</td><td>Medium density</td><td>Active</td></tr>
+            <tr><td>Embakasi</td><td>NCWSC, boreholes</td><td>Medium density</td><td>Planned</td></tr>
+            <tr><td>Dandora</td><td>Boreholes, vendors</td><td>High density</td><td>Planned</td></tr>
+            <tr><td>Kayole</td><td>NCWSC, vendors</td><td>Medium density</td><td>Planned</td></tr>
+            <tr><td>Kangemi</td><td>Vendors, boreholes</td><td>High density</td><td>Planned</td></tr>
+            <tr><td>Kilimani</td><td>NCWSC piped</td><td>Low density</td><td>Active</td></tr>
+            <tr><td>Westlands</td><td>NCWSC piped</td><td>Low density</td><td>Reference</td></tr>
+            <tr><td>Karen</td><td>NCWSC piped, boreholes</td><td>Minimal</td><td>Reference</td></tr>
+            <tr><td>Langata</td><td>NCWSC, boreholes</td><td>Low density</td><td>Planned</td></tr>
+            <tr><td>Ruaka / Kiambu border</td><td>Boreholes, tankers</td><td>Medium density</td><td>Planned</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="data-note">Data from MiMaji Foundation field surveys. "Active" means testing events have been conducted. "Planned" means scheduled for upcoming rounds. "Reference" means baseline comparison data collected. For community testing events, visit our <a href="/programs/">programmes page</a> or <a href="/contact/">contact us</a>.</p>
+
+      <div class="data-cta">
+        <a href="/majimap/" class="btn btn-primary">View Live Data on MajiMap &rarr;</a>
+        <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">Order Tested Water &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "MiMaji Foundation Water Testing Locations - Nairobi",
+    "description": "Water quality testing locations and status across 15 Nairobi estates",
+    "url": "https://mimaji.org/data/water-testing-locations-nairobi/",
+    "creator": {"@id": "https://mimaji.org/#organization"},
+    "spatialCoverage": {"@type": "Place", "name": "Nairobi, Kenya"},
+    "temporalCoverage": "2025/2026",
+    "variableMeasured": ["Water Source Type", "Vendor Density", "Testing Status"]
+  })} />
+</BaseLayout>
+
+<style>
+  .data-intro { font-size: 0.95rem; color: var(--text-light); line-height: 1.8; margin-bottom: 2rem; max-width: 720px; }
+  .data-intro a { color: var(--blue); font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin: 2rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  thead { background: var(--blue-deep); color: white; }
+  th { padding: 0.8rem 1rem; text-align: left; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.03em; }
+  td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--text); }
+  tr:hover td { background: var(--blue-light); }
+  .data-note { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; margin: 1.5rem 0 2rem; }
+  .data-note a { color: var(--blue); font-weight: 600; }
+  .data-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+</style>

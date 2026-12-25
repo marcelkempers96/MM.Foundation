@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Water Treatment Methods Compared"
+  description="Compare 8 water treatment methods for Kenyan households: boiling, chlorination, SODIS, ceramic filter, biosand, reverse osmosis, UV, and distillation. Cost, effectiveness, and suitability."
+  keywords="water treatment methods Kenya, water purification comparison, household water treatment, boiling vs chlorination, water filter Kenya, SODIS, reverse osmosis Kenya"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Reference Guide</div>
+    <h1>Water Treatment Methods <em>Compared</em></h1>
+    <p>Eight ways to make water safe. Which one fits your household, budget, and situation.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-label">Comparison Table</div>
+      <div class="section-title">Household Water Treatment Options</div>
+      <p class="data-intro">Not all water treatment is equal. The right method depends on your water source, budget, and what contaminants you need to remove. This table compares the most common methods available in Kenya. For verified, pre-treated water delivered to your door, see the <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">MiMaji platform</a>. To verify any water source, use <a href="/know-your-water/">Know Your Water</a>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Bacteria</th>
+              <th>Viruses</th>
+              <th>Chemicals</th>
+              <th>Cost</th>
+              <th>Ease of Use</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Boiling</strong></td>
+              <td>Excellent</td>
+              <td>Excellent</td>
+              <td>None</td>
+              <td>Low (fuel cost)</td>
+              <td>Very easy</td>
+              <td>Emergency, any household</td>
+            </tr>
+            <tr>
+              <td><strong>Chlorination</strong> (WaterGuard / PUR)</td>
+              <td>Excellent</td>
+              <td>Good</td>
+              <td>None</td>
+              <td>Very low (KES 20-50/month)</td>
+              <td>Easy</td>
+              <td>Daily household use, stored water</td>
+            </tr>
+            <tr>
+              <td><strong>SODIS</strong> (Solar Disinfection)</td>
+              <td>Good</td>
+              <td>Good</td>
+              <td>None</td>
+              <td>Free (sunlight + PET bottle)</td>
+              <td>Easy but slow (6+ hrs)</td>
+              <td>Rural areas with clear water</td>
+            </tr>
+            <tr>
+              <td><strong>Ceramic Filter</strong></td>
+              <td>Excellent</td>
+              <td>Moderate</td>
+              <td>Low</td>
+              <td>Medium (KES 2,000-5,000)</td>
+              <td>Easy</td>
+              <td>Household daily use</td>
+            </tr>
+            <tr>
+              <td><strong>Biosand Filter</strong></td>
+              <td>Good</td>
+              <td>Moderate</td>
+              <td>Low</td>
+              <td>Medium (KES 3,000-8,000)</td>
+              <td>Moderate (needs setup)</td>
+              <td>Household, community scale</td>
+            </tr>
+            <tr>
+              <td><strong>Reverse Osmosis</strong></td>
+              <td>Excellent</td>
+              <td>Excellent</td>
+              <td>Excellent</td>
+              <td>High (KES 15,000-50,000)</td>
+              <td>Moderate (needs plumbing)</td>
+              <td>Urban homes, offices, commercial</td>
+            </tr>
+            <tr>
+              <td><strong>UV Treatment</strong></td>
+              <td>Excellent</td>
+              <td>Excellent</td>
+              <td>None</td>
+              <td>High (KES 10,000-30,000)</td>
+              <td>Easy (needs electricity)</td>
+              <td>Urban homes with power supply</td>
+            </tr>
+            <tr>
+              <td><strong>Distillation</strong></td>
+              <td>Excellent</td>
+              <td>Excellent</td>
+              <td>Excellent</td>
+              <td>Very high (fuel + equipment)</td>
+              <td>Difficult (slow, energy intensive)</td>
+              <td>Lab settings, special applications</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-notes">
+        <h3>Key Notes</h3>
+        <ul>
+          <li><strong>No single method removes everything.</strong> Boiling and UV kill pathogens but don't remove chemical contaminants. RO removes nearly everything but is expensive.</li>
+          <li><strong>Chlorination is the most cost-effective</strong> for daily household use in Kenya. Products like WaterGuard are widely available.</li>
+          <li><strong>SODIS is free</strong> and effective but only works with relatively clear water and requires 6+ hours of direct sunlight.</li>
+          <li><strong>TDS meters don't measure safety.</strong> A low TDS reading does not mean water is safe from bacteria. Test with the <a href="/know-your-water/">MiMaji QR system</a> for verified quality data.</li>
+          <li>For verified, pre-treated water delivery in Nairobi, order from the <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">MiMaji platform</a>.</li>
+        </ul>
+      </div>
+
+      <div class="data-cta">
+        <a href="/programs/" class="btn btn-primary">Our Testing Programmes &rarr;</a>
+        <a href="/know-your-water/" class="btn btn-outline-dark">Know Your Water &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Water Treatment Methods Comparison",
+    "url": "https://mimaji.org/data/water-treatment-methods-comparison/",
+    "description": "Comparison of 8 household water treatment methods for Kenya: effectiveness, cost, ease of use",
+    "numberOfItems": 8,
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Boiling"},
+      {"@type": "ListItem", "position": 2, "name": "Chlorination"},
+      {"@type": "ListItem", "position": 3, "name": "SODIS (Solar Disinfection)"},
+      {"@type": "ListItem", "position": 4, "name": "Ceramic Filter"},
+      {"@type": "ListItem", "position": 5, "name": "Biosand Filter"},
+      {"@type": "ListItem", "position": 6, "name": "Reverse Osmosis"},
+      {"@type": "ListItem", "position": 7, "name": "UV Treatment"},
+      {"@type": "ListItem", "position": 8, "name": "Distillation"}
+    ]
+  })} />
+</BaseLayout>
+
+<style>
+  .data-intro { font-size: 0.95rem; color: var(--text-light); line-height: 1.8; margin-bottom: 2rem; max-width: 720px; }
+  .data-intro a { color: var(--blue); font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin: 2rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  thead { background: var(--blue-deep); color: white; }
+  th { padding: 0.7rem 0.8rem; text-align: left; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.03em; white-space: nowrap; }
+  td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+  tr:hover td { background: var(--blue-light); }
+  .key-notes { margin: 2.5rem 0; padding: 2rem; border-radius: 16px; background: var(--sand); }
+  .key-notes h3 { font-family: var(--serif); font-size: 1.2rem; color: var(--blue-deep); margin-bottom: 1rem; }
+  .key-notes ul { padding-left: 1.2rem; }
+  .key-notes li { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; margin-bottom: 0.5rem; }
+  .key-notes a { color: var(--blue); font-weight: 600; }
+  .data-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+</style>

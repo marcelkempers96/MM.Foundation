@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const faqs = [
+  { q: "What is MiMaji Foundation?", a: "MiMaji Foundation is a non-profit organization headquartered in Nairobi, Kenya, working to bring clean, safe, transparent water access to communities across East Africa. We do this through water quality testing, community WASH education, the MajiMap public data platform, and advocacy for water equity." },
+  { q: "How is MiMaji Foundation different from MiMaji (the platform)?", a: "MiMaji (mimaji.co.ke) is a commercial water delivery technology platform that connects customers to verified water suppliers in Nairobi. MiMaji Foundation (mimaji.org) is the non-profit social impact arm. The Foundation uses the platform's infrastructure to subsidise delivery for underserved communities, and the platform's revenue supports the Foundation's work. They are complementary: the platform is the business, the Foundation is the mission." },
+  { q: "What is MajiMap?", a: "MajiMap is our public water data platform that maps water pricing, quality, and access points across Nairobi. It makes water inequality visible by showing, estate by estate, what people pay for water and what quality they get. Visit it at mimaji.org/majimap." },
+  { q: "How can I donate to MiMaji Foundation?", a: "You can donate via M-Pesa or by contacting us on WhatsApp at +254 758 434 076. Visit mimaji.org/take-action for all options. Every contribution funds water quality testing, community education, and subsidised water delivery." },
+  { q: "Do you operate outside Nairobi?", a: "Currently, our active operations are in Nairobi (Phase 1 pilot). Our regional vision includes expansion to other Kenyan cities and eventually across East Africa (Uganda, Tanzania, Ethiopia, Somalia, Rwanda, Burundi), but we are building proof of impact in Nairobi first before scaling." },
+  { q: "How do I volunteer with MiMaji Foundation?", a: "Contact us at foundation@mimaji.org or via WhatsApp (+254 758 434 076). Volunteer opportunities include water quality testing events, community outreach, data collection for MajiMap, and school WASH programme facilitation." },
+  { q: "What is Know Your Water?", a: "Know Your Water is our QR code verification system. Every MiMaji water bottle carries a unique QR code. Scan it with your phone to see the water source, treatment process, quality test results, and delivery date. No app needed. Learn more at mimaji.org/know-your-water." },
+  { q: "How does water quality testing work?", a: "Our field teams visit Nairobi estates with TDS (Total Dissolved Solids) meters and bacteriological test kits. We test water from boreholes, piped supply, and vendors. Results are shared with households immediately and aggregated into the MajiMap platform. Testing is free." },
+  { q: "What is a TDS meter and what does it measure?", a: "A TDS meter measures Total Dissolved Solids in water (in parts per million). It indicates the total amount of dissolved minerals, salts, and metals. WHO recommends drinking water below 300 ppm (excellent) to 600 ppm (acceptable). Above 1000 ppm is not suitable for drinking. However, TDS alone does not detect bacteria or viruses." },
+  { q: "Is MiMaji Foundation a registered NGO?", a: "MiMaji Foundation is headquartered in Nairobi, Kenya. For registration status and legal details, contact foundation@mimaji.org." },
+  { q: "How is MiMaji Foundation funded?", a: "Through a combination of donations, grants, partnerships, and revenue support from the MiMaji water delivery platform (mimaji.co.ke). We are actively seeking founding partners and grant funding to scale our Phase 1 programmes." },
+  { q: "Can I partner with MiMaji Foundation?", a: "Yes. We work with funding partners, implementation partners, community partners, and technology partners. Visit mimaji.org/partners or contact foundation@mimaji.org to discuss partnership opportunities." },
+  { q: "What is WASH?", a: "WASH stands for Water, Sanitation, and Hygiene. It is a collective term used by the development sector to describe the interconnected issues of water access, sanitation facilities, and hygiene practices. MiMaji Foundation delivers WASH education through community workshops and school programmes." },
+  { q: "How can I get my water tested for free?", a: "Contact us at foundation@mimaji.org or WhatsApp +254 758 434 076 to request a free water quality test in your Nairobi estate. We also host regular community testing events. Visit mimaji.org/programs for details." },
+  { q: "Who is Transitions Lab?", a: "Transitions Lab (transitionslab.org) is a research organization based in Delft, Netherlands. They work on systems thinking for sustainable development transitions. MiMaji Foundation works with Transitions Lab on digital strategy and sustainable development approaches. Their 2026 Energy and Water Transitions report directly connects to our water access work." },
+];
+---
+
+<BaseLayout
+  title="Frequently Asked Questions"
+  description="Answers to common questions about MiMaji Foundation, MajiMap, water quality testing, donations, volunteering, and water access in Nairobi and East Africa."
+  keywords="MiMaji Foundation FAQ, water NGO questions, MajiMap FAQ, water testing Kenya questions, donate water charity Kenya, volunteer water NGO Nairobi"
+>
+  <section class="page-hero">
+    <div class="hero-badge">FAQ</div>
+    <h1>Frequently Asked <em>Questions</em></h1>
+    <p>Everything you need to know about MiMaji Foundation, our programmes, and how to get involved.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="faq-list">
+        {faqs.map((faq, i) => (
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span class="faq-num">{String(i + 1).padStart(2, '0')}</span>
+              {faq.q}
+            </summary>
+            <div class="faq-answer">
+              <p>{faq.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <div class="faq-cta">
+        <h3>Still have questions?</h3>
+        <p>Reach out to us directly.</p>
+        <div class="data-cta">
+          <a href="/contact/" class="btn btn-primary">Contact Us &rarr;</a>
+          <a href="https://wa.me/254758434076" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">WhatsApp &rarr;</a>
+          <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">MiMaji Platform &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  })} />
+</BaseLayout>
+
+<style>
+  .faq-list { max-width: 800px; margin: 3rem auto; }
+  .faq-item { margin-bottom: 1rem; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: all 0.2s; }
+  .faq-item[open] { border-color: var(--blue); box-shadow: 0 4px 20px rgba(10,94,181,0.08); }
+  .faq-question { padding: 1.2rem 1.5rem; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 1rem; font-weight: 600; font-size: 0.95rem; color: var(--blue-deep); }
+  .faq-question::-webkit-details-marker { display: none; }
+  .faq-question::after { content: '+'; margin-left: auto; font-size: 1.2rem; color: var(--blue); font-weight: 300; transition: transform 0.2s; }
+  .faq-item[open] .faq-question::after { content: '-'; }
+  .faq-num { font-family: var(--serif); font-size: 0.85rem; color: var(--blue); opacity: 0.4; min-width: 1.5rem; }
+  .faq-answer { padding: 0 1.5rem 1.2rem 4rem; }
+  .faq-answer p { font-size: 0.9rem; color: var(--text-light); line-height: 1.8; }
+  .faq-cta { text-align: center; margin-top: 3rem; padding: 2.5rem; border-radius: 16px; background: var(--sand); }
+  .faq-cta h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--blue-deep); margin-bottom: 0.5rem; }
+  .faq-cta p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 1.5rem; }
+  .data-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+</style>
