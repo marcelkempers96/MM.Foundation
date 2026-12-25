@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Nairobi Water Prices by Estate (2026 Data)"
+  description="How much does water cost in Nairobi? Estate-by-estate water pricing data showing the 10x gap between informal settlements and connected neighbourhoods. 2026 field survey data."
+  keywords="Nairobi water prices, water cost by estate Nairobi, how much water costs Kenya, water price Kibera, water price Karen, jerrycan price Nairobi, water delivery cost Kenya"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Data</div>
+    <h1>Nairobi Water <em>Prices</em></h1>
+    <p>Estate-by-estate water pricing from MiMaji Foundation field surveys. Updated 2026.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="data-inner">
+      <div class="section-label">Field Survey Data</div>
+      <div class="section-title">What Households Actually Pay</div>
+      <p class="data-intro">Prices are per 20-litre jerrycan from the most common local source. Piped estates show the NCWSC utility rate; informal estates show vendor prices. The gap speaks for itself.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estate</th>
+              <th>Area Type</th>
+              <th>Price per 20L (KES)</th>
+              <th>Primary Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-high"><td>Kibera</td><td>Informal settlement</td><td>20 &ndash; 50</td><td>Vendors, kiosks</td></tr>
+            <tr class="row-high"><td>Mathare</td><td>Informal settlement</td><td>15 &ndash; 40</td><td>Vendors, boda delivery</td></tr>
+            <tr class="row-high"><td>Kawangware</td><td>Informal settlement</td><td>15 &ndash; 35</td><td>Vendors, kiosks</td></tr>
+            <tr class="row-mid"><td>Eastleigh</td><td>Dense urban</td><td>10 &ndash; 30</td><td>Vendors, boreholes</td></tr>
+            <tr class="row-mid"><td>Umoja</td><td>Estate</td><td>10 &ndash; 25</td><td>Mixed (vendors + piped)</td></tr>
+            <tr class="row-low"><td>Kilimani</td><td>Residential (piped)</td><td>5 &ndash; 15</td><td>NCWSC piped supply</td></tr>
+            <tr class="row-low"><td>Westlands</td><td>Residential (piped)</td><td>5 &ndash; 12</td><td>NCWSC piped supply</td></tr>
+            <tr class="row-low"><td>Karen</td><td>Residential (piped)</td><td>3 &ndash; 8</td><td>NCWSC piped supply</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="data-callout">
+        <h3>The 10x gap</h3>
+        <p>A household in Kibera can pay up to <strong>KES 50</strong> for 20 litres. A household in Karen pays as little as <strong>KES 3</strong> for the same volume. That is more than a 10x difference for water of often lower quality.</p>
+        <p>This is the inequality <a href="/majimap/">MajiMap</a> makes visible. For the full crisis context, read <a href="/the-problem/">The Water Crisis</a>.</p>
+      </div>
+
+      <div class="data-note">
+        <p><strong>Methodology:</strong> Data collected by MiMaji Foundation field teams through estate-level price surveys in Nairobi, 2025&ndash;2026. Prices reflect the most common purchase point per estate. Vendor prices fluctuate with season, demand, and supply disruption.</p>
+        <p><strong>Live data:</strong> For interactive, up-to-date pricing and quality data, see <a href="/majimap/">MajiMap</a>.</p>
+        <p><strong>Order verified water:</strong> <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">MiMaji.co.ke</a> delivers quality-tested water at transparent pricing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">Want This Data for Your Research?</div>
+    <p>We share our pricing data openly. <a href="/contact/" style="color:#fff;font-weight:600;">Contact us</a> for raw datasets or partnership enquiries.</p>
+    <div class="cta-buttons">
+      <a href="/majimap/" class="btn btn-white">Explore MajiMap &rarr;</a>
+      <a href="/contact/" class="btn btn-outline">Contact Us</a>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Nairobi Water Prices by Estate (2026)",
+    "description": "Estate-by-estate water pricing data for Nairobi, Kenya. Collected by MiMaji Foundation field surveys, showing vendor vs piped pricing inequality across income levels.",
+    "url": "https://mimaji.org/data/nairobi-water-prices/",
+    "creator": {"@id": "https://mimaji.org/#organization"},
+    "license": "https://mimaji.org/terms/",
+    "temporalCoverage": "2025/2026",
+    "spatialCoverage": {"@type": "Place", "name": "Nairobi, Kenya"},
+    "variableMeasured": [
+      {"@type": "PropertyValue", "name": "Water Price (KES per 20L)", "unitText": "KES"},
+      {"@type": "PropertyValue", "name": "Estate/Neighbourhood"},
+      {"@type": "PropertyValue", "name": "Water Source Type"}
+    ],
+    "distribution": {
+      "@type": "DataDownload",
+      "contentUrl": "https://mimaji.org/data/nairobi-water-prices/",
+      "encodingFormat": "text/html"
+    }
+  })} />
+</BaseLayout>
+
+<style>
+  .data-inner { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; }
+  .data-intro { font-size: 1rem; color: #5A6C7E; line-height: 1.8; margin-bottom: 3rem; max-width: 700px; }
+  .table-wrap { overflow-x: auto; margin-bottom: 3rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th { text-align: left; padding: 1rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #5A6C7E; border-bottom: 2px solid #062E5A; font-weight: 600; }
+  td { padding: 0.9rem 1rem; border-bottom: 1px solid #e8ecf1; color: #2C3E50; }
+  .row-high td { background: rgba(220, 53, 69, 0.04); }
+  .row-high td:nth-child(3) { color: #dc3545; font-weight: 700; }
+  .row-mid td { background: rgba(244, 169, 48, 0.04); }
+  .row-mid td:nth-child(3) { color: #F4A930; font-weight: 700; }
+  .row-low td { background: rgba(26, 158, 143, 0.04); }
+  .row-low td:nth-child(3) { color: #1A9E8F; font-weight: 700; }
+  .data-callout { background: linear-gradient(135deg, #062E5A, #0A5EB5); border-radius: 16px; padding: 2.5rem; color: #fff; margin-bottom: 2rem; }
+  .data-callout h3 { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.5rem; color: #F4A930; margin-bottom: 0.8rem; }
+  .data-callout p { font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.85); margin-bottom: 0.8rem; }
+  .data-callout a { color: #F4A930; font-weight: 600; }
+  .data-callout strong { color: #fff; }
+  .data-note { font-size: 0.85rem; color: #5A6C7E; line-height: 1.7; border-left: 3px solid #e8ecf1; padding-left: 1.5rem; }
+  .data-note p { margin-bottom: 0.6rem; }
+  .data-note a { color: #0A5EB5; font-weight: 600; }
+  @media (max-width: 600px) { th, td { padding: 0.6rem 0.5rem; font-size: 0.82rem; } }
+</style>

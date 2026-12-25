@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Water Crisis Statistics: Africa & East Africa (2026)"
+  description="Key statistics on the water crisis in Sub-Saharan Africa and East Africa. 400M without safe water, 297K child deaths, 50% infrastructure failure. All sourced from WHO, UNICEF, World Bank, and FAO."
+  keywords="water crisis statistics Africa, water scarcity facts, clean water statistics Kenya, waterborne disease deaths Africa, water infrastructure failure rate, SDG 6 statistics, water access data East Africa"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Reference Data</div>
+    <h1>Water Crisis <em>Statistics</em></h1>
+    <p>The numbers behind the crisis. All sourced, all verifiable.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="data-inner">
+      <div class="section-label">Sourced Statistics</div>
+      <div class="section-title">The Numbers That Drive Our Work</div>
+
+      <div class="stat-cards">
+        <div class="stat-row">
+          <div class="stat-big">400M+</div>
+          <div class="stat-detail">
+            <h3>People without safe water in Sub-Saharan Africa</h3>
+            <p>Sub-Saharan Africa has the lowest rates of safe water access of any global region. Access has improved over two decades, but population growth outpaces infrastructure.</p>
+            <cite>Source: WHO/UNICEF Joint Monitoring Programme (JMP), 2023</cite>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-big">297K</div>
+          <div class="stat-detail">
+            <h3>Children under 5 die annually from waterborne disease in Africa</h3>
+            <p>Diarrhoeal diseases caused by contaminated water and poor sanitation kill nearly 300,000 children every year on the continent. Most of these deaths are entirely preventable.</p>
+            <cite>Source: World Health Organization (WHO), 2024</cite>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-big">6+ hrs</div>
+          <div class="stat-detail">
+            <h3>Average daily water collection time for women in rural East Africa</h3>
+            <p>Women and girls bear the disproportionate burden of water collection, walking 6+ kilometres daily in rural areas. This time comes at the direct cost of education, income, and safety.</p>
+            <cite>Source: UN Women / UNICEF, 2022</cite>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-big">50%</div>
+          <div class="stat-detail">
+            <h3>Rural water points that fail within 5 years of installation</h3>
+            <p>Half of all rural water infrastructure in Sub-Saharan Africa becomes non-functional within five years. The problem is not building wells but maintaining them: spare parts, technical capacity, and local ownership are the gaps.</p>
+            <cite>Source: Rural Water Supply Network (RWSN), 2021</cite>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-big">40%</div>
+          <div class="stat-detail">
+            <h3>Urban water lost to leakage and theft across Africa</h3>
+            <p>Non-revenue water (water produced but never billed) averages 40% across African cities. In Nairobi, an estimated 42% of treated water is lost before reaching customers.</p>
+            <cite>Source: International Water Association (IWA) / UN-Water JMP</cite>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-big">6%</div>
+          <div class="stat-detail">
+            <h3>Of African cropland is irrigated (vs 37% in Asia)</h3>
+            <p>Africa holds 60% of the world's uncultivated arable land but irrigates only 6% of it. Crop water productivity is 2 to 4 times lower than global averages. Better irrigation could double yields.</p>
+            <cite>Source: FAO AQUASTAT</cite>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-big">$30B</div>
+          <div class="stat-detail">
+            <h3>Annual economic cost of water insecurity to African economies</h3>
+            <p>Lost agricultural output, healthcare costs, and reduced productivity from water insecurity cost Africa an estimated $30 billion per year.</p>
+            <cite>Source: World Bank, 2022</cite>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-big">10x</div>
+          <div class="stat-detail">
+            <h3>Price gap between Kibera and Karen for the same water</h3>
+            <p>Households in Nairobi's informal settlements pay up to 10 times more per litre than those in wealthy, piped neighbourhoods. The poorest pay the most for the worst quality. See <a href="/data/nairobi-water-prices/">full pricing data</a>.</p>
+            <cite>Source: MiMaji Foundation field research, 2025-2026</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="data-note">
+        <p>All statistics are cited from their original authorities. For the full analysis, read <a href="/the-problem/">The Water Crisis</a>. For live Nairobi data, see <a href="/majimap/">MajiMap</a>.</p>
+        <p>Researchers and journalists: you are welcome to cite these statistics with attribution to the original sources listed above. <a href="/contact/">Contact us</a> for additional data or commentary.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">Use This Data</div>
+    <p>Cite it, share it, act on it. The crisis is real and the data is public.</p>
+    <div class="cta-buttons">
+      <a href="/the-problem/" class="btn btn-white">Full Crisis Briefing &rarr;</a>
+      <a href="/majimap/" class="btn btn-outline">Explore MajiMap</a>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Water Crisis Statistics: Africa & East Africa (2026)",
+    "description": "Key sourced statistics on the water crisis in Sub-Saharan Africa covering access, mortality, infrastructure, economics, and pricing inequality.",
+    "url": "https://mimaji.org/data/water-crisis-statistics/",
+    "creator": {"@id": "https://mimaji.org/#organization"},
+    "license": "https://mimaji.org/terms/",
+    "temporalCoverage": "2021/2026",
+    "spatialCoverage": {"@type": "Place", "name": "Sub-Saharan Africa"},
+    "variableMeasured": [
+      "Population without safe water",
+      "Child mortality from waterborne disease",
+      "Water collection time",
+      "Infrastructure failure rate",
+      "Non-revenue water loss",
+      "Irrigation coverage",
+      "Economic cost",
+      "Urban pricing inequality"
+    ]
+  })} />
+</BaseLayout>
+
+<style>
+  .data-inner { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; }
+  .stat-cards { display: flex; flex-direction: column; gap: 2.5rem; margin-bottom: 3rem; }
+  .stat-row { display: grid; grid-template-columns: 160px 1fr; gap: 2rem; align-items: flex-start; padding-bottom: 2.5rem; border-bottom: 1px solid #e8ecf1; }
+  .stat-big { font-family: 'DM Serif Display', Georgia, serif; font-size: 3rem; color: #0A5EB5; line-height: 1; }
+  .stat-detail h3 { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.15rem; color: #062E5A; margin-bottom: 0.6rem; }
+  .stat-detail p { font-size: 0.9rem; color: #5A6C7E; line-height: 1.7; margin-bottom: 0.5rem; }
+  .stat-detail cite { font-size: 0.78rem; color: #1A9E8F; font-style: normal; font-weight: 600; }
+  .stat-detail a { color: #0A5EB5; font-weight: 600; }
+  .data-note { font-size: 0.85rem; color: #5A6C7E; line-height: 1.7; border-left: 3px solid #e8ecf1; padding-left: 1.5rem; }
+  .data-note a { color: #0A5EB5; font-weight: 600; }
+  .data-note p { margin-bottom: 0.6rem; }
+  @media (max-width: 700px) { .stat-row { grid-template-columns: 1fr; gap: 0.5rem; } .stat-big { font-size: 2.2rem; } }
+</style>
