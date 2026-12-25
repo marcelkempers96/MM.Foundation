@@ -2,10 +2,15 @@
 title: "Energy and Water Transitions: What the 2026 Report Means for East Africa"
 description: "Transitions Lab's new report reveals that Sub-Saharan Africa's energy and water infrastructure is being built faster than it can be connected. We break down what this means for water access in Kenya and beyond."
 date: 2026-12-21
+lastmod: 2026-12-21
 author: "MiMaji Foundation"
 category: "data"
 image: "/transitions-lab-energy-water-report-preview.png"
-imageAlt: "Preview of the Transitions Lab Energy and Water Transitions 2026 Report, showing clean cooking adoption data by region and the report cover"
+imageAlt: "Preview of the Transitions Lab Energy and Water Transitions 2026 Report showing clean cooking adoption data by region and the report cover"
+imageWidth: 1080
+imageHeight: 1350
+tags: ["Transitions Lab", "energy transitions", "water transitions", "Sub-Saharan Africa", "clean cooking", "infrastructure", "2026 report"]
+readingTime: "5 min read"
 ---
 
 [Transitions Lab](https://transitionslab.org) just released their third annual report: **Energy and Water Transitions, 2026**. The subtitle tells the story: *"Built faster than it can be connected, paid for by those who cannot leave."*

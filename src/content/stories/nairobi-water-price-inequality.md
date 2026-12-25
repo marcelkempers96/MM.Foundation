@@ -2,10 +2,15 @@
 title: "Why Nairobi's Water Costs More Than You Think"
 description: "A deep dive into water pricing inequality across Nairobi. Residents in informal settlements pay up to 10x more per litre than those in wealthy neighbourhoods."
 date: 2025-07-15
+lastmod: 2025-07-15
 author: "MiMaji Foundation"
 category: "explainer"
 image: "/blog2-nairobi-water-costs.png"
-imageAlt: "A woman buying water from a vendor in Nairobi, illustrating the price inequality of urban water in Kenya"
+imageAlt: "A woman buying water from a vendor in Nairobi illustrating urban water pricing inequality"
+imageWidth: 410
+imageHeight: 614
+tags: ["water pricing", "Nairobi", "water inequality", "Kibera", "Karen", "MajiMap", "water vendors"]
+readingTime: "4 min read"
 ---
 
 In Nairobi, water isn't just scarce. It's unequal. Our research for [MajiMap](/majimap/) reveals a stark pricing divide that affects millions of residents every day.

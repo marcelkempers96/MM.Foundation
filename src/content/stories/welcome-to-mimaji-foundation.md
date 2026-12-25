@@ -1,11 +1,16 @@
 ---
 title: "Welcome to MiMaji Foundation"
-description: "Introducing MiMaji Foundation, our mission to bring clean, safe water access to every community in East Africa."
+description: "MiMaji Foundation launches in Nairobi, Kenya. Free water quality testing, community WASH education, and the MajiMap public data platform for water transparency."
 date: 2025-06-01
+lastmod: 2025-06-01
 author: "MiMaji Foundation"
 category: "news"
 image: "/women-carrying-water-jerrycans-kenya.png"
-imageAlt: "Women carrying jerrycans of water in Kenya, the reality MiMaji Foundation works to change"
+imageAlt: "Women carrying jerrycans of water in Kenya"
+imageWidth: 410
+imageHeight: 614
+tags: ["MiMaji Foundation", "water access", "Kenya", "Nairobi", "clean water", "water NGO launch"]
+readingTime: "3 min read"
 ---
 
 Today we officially launch MiMaji Foundation, the social impact arm of [MiMaji](https://mimaji.co.ke), Kenya's water delivery technology platform.
