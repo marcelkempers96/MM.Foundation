@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "@id": "https://mimaji.org/#organization",
+  "name": "MiMaji Foundation",
+  "legalName": "MiMaji Foundation",
+  "url": "https://mimaji.org",
+  "description": "Clean water access for every community in East Africa through water quality testing, community education, and the MajiMap public data platform.",
+  "foundingDate": "2025",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Nairobi",
+    "addressRegion": "Nairobi County",
+    "addressCountry": "KE"
+  },
+  "email": "foundation@mimaji.org",
+  "telephone": "+254-758-434-076",
+  "sameAs": [
+    "https://www.mimaji.co.ke",
+    "https://transitionslab.org"
+  ]
+}

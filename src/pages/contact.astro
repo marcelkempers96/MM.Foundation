@@ -127,6 +127,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     "priceRange": "Free",
     "openingHours": "Mo-Fr 08:00-17:00"
   })} />
+
+  <!-- CommunicateAction Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CommunicateAction",
+    "name": "Contact MiMaji Foundation",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://mimaji.org/contact/",
+      "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
+    },
+    "description": "Send a message to MiMaji Foundation about partnerships, volunteering, donations, or water access"
+  })} />
 </BaseLayout>
 
 <style>

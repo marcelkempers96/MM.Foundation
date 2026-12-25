@@ -263,6 +263,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       {"@type": "HowToStep", "name": "View your water's details", "text": "See the source, treatment, quality test results, and delivery date instantly in your browser."}
     ]
   })} />
+
+  <!-- Service Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "MiMaji Know Your Water",
+    "description": "Free water source and quality verification via QR code scanning on every MiMaji water bottle",
+    "provider": {"@id": "https://mimaji.org/#organization"},
+    "areaServed": {"@type": "City", "name": "Nairobi"},
+    "isRelatedTo": {"@type": "Product", "name": "MiMaji Water Delivery", "url": "https://mimaji.co.ke"},
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KES", "availability": "https://schema.org/InStock"}
+  })} />
 </BaseLayout>
 
 <style>

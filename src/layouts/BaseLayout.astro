@@ -61,6 +61,7 @@ if (pathSegments.length > 0) {
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="MiMaji Foundation Stories" href="/stories/rss.xml" />
     <link rel="alternate" type="application/feed+json" title="MiMaji Foundation Stories" href="/feed.json" />
+    <link rel="alternate" type="application/json+oembed" href="/oembed.json" title="MiMaji Foundation" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="search" type="application/opensearchdescription+xml" title="MiMaji Foundation" href="/opensearch.xml" />
     <link rel="author" href="/humans.txt" />
@@ -121,7 +122,8 @@ if (pathSegments.length > 0) {
         "url": "https://www.mimaji.co.ke"
       },
       "sameAs": [
-        "https://www.mimaji.co.ke"
+        "https://www.mimaji.co.ke",
+        "https://transitionslab.org"
       ],
       "contactPoint": [
         {
@@ -151,7 +153,15 @@ if (pathSegments.length > 0) {
       "publisher": {
         "@id": "https://mimaji.org/#organization"
       },
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.google.com/search?q=site:mimaji.org+{search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
     })} />
 
     <!-- Structured Data: WebPage -->

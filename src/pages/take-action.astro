@@ -39,7 +39,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="action-card volunteer">
-          <div class="action-icon">●</div>
+          <div class="action-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
           <h3>Volunteer</h3>
           <p>Join our Nairobi field teams and contribute directly.</p>
           <ul>
@@ -52,7 +52,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="action-card partner">
-          <div class="action-icon">◆</div>
+          <div class="action-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/><path d="M8 14c0 2.21 1.79 4 4 4s4-1.79 4-4"/></svg></div>
           <h3>Partner With Us</h3>
           <p>For organisations, institutions, and businesses ready to scale impact.</p>
           <ul>
@@ -65,7 +65,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="action-card spread">
-          <div class="action-icon">▲</div>
+          <div class="action-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
           <h3>Spread the Word</h3>
           <p>Share our work with people who can help us go further.</p>
           <ul>
@@ -119,6 +119,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     "name": "Donate to MiMaji Foundation",
     "description": "Support clean water access in East Africa through water quality testing, community education, and the MajiMap data platform",
     "recipient": {"@id": "https://mimaji.org/#organization"},
+    "url": "https://mimaji.org/take-action/"
+  })} />
+
+  <!-- VolunteerAction Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "VolunteerAction",
+    "name": "Volunteer with MiMaji Foundation",
+    "description": "Join water quality testing events, community outreach, and data collection in Nairobi",
+    "location": {"@type": "City", "name": "Nairobi", "addressCountry": "KE"},
+    "organizer": {"@id": "https://mimaji.org/#organization"},
     "url": "https://mimaji.org/take-action/"
   })} />
 </BaseLayout>

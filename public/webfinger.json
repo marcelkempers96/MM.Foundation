@@ -1,0 +1,15 @@
+{
+  "subject": "acct:foundation@mimaji.org",
+  "links": [
+    {
+      "rel": "http://webfinger.net/rel/profile-page",
+      "type": "text/html",
+      "href": "https://mimaji.org/about/"
+    },
+    {
+      "rel": "http://webfinger.net/rel/avatar",
+      "type": "image/png",
+      "href": "https://mimaji.org/MiMaji-Foundation-Logo-512x512.png"
+    }
+  ]
+}
