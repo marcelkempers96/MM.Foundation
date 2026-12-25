@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const terms = [
+  { term: "TDS (Total Dissolved Solids)", definition: "A measure of the combined content of all dissolved substances in water, expressed in milligrams per litre (mg/L) or parts per million (ppm). WHO recommends drinking water below 600 mg/L. Higher TDS can indicate mineral content or contamination." },
+  { term: "pH", definition: "A scale from 0 to 14 measuring how acidic or alkaline water is. Pure water has a pH of 7. WHO recommends drinking water between pH 6.5 and 8.5. Low pH (acidic) can corrode pipes; high pH (alkaline) can taste bitter." },
+  { term: "NTU (Nephelometric Turbidity Units)", definition: "A measure of water cloudiness or haziness. Clear drinking water should be below 1 NTU. Turbid water may contain pathogens and sediment. WHO recommends below 4 NTU for effective disinfection." },
+  { term: "E. coli (Escherichia coli)", definition: "A bacterium used as an indicator of faecal contamination in water. Any detectable E. coli in drinking water means the source is contaminated and unsafe. Zero E. coli per 100ml is the standard for safe drinking water." },
+  { term: "Coliform Bacteria", definition: "A group of bacteria found in soil, vegetation, and the intestines of warm-blooded animals. Total coliform presence in treated water indicates treatment failure or contamination after treatment. Used as a broader safety indicator alongside E. coli." },
+  { term: "Chlorination", definition: "The process of adding chlorine or chlorine compounds to water to kill bacteria and other microorganisms. The most widely used water disinfection method globally. Effective, cheap, and provides residual protection during storage and distribution." },
+  { term: "Reverse Osmosis (RO)", definition: "A water purification process that uses a semi-permeable membrane to remove dissolved solids, bacteria, and contaminants. Produces very clean water but wastes 2-4 litres for every litre produced. Common in commercial water treatment plants." },
+  { term: "SODIS (Solar Water Disinfection)", definition: "A method of treating water by exposing it to sunlight in transparent PET bottles for 6+ hours. UV radiation and heat kill most pathogens. Free, requires no chemicals, and is recommended by WHO for household use in areas without other treatment options." },
+  { term: "Borehole", definition: "A narrow well drilled into the ground to access groundwater from an aquifer. Boreholes in Nairobi range from 30 to 300+ metres deep. Water quality varies by location, depth, and aquifer condition. Requires testing for fluoride, TDS, and bacterial contamination." },
+  { term: "Aquifer", definition: "An underground layer of rock, sand, or gravel that holds and transmits groundwater. Nairobi sits on the Nairobi Aquifer System, which is under increasing pressure from over-extraction and pollution from unlined pit latrines and industrial waste." },
+  { term: "Non-Revenue Water (NRW)", definition: "Water that is produced and distributed but not billed to any customer. Includes physical losses (leaks, bursts), commercial losses (theft, unbilled use, meter errors), and unbilled authorized consumption. Nairobi's NRW is estimated at 42%." },
+  { term: "WASH", definition: "Water, Sanitation, and Hygiene. A development sector encompassing access to safe water, adequate sanitation facilities, and hygiene education. WASH programmes are core to public health in developing countries and are central to SDG 6." },
+  { term: "SDG 6", definition: "United Nations Sustainable Development Goal 6: Ensure availability and sustainable management of water and sanitation for all by 2030. Contains six sub-targets covering drinking water access, sanitation, water quality, efficiency, governance, and ecosystem protection." },
+  { term: "NCWSC", definition: "Nairobi City Water and Sewerage Company. The public utility responsible for water supply and sewerage services in Nairobi County. Serves an estimated 50-60% of the city, with the remainder relying on private boreholes, vendors, and informal sources." },
+  { term: "MajiMap", definition: "MiMaji Foundation's public water data platform mapping water pricing, quality, and access points across Nairobi. Uses field survey data, OpenStreetMap, and the Water Point Data Exchange. Available at mimaji.org/majimap." },
+  { term: "Jerrycan", definition: "A rigid container, typically 20 litres, used for transporting and storing water in East Africa. The standard unit of purchase from water vendors and kiosks. Yellow jerrycans are the most common. Safe storage requires regular cleaning and covered containers." },
+  { term: "Water Kiosk", definition: "A small retail point selling water by the jerrycan in Nairobi neighbourhoods. May be connected to a borehole, piped supply, or vendor-delivered water. Quality and pricing are unregulated in most informal settlements." },
+  { term: "Water Vendor", definition: "An informal seller of water, typically delivering by handcart, boda boda (motorcycle), or donkey cart. Vendors fill a critical gap in areas without piped water but charge premium prices for water of often unknown quality." },
+  { term: "Boda Boda", definition: "A motorcycle taxi common in East Africa, also used for small deliveries including water jerrycans. Boda boda water delivery is a significant part of the informal water economy in Nairobi, particularly for areas inaccessible to tankers." },
+  { term: "Water Bowser / Tanker", definition: "A large vehicle carrying 1,000-10,000+ litres of water for bulk delivery to estates, construction sites, or areas without piped supply. The source and quality of tanker water is often unverified unless ordered through a platform like MiMaji." },
+  { term: "Maji Safi", definition: "Swahili for 'clean water' or 'safe water'. Used by MiMaji Foundation as the name for its community water quality testing programme: the Maji Safi Testing Initiative." },
+  { term: "MiMaji", definition: "Derived from the Swahili word 'maji' (water). MiMaji is both a water delivery technology platform (mimaji.co.ke) and a foundation (mimaji.org) working on water access, quality, and transparency in East Africa." },
+  { term: "Water Point", definition: "Any location where people access water: a tap, borehole, spring, kiosk, or standpipe. The Water Point Data Exchange (WPDx) catalogues water points globally. MajiMap uses WPDx and OpenStreetMap water point data for Nairobi." },
+  { term: "WPDx", definition: "Water Point Data Exchange. A global database of water point locations, types, and functionality status. Used by researchers, governments, and NGOs to track water infrastructure. MajiMap integrates WPDx data for Kenya." },
+  { term: "JMP (Joint Monitoring Programme)", definition: "The WHO/UNICEF Joint Monitoring Programme for Water Supply, Sanitation, and Hygiene. The official UN mechanism for monitoring global progress toward SDG 6. Publishes the definitive access statistics used throughout the water sector." },
+  { term: "Fluorosis", definition: "A health condition caused by excessive fluoride intake, usually through drinking water. Dental fluorosis causes tooth discolouration; skeletal fluorosis causes bone and joint damage. Common in Kenya's Rift Valley where groundwater naturally contains high fluoride." },
+  { term: "Turbidity", definition: "The cloudiness or haziness of water caused by suspended particles. High turbidity reduces the effectiveness of disinfection and can harbour pathogens. Measured in NTU. Clear water does not guarantee safety, but turbid water is a warning sign." },
+  { term: "Piped Water", definition: "Water delivered through a fixed pipe network from a treatment plant to individual connections or communal standpipes. The most reliable form of water access when functioning. In Nairobi, only 50-60% of households have a piped connection." },
+  { term: "Water Stress", definition: "The ratio of water demand to available supply. When a country or region withdraws more than 40% of its available freshwater, it is considered 'high water stress'. WRI Aqueduct classifies 25 African countries as high or extremely high stress by 2040." },
+  { term: "Catchment Area", definition: "A geographic area from which rainfall flows into a specific river, lake, or reservoir. Nairobi's water comes primarily from the Tana River and Athi River catchments, with dams at Ndakaini, Sasumua, and Ruiru." },
+  { term: "IndexNow", definition: "A protocol that allows websites to notify search engines immediately when content is added or changed, so it gets indexed faster. MiMaji Foundation uses IndexNow to submit new content to Bing, Yandex, and other participating search engines." },
+  { term: "QR Code (Quick Response Code)", definition: "A two-dimensional barcode that can be scanned by a phone camera. MiMaji uses QR codes on water bottles so consumers can verify the source, treatment, quality test results, and delivery date of their water." },
+];
+---
+
+<BaseLayout
+  title="Water & WASH Glossary"
+  description="Glossary of water sector terms: TDS, pH, NTU, WASH, SDG 6, borehole, aquifer, non-revenue water, jerrycan, water kiosk, and 25+ more terms explained for Kenya and East Africa."
+  keywords="water glossary, WASH terms explained, TDS meaning water, pH drinking water, water quality terms, borehole definition, aquifer Kenya, non-revenue water, water sector terminology"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Reference</div>
+    <h1>Water & WASH <em>Glossary</em></h1>
+    <p>{terms.length} terms defined. From aquifer to water stress.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="data-inner">
+      <div class="glossary-list">
+        {terms.map(item => (
+          <div class="glossary-item" id={item.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '')}>
+            <dt>{item.term}</dt>
+            <dd>{item.definition}</dd>
+          </div>
+        ))}
+      </div>
+
+      <div class="data-note">
+        <p>Missing a term? <a href="/contact/">Let us know</a> and we will add it. For water quality data in Nairobi, see <a href="/majimap/">MajiMap</a>. For the full crisis context, read <a href="/the-problem/">The Water Crisis</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">Learn More</div>
+    <p>Read our stories on water quality, pricing, and access in East Africa.</p>
+    <div class="cta-buttons">
+      <a href="/stories/" class="btn btn-white">Read Stories &rarr;</a>
+      <a href="/resources/" class="btn btn-outline">Resources</a>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "name": "Water & WASH Glossary",
+    "url": "https://mimaji.org/data/glossary/",
+    "description": "Glossary of water sector and WASH terminology with definitions relevant to East Africa and Kenya.",
+    "inDefinedTermSet": "https://mimaji.org/data/glossary/",
+    "hasDefinedTerm": terms.slice(0, 10).map(t => ({
+      "@type": "DefinedTerm",
+      "name": t.term,
+      "description": t.definition
+    }))
+  })} />
+</BaseLayout>
+
+<style>
+  .data-inner { max-width: 900px; margin: 0 auto; padding: 5rem 2rem; }
+  .glossary-list { display: flex; flex-direction: column; gap: 0; margin-bottom: 3rem; }
+  .glossary-item { padding: 1.5rem 0; border-bottom: 1px solid #e8ecf1; }
+  .glossary-item:first-child { padding-top: 0; }
+  dt { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.15rem; color: #062E5A; margin-bottom: 0.5rem; }
+  dd { font-size: 0.9rem; color: #5A6C7E; line-height: 1.7; margin: 0; }
+  .data-note { font-size: 0.85rem; color: #5A6C7E; line-height: 1.7; border-left: 3px solid #e8ecf1; padding-left: 1.5rem; }
+  .data-note a { color: #0A5EB5; font-weight: 600; }
+</style>
