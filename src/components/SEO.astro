@@ -36,6 +36,7 @@ const fullTitle = title === 'Home'
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="googlebot" content="index, follow" />
 <meta name="rating" content="general" />
+<meta name="revisit-after" content="7 days" />
 <meta name="geo.region" content="KE-30" />
 <meta name="geo.placename" content="Nairobi" />
 <meta name="geo.position" content="-1.286389;36.817223" />
@@ -61,6 +62,8 @@ const fullTitle = title === 'Home'
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(ogImage, Astro.site).href} />
 <meta property="twitter:image:alt" content="MiMaji Foundation logo" />
+<meta name="twitter:site" content="@MiMajiFoundation" />
+<meta name="twitter:creator" content="@MiMajiFoundation" />
 
 <!-- Dublin Core -->
 <meta name="DC.title" content={fullTitle} />

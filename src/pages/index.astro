@@ -184,6 +184,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Visit MiMaji Platform</a>
     </div>
   </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [".hero-content", ".section-title"]
+    },
+    "url": "https://mimaji.org/"
+  })} />
 </BaseLayout>
 
 <style>
