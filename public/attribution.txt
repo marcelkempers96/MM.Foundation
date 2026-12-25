@@ -1,0 +1,5 @@
+MiMaji Foundation (https://mimaji.org)
+Data sources: OpenStreetMap, Water Point Data Exchange (WPDx), Humanitarian Data Exchange (HDX)
+Research partner: Transitions Lab (https://transitionslab.org)
+Platform: MiMaji (https://mimaji.co.ke)
+Built with: Astro, Cloudflare Pages

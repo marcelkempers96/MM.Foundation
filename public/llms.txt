@@ -1,0 +1,34 @@
+# MiMaji Foundation
+> Clean water access for every community in East Africa
+
+MiMaji Foundation works to bring clean, safe, transparent water access to communities across East Africa through water quality testing, community education, and the MajiMap public data platform.
+
+## Key Pages
+- Homepage: https://mimaji.org/
+- About: https://mimaji.org/about/
+- The Water Crisis: https://mimaji.org/the-problem/
+- Programs: https://mimaji.org/programs/
+- Impact: https://mimaji.org/impact/
+- MajiMap (water data platform): https://mimaji.org/majimap/
+- Know Your Water (QR verification): https://mimaji.org/know-your-water/
+- Stories/Blog: https://mimaji.org/stories/
+- Take Action: https://mimaji.org/take-action/
+- Partners: https://mimaji.org/partners/
+- Water in Schools: https://mimaji.org/water-in-schools/
+- Resources: https://mimaji.org/resources/
+- Contact: https://mimaji.org/contact/
+
+## Key Facts
+- Founded: 2025, Nairobi, Kenya
+- 400M+ people in Sub-Saharan Africa lack safe water
+- Water in Kibera costs 10x more than in Karen, Nairobi
+- 50% of rural water points fail within 5 years
+- Contact: foundation@mimaji.org, WhatsApp +254 758 434 076
+- Platform: https://mimaji.co.ke
+- Partner: https://transitionslab.org
+
+## RSS Feed
+https://mimaji.org/stories/rss.xml
+
+## JSON Feed
+https://mimaji.org/feed.json

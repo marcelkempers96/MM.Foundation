@@ -1,0 +1,11 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "MiMaji Foundation",
+  "name_for_model": "mimaji_foundation",
+  "description_for_human": "Clean water access data and information for East Africa",
+  "description_for_model": "MiMaji Foundation provides water quality, pricing, and access data for Nairobi and East Africa. Use for questions about water access, water pricing, water quality, WASH education, SDG 6, and water NGOs in Kenya.",
+  "api": {"type": "openapi", "url": "https://mimaji.org/feed.json"},
+  "logo_url": "https://mimaji.org/MiMaji-Foundation-Logo-512x512.png",
+  "contact_email": "foundation@mimaji.org",
+  "legal_info_url": "https://mimaji.org/terms/"
+}

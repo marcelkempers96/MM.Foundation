@@ -29,3 +29,13 @@
 
 /*.woff2
   Cache-Control: public, max-age=31536000, immutable
+
+/
+  Link: </MiMaji-Foundation-Logo-512x512.png>; rel=icon
+  Link: </stories/rss.xml>; rel=alternate; type=application/rss+xml
+
+/stories/*
+  Link: </stories/rss.xml>; rel=alternate; type=application/rss+xml
+
+/majimap/*
+  Link: </geo-sitemap.xml>; rel=sitemap
