@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const dataPages = [
+  { href: '/data/nairobi-water-prices/', title: 'Nairobi Water Prices', desc: 'Estate-by-estate pricing data for 2026.' },
+  { href: '/data/water-crisis-statistics/', title: 'Water Crisis Statistics', desc: 'Key stats sourced from WHO, UNICEF, World Bank.' },
+  { href: '/data/sdg-6-kenya-tracker/', title: 'SDG 6 Kenya Tracker', desc: 'Kenya\'s progress on clean water and sanitation targets.' },
+  { href: '/data/kenya-water-facts-infographic/', title: 'Kenya Water Facts', desc: '20 sourced facts about water in Kenya.' },
+  { href: '/data/water-crisis-timeline-east-africa/', title: 'Water Crisis Timeline', desc: 'Key events from 2000 to 2026.' },
+  { href: '/data/water-organizations-east-africa/', title: 'Water Organizations Directory', desc: '16 water and WASH organizations in the region.' },
+  { href: '/data/water-testing-locations-nairobi/', title: 'Testing Locations', desc: 'Where MiMaji Foundation tests water in Nairobi.' },
+  { href: '/data/water-treatment-methods-comparison/', title: 'Treatment Methods Compared', desc: '8 water treatment methods side by side.' },
+  { href: '/data/glossary/', title: 'Water & WASH Glossary', desc: '30+ terms defined for non-specialists.' },
+  { href: '/data/mimaji-foundation-faq/', title: 'FAQ', desc: 'Frequently asked questions about MiMaji Foundation.' },
+];
+---
+
+<BaseLayout
+  title="Data & Research"
+  description="Water data, statistics, pricing research, and reference materials from MiMaji Foundation. Open data for Nairobi and East Africa."
+  keywords="water data Kenya, Nairobi water research, water statistics Africa, water pricing data, MajiMap research, WASH data East Africa"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Open Data</div>
+    <h1>Data & <em>Research</em></h1>
+    <p>Water pricing, quality, and access data for Nairobi and East Africa. Open, sourced, and free to use.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="data-grid fade-in">
+        {dataPages.map(page => (
+          <a href={page.href} class="data-card">
+            <h3>{page.title}</h3>
+            <p>{page.desc}</p>
+            <span class="data-link">View &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">Want the raw data?</div>
+    <p>Contact us for datasets, methodology notes, or research partnerships.</p>
+    <div class="cta-buttons">
+      <a href="/contact/" class="btn btn-white">Get in Touch &rarr;</a>
+      <a href="/majimap/" class="btn btn-outline">Explore MajiMap</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .data-card {
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .data-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(10, 94, 181, 0.1);
+    border-color: var(--blue);
+  }
+
+  .data-card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .data-card p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+  }
+
+  .data-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  @media (max-width: 768px) {
+    .data-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
