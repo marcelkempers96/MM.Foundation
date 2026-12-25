@@ -32,7 +32,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <img
             src="/mimaji-water-bottle-with-qr-code-label.png"
             alt="MiMaji 20L water bottle with QR code label and serial number for water source verification"
-            loading="lazy"
+            loading="eager" decoding="async" fetchpriority="high"
             width="1024"
             height="1536"
           />
@@ -52,7 +52,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <img
             src="/qr-code-how-it-works.png"
             alt="Step by step illustration of how the MiMaji Know Your Water QR code system works"
-            loading="lazy"
+            loading="lazy" decoding="async"
             width="887"
             height="444"
           />
@@ -139,7 +139,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <img
             src="/qr-code-app-information.png"
             alt="MiMaji Know Your Water app screen showing water source, treatment, and quality information after a QR code scan"
-            loading="lazy"
+            loading="lazy" decoding="async"
             width="614"
             height="410"
           />
@@ -158,7 +158,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <img
           src="/qr-code-before-after-impact.png"
           alt="Before and after impact of using the MiMaji Know Your Water QR code tool, from unknown water sources to verified transparent quality"
-          loading="lazy"
+          loading="lazy" decoding="async"
           width="614"
           height="410"
         />

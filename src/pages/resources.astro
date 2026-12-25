@@ -72,6 +72,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="/majimap/" class="btn btn-outline">Explore MajiMap</a>
     </div>
   </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "name": "MiMaji Foundation Resources",
+    "url": "https://mimaji.org/resources/",
+    "description": "Reports, data briefs, and educational materials on water access in East Africa",
+    "numberOfItems": 6,
+    "itemListElement": [
+      {"@type": "CreativeWork", "name": "Annual Impact Report 2026", "description": "Foundation activities and strategic roadmap"},
+      {"@type": "CreativeWork", "name": "Water Quality Education Guide", "description": "For community health workers"},
+      {"@type": "CreativeWork", "name": "MajiMap Data Brief", "description": "Quarterly Nairobi water pricing snapshot"},
+      {"@type": "CreativeWork", "name": "Nairobi Water Price Map", "description": "Pricing inequality infographic"},
+      {"@type": "CreativeWork", "name": "WASH Best Practices", "description": "Community leader guide for East Africa"},
+      {"@type": "CreativeWork", "name": "Media Kit", "description": "Logos, guidelines, press descriptions"}
+    ]
+  })} />
 </BaseLayout>
 
 <style>

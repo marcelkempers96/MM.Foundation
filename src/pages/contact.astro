@@ -100,6 +100,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"}
     }
   })} />
+
+  <!-- NGO with geo coordinates -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "MiMaji Foundation",
+    "url": "https://mimaji.org",
+    "email": "foundation@mimaji.org",
+    "telephone": "+254-758-434-076",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nairobi",
+      "addressRegion": "Nairobi County",
+      "addressCountry": "KE"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -1.286389,
+      "longitude": 36.817223
+    },
+    "areaServed": [
+      {"@type": "City", "name": "Nairobi"},
+      {"@type": "Country", "name": "Kenya"}
+    ],
+    "priceRange": "Free",
+    "openingHours": "Mo-Fr 08:00-17:00"
+  })} />
 </BaseLayout>
 
 <style>

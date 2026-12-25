@@ -252,6 +252,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     "license": "https://mimaji.org/terms/",
     "spatialCoverage": {"@type": "Place", "name": "Nairobi, Kenya"}
   })} />
+
+  <!-- Dataset JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "MajiMap Nairobi Water Data",
+    "description": "Water pricing, quality, and access data across Nairobi estates collected by MiMaji Foundation",
+    "url": "https://mimaji.org/majimap/",
+    "creator": {"@type": "Organization", "name": "MiMaji Foundation"},
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "Nairobi, Kenya",
+      "geo": {"@type": "GeoShape", "box": "-1.45 36.65 -1.15 37.05"}
+    },
+    "temporalCoverage": "2025/..",
+    "license": "https://mimaji.org/terms/",
+    "variableMeasured": ["Water Price", "Water Quality (TDS)", "Water Access Points"]
+  })} />
 </BaseLayout>
 
 <style>

@@ -24,7 +24,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <div class="action-grid fade-in">
         <div class="action-card donate">
-          <img src="/M-PESA-payment.png" alt="M-Pesa mobile money payment screen showing how donations to MiMaji Foundation can be made via M-Pesa in Kenya" class="action-thumb" loading="lazy" width="600" height="400" />
+          <img src="/M-PESA-payment.png" alt="M-Pesa mobile money payment screen showing how donations to MiMaji Foundation can be made via M-Pesa in Kenya" class="action-thumb" loading="eager" decoding="async" fetchpriority="high" width="600" height="400" />
           <h3>Donate</h3>
           <p>Your contribution funds water testing, community education, and subsidised delivery.</p>
           <ul>
@@ -94,7 +94,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <img
             src="/20L-10L-bottles-tanks-nairobi-water-types.png"
             alt="MiMaji 10 litre and 20 litre water bottles, jerrycans and tanks delivered through the MiMaji platform in Nairobi"
-            loading="lazy"
+            loading="lazy" decoding="async"
             width="600"
             height="600"
           />
@@ -112,6 +112,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Visit MiMaji Platform</a>
     </div>
   </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "DonateAction",
+    "name": "Donate to MiMaji Foundation",
+    "description": "Support clean water access in East Africa through water quality testing, community education, and the MajiMap data platform",
+    "recipient": {"@id": "https://mimaji.org/#organization"},
+    "url": "https://mimaji.org/take-action/"
+  })} />
 </BaseLayout>
 
 <style>

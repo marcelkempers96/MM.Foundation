@@ -8,7 +8,7 @@ interface Props {
   keywords?: string;
 }
 
-const defaultKeywords = "clean water Africa, water crisis, water NGO Kenya, safe water access, East Africa water, MiMaji Foundation, water charity, water sanitation hygiene, WASH, water for all, clean water initiative, Nairobi water, Kenya water access, water efficiency Africa, water stress East Africa, irrigation Africa, crop water productivity, urban water management, water infrastructure failure, SDG 6 Africa, water inequality Nairobi, MajiMap";
+const defaultKeywords = "clean water Africa, water crisis, water NGO Kenya, safe water access, East Africa water, MiMaji Foundation, water charity, water sanitation hygiene, WASH, water for all, clean water initiative, Nairobi water, Kenya water access, water efficiency Africa, water stress East Africa, irrigation Africa, crop water productivity, urban water management, water infrastructure failure, SDG 6 Africa, water inequality Nairobi, MajiMap, maji safi Kenya, water delivery Nairobi app, water kiosk Nairobi, borehole water Kenya, NCWSC Nairobi, water quality Nairobi estates";
 
 const {
   title,
@@ -61,3 +61,9 @@ const fullTitle = title === 'Home'
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(ogImage, Astro.site).href} />
 <meta property="twitter:image:alt" content="MiMaji Foundation logo" />
+
+<!-- Dublin Core -->
+<meta name="DC.title" content={fullTitle} />
+<meta name="DC.creator" content="MiMaji Foundation" />
+<meta name="DC.subject" content="Water access, Clean water, Kenya, East Africa" />
+<meta name="DC.language" content="en" />

@@ -50,7 +50,7 @@ const { tag, stories } = Astro.props;
           <a href={`/stories/${story.id.replace(/\.md$/, '')}/`} class="story-card">
             {story.data.image && (
               <div class="story-image">
-                <img src={story.data.image} alt={story.data.imageAlt || story.data.title} loading="lazy" />
+                <img src={story.data.image} alt={story.data.imageAlt || story.data.title} loading="lazy" decoding="async" />
               </div>
             )}
             <div class="story-content">
