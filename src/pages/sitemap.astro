@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const stories = (await getCollection('stories'))
+  .filter(s => !s.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout
+  title="Sitemap"
+  description="Complete list of all pages on the MiMaji Foundation website. Navigate to any section of mimaji.org."
+  keywords="sitemap, MiMaji Foundation pages, website map"
+>
+  <section class="page-hero">
+    <h1>Site<em>map</em></h1>
+    <p>All pages on mimaji.org in one place.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner sitemap-page">
+      <div class="sitemap-grid">
+        <div class="sitemap-col">
+          <h3>Foundation</h3>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About Us</a></li>
+            <li><a href="/the-problem/">The Water Crisis</a></li>
+            <li><a href="/impact/">Our Impact</a></li>
+            <li><a href="/partners/">Partners</a></li>
+          </ul>
+        </div>
+        <div class="sitemap-col">
+          <h3>Programs</h3>
+          <ul>
+            <li><a href="/programs/">All Programs</a></li>
+            <li><a href="/majimap/">MajiMap</a></li>
+            <li><a href="/know-your-water/">Know Your Water</a></li>
+            <li><a href="/water-in-schools/">Water in Schools</a></li>
+          </ul>
+        </div>
+        <div class="sitemap-col">
+          <h3>Get Involved</h3>
+          <ul>
+            <li><a href="/take-action/">Take Action</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/resources/">Resources</a></li>
+          </ul>
+        </div>
+        <div class="sitemap-col">
+          <h3>Stories</h3>
+          <ul>
+            <li><a href="/stories/">All Stories</a></li>
+            {stories.map(story => (
+              <li><a href={`/stories/${story.id.replace(/\.md$/, '')}/`}>{story.data.title}</a></li>
+            ))}
+            <li><a href="/stories/rss.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div class="sitemap-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Use</a></li>
+            <li><a href="/.well-known/security.txt">Security</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sitemap-page {
+    padding: 2rem 0 5rem;
+  }
+  .sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem 2rem;
+  }
+  .sitemap-col h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .sitemap-col ul {
+    list-style: none;
+    padding: 0;
+  }
+  .sitemap-col li {
+    margin-bottom: 0.6rem;
+  }
+  .sitemap-col a {
+    color: var(--blue);
+    font-size: 0.92rem;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .sitemap-col a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 768px) {
+    .sitemap-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .sitemap-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

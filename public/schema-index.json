@@ -1,0 +1,21 @@
+{
+  "site": "https://mimaji.org",
+  "schemas": {
+    "/": ["NGO", "WebSite", "WebPage", "BreadcrumbList"],
+    "/about/": ["WebPage", "BreadcrumbList", "NGO"],
+    "/the-problem/": ["WebPage", "BreadcrumbList", "FAQPage"],
+    "/programs/": ["WebPage", "BreadcrumbList", "ItemList"],
+    "/impact/": ["WebPage", "BreadcrumbList"],
+    "/majimap/": ["WebPage", "BreadcrumbList", "DataCatalog", "Dataset"],
+    "/know-your-water/": ["WebPage", "BreadcrumbList", "FAQPage", "HowTo"],
+    "/stories/": ["WebPage", "BreadcrumbList", "CollectionPage"],
+    "/stories/*": ["WebPage", "BreadcrumbList", "Article"],
+    "/take-action/": ["WebPage", "BreadcrumbList"],
+    "/partners/": ["WebPage", "BreadcrumbList"],
+    "/water-in-schools/": ["WebPage", "BreadcrumbList", "EducationalEvent"],
+    "/contact/": ["WebPage", "BreadcrumbList", "ContactPage", "NGO"],
+    "/resources/": ["WebPage", "BreadcrumbList"],
+    "/privacy/": ["WebPage", "BreadcrumbList"],
+    "/terms/": ["WebPage", "BreadcrumbList"]
+  }
+}

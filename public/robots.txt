@@ -18,3 +18,4 @@ User-agent: Baiduspider
 Allow: /
 
 Sitemap: https://mimaji.org/sitemap-index.xml
+Sitemap: https://mimaji.org/geo-sitemap.xml

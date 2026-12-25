@@ -48,6 +48,9 @@ if (pathSegments.length > 0) {
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="language" content="English" />
+    <meta http-equiv="content-language" content="en-ke" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
     <!-- Replace content with your Google Search Console verification code -->
     <meta name="google-site-verification" content="" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -55,6 +58,7 @@ if (pathSegments.length > 0) {
     <link rel="apple-touch-icon" sizes="512x512" href="/MiMaji-Foundation-Logo-512x512.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="MiMaji Foundation Stories" href="/stories/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="author" href="/humans.txt" />
     <link rel="alternate" hreflang="en" href={canonicalUrl} />
     <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
@@ -171,6 +175,25 @@ if (pathSegments.length > 0) {
         }))
       })} />
     )}
+
+    <!-- Structured Data: SiteNavigationElement -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SiteNavigationElement",
+      "name": "Main Navigation",
+      "url": "https://mimaji.org",
+      "hasPart": [
+        {"@type": "WebPage", "name": "The Water Crisis", "url": "https://mimaji.org/the-problem/"},
+        {"@type": "WebPage", "name": "About", "url": "https://mimaji.org/about/"},
+        {"@type": "WebPage", "name": "Programs", "url": "https://mimaji.org/programs/"},
+        {"@type": "WebPage", "name": "Impact", "url": "https://mimaji.org/impact/"},
+        {"@type": "WebPage", "name": "MajiMap", "url": "https://mimaji.org/majimap/"},
+        {"@type": "WebPage", "name": "Know Your Water", "url": "https://mimaji.org/know-your-water/"},
+        {"@type": "WebPage", "name": "Stories", "url": "https://mimaji.org/stories/"},
+        {"@type": "WebPage", "name": "Take Action", "url": "https://mimaji.org/take-action/"},
+        {"@type": "WebPage", "name": "Contact", "url": "https://mimaji.org/contact/"}
+      ]
+    })} />
 
     <!-- Fade-in observer -->
     <script>

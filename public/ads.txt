@@ -1,0 +1,3 @@
+# MiMaji Foundation does not run advertising.
+# This file exists to signal to ad verification services
+# that no advertising is authorized on mimaji.org.

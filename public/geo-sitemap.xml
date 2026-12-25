@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:geo="http://www.google.com/geo/schemas/sitemap/1.0">
+  <url>
+    <loc>https://mimaji.org/</loc>
+    <geo:geo>
+      <geo:format>kml</geo:format>
+    </geo:geo>
+  </url>
+  <url>
+    <loc>https://mimaji.org/majimap/</loc>
+  </url>
+  <url>
+    <loc>https://mimaji.org/the-problem/</loc>
+  </url>
+  <url>
+    <loc>https://mimaji.org/programs/</loc>
+  </url>
+  <url>
+    <loc>https://mimaji.org/contact/</loc>
+  </url>
+</urlset>

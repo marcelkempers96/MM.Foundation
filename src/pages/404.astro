@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you're looking for doesn't exist. Find your way back to MiMaji Foundation."
+>
+  <section class="page-hero">
+    <h1>Page Not Found</h1>
+    <p>This page may have been moved or no longer exists.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner not-found">
+      <h2>Try one of these instead</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About MiMaji Foundation</a></li>
+        <li><a href="/the-problem/">The Water Crisis</a></li>
+        <li><a href="/programs/">Our Programs</a></li>
+        <li><a href="/majimap/">MajiMap</a></li>
+        <li><a href="/stories/">Stories</a></li>
+        <li><a href="/contact/">Contact Us</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mimaji.org/"},
+      {"@type": "ListItem", "position": 2, "name": "Page Not Found"}
+    ]
+  })} />
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 3rem 0 5rem;
+  }
+  .not-found h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--blue-deep);
+    margin-bottom: 1.5rem;
+  }
+  .not-found ul {
+    list-style: none;
+    padding: 0;
+  }
+  .not-found li {
+    margin-bottom: 0.8rem;
+  }
+  .not-found a {
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+  .not-found a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,15 @@
+/blog/*  /stories/:splat  301
+/news/*  /stories/:splat  301
+/water-crisis  /the-problem/  301
+/donate  /take-action/  301
+/volunteer  /take-action/  301
+/team  /about/  301
+/mission  /about/  301
+/data  /majimap/  301
+/qr  /know-your-water/  301
+/schools  /water-in-schools/  301
+/report  /resources/  301
+/reports  /resources/  301
+/join  /take-action/  301
+/support  /take-action/  301
+/map  /majimap/  301
