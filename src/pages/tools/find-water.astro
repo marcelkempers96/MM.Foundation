@@ -477,35 +477,37 @@ import '../../styles/tool-ux.css';
   }
 
   function loadAllPoints(userLat, userLon) {
-    // Build Overpass query for water points within ~5km of user position (worldwide)
-    var radius = 5000; // meters
-    var bbox = [
-      (userLat - 0.045).toFixed(4), (userLon - 0.045).toFixed(4),
-      (userLat + 0.045).toFixed(4), (userLon + 0.045).toFixed(4)
-    ].join(',');
+    // Overpass 'around' query: finds water points within radius of a point, worldwide
+    // Includes ALL common water-related OSM tags globally
+    var query = '[out:json][timeout:45];(' +
+      'node["amenity"="drinking_water"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["amenity"="water_point"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["amenity"="fountain"]["drinking_water"="yes"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["amenity"="fountain"]["drinking_water"!="no"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["man_made"="water_tap"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["man_made"="water_well"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["man_made"="water_works"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["man_made"="water_tower"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["natural"="spring"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["drinking_water"="yes"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["emergency"="fire_hydrant"](around:2000,' + userLat + ',' + userLon + ');' +
+      ');out body;';
 
-    var query = '[out:json][timeout:30];(' +
-      'node["amenity"="drinking_water"](' + bbox + ');' +
-      'node["amenity"="water_point"](' + bbox + ');' +
-      'node["man_made"="water_tap"](' + bbox + ');' +
-      'node["man_made"="water_well"](' + bbox + ');' +
-      'node["man_made"="water_works"](' + bbox + ');' +
-      'node["man_made"="water_tower"](' + bbox + ');' +
-      'node["natural"="spring"](' + bbox + ');' +
-      ');out tags;';
-
-    setStatus('Searching for water points near you...');
+    setStatus('Searching OpenStreetMap for water points near you...');
 
     var endpoints = [
       'https://overpass-api.de/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
+      'https://overpass.private.coffee/api/interpreter',
     ];
 
     function tryEndpoint(i) {
       if (i >= endpoints.length) {
-        // Fallback: try cached Nairobi data
-        return loadCachedPoints();
+        setStatus('Could not reach OpenStreetMap. Tap Retry or try again later.');
+        showRetryButton(userLat, userLon);
+        return Promise.resolve([]);
       }
+      setStatus('Searching (' + (i + 1) + '/' + endpoints.length + ')...');
       return fetch(endpoints[i], {
         method: 'POST',
         body: 'data=' + encodeURIComponent(query),
@@ -515,45 +517,70 @@ import '../../styles/tool-ux.css';
         return r.json();
       }).then(function (osm) {
         var points = [];
+        var seen = {};
         var els = (osm && osm.elements) || [];
         for (var j = 0; j < els.length; j++) {
           var el = els[j];
           if (el.lat == null || el.lon == null) continue;
+          var key = el.lat.toFixed(5) + ',' + el.lon.toFixed(5);
+          if (seen[key]) continue;
+          seen[key] = true;
           var p = el.tags || {};
           points.push({
             lat: el.lat, lon: el.lon,
-            name: p.name || p['name:en'] || kindFor(p),
+            name: p.name || p['name:en'] || p['name:nl'] || p['name:fr'] || p['name:de'] || kindFor(p),
             type: kindFor(p), category: typeCategory(p),
             color: colorFor(p), props: p,
           });
         }
         if (points.length === 0) {
-          setStatus('No water points found within 5km. Expanding search...');
+          setStatus('No water points within 5km. Expanding to 15km...');
           return loadExpandedSearch(userLat, userLon, endpoints, 0);
         }
-        setStatus(points.length + ' water points found near you');
+        setStatus(points.length + ' water points found near you (live from OpenStreetMap)');
         return points;
-      }).catch(function () { return tryEndpoint(i + 1); });
+      }).catch(function (err) {
+        console.warn('Overpass endpoint ' + i + ' failed:', err.message);
+        return tryEndpoint(i + 1);
+      });
     }
 
     return tryEndpoint(0);
   }
 
-  function loadExpandedSearch(lat, lon, endpoints, idx) {
-    // Wider 15km search
-    var bbox = [
-      (lat - 0.135).toFixed(4), (lon - 0.135).toFixed(4),
-      (lat + 0.135).toFixed(4), (lon + 0.135).toFixed(4)
-    ].join(',');
-    var query = '[out:json][timeout:30];(' +
-      'node["amenity"="drinking_water"](' + bbox + ');' +
-      'node["amenity"="water_point"](' + bbox + ');' +
-      'node["man_made"="water_tap"](' + bbox + ');' +
-      'node["man_made"="water_well"](' + bbox + ');' +
-      'node["natural"="spring"](' + bbox + ');' +
-      ');out tags;';
+  function showRetryButton(lat, lon) {
+    var existing = document.getElementById('retry-btn');
+    if (existing) existing.remove();
+    var btn = document.createElement('button');
+    btn.id = 'retry-btn';
+    btn.textContent = 'Retry Search';
+    btn.style.cssText = 'margin:1rem auto;display:block;padding:0.8rem 2rem;border-radius:10px;border:none;background:var(--blue);color:white;font-weight:600;cursor:pointer;font-size:0.9rem;';
+    btn.onclick = function() {
+      btn.remove();
+      loadAllPoints(lat, lon).then(function(points) {
+        allPoints = points;
+        renderResults(lat, lon, currentFilter);
+      });
+    };
+    var status = document.getElementById('finder-status');
+    if (status && status.parentNode) status.parentNode.insertBefore(btn, status.nextSibling);
+  }
 
-    if (idx >= endpoints.length) return loadCachedPoints();
+  function loadExpandedSearch(lat, lon, endpoints, idx) {
+    var query = '[out:json][timeout:45];(' +
+      'node["amenity"="drinking_water"](around:15000,' + lat + ',' + lon + ');' +
+      'node["amenity"="water_point"](around:15000,' + lat + ',' + lon + ');' +
+      'node["amenity"="fountain"]["drinking_water"!="no"](around:15000,' + lat + ',' + lon + ');' +
+      'node["man_made"="water_tap"](around:15000,' + lat + ',' + lon + ');' +
+      'node["man_made"="water_well"](around:15000,' + lat + ',' + lon + ');' +
+      'node["natural"="spring"](around:15000,' + lat + ',' + lon + ');' +
+      'node["drinking_water"="yes"](around:15000,' + lat + ',' + lon + ');' +
+      ');out body;';
+
+    if (idx >= endpoints.length) {
+      setStatus('No water points found within 15km. This area may have limited OpenStreetMap data.');
+      return Promise.resolve([]);
+    }
     return fetch(endpoints[idx], {
       method: 'POST',
       body: 'data=' + encodeURIComponent(query),
@@ -563,52 +590,30 @@ import '../../styles/tool-ux.css';
       return r.json();
     }).then(function (osm) {
       var points = [];
+      var seen = {};
       var els = (osm && osm.elements) || [];
       for (var j = 0; j < els.length; j++) {
         var el = els[j];
         if (el.lat == null || el.lon == null) continue;
+        var key = el.lat.toFixed(5) + ',' + el.lon.toFixed(5);
+        if (seen[key]) continue;
+        seen[key] = true;
         var p = el.tags || {};
         points.push({
           lat: el.lat, lon: el.lon,
-          name: p.name || p['name:en'] || kindFor(p),
+          name: p.name || p['name:en'] || p['name:nl'] || p['name:fr'] || p['name:de'] || kindFor(p),
           type: kindFor(p), category: typeCategory(p),
           color: colorFor(p), props: p,
         });
       }
-      setStatus(points.length + ' water points found (15km radius)');
+      if (points.length > 0) {
+        setStatus(points.length + ' water points found (15km radius, live from OpenStreetMap)');
+      } else {
+        setStatus('No water points found within 15km. This area may have limited OpenStreetMap coverage.');
+        showRetryButton(lat, lon);
+      }
       return points;
     }).catch(function () { return loadExpandedSearch(lat, lon, endpoints, idx + 1); });
-  }
-
-  function loadCachedPoints() {
-    // Fallback to cached Nairobi OSM data if Overpass is unavailable
-    return fetch('/data/majimap/osm_water.geojson')
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-      .catch(function () {
-        try {
-          var raw = localStorage.getItem('majimap:osm_water:v1');
-          if (raw) { var obj = JSON.parse(raw); return obj.data || obj; }
-        } catch (e) {}
-        return { type: 'FeatureCollection', features: [] };
-      })
-      .then(function (gj) {
-        var points = [];
-        var feats = gj.features || [];
-        for (var i = 0; i < feats.length; i++) {
-          var f = feats[i];
-          if (!f.geometry || f.geometry.type !== 'Point') continue;
-          var coords = f.geometry.coordinates;
-          var p = f.properties || {};
-          points.push({
-            lat: coords[1], lon: coords[0],
-            name: p.name || p['name:en'] || kindFor(p),
-            type: kindFor(p), category: typeCategory(p),
-            color: colorFor(p), props: p,
-          });
-        }
-        setStatus(points.length + ' points from cached data (Nairobi only)');
-        return points;
-      });
   }
 
   function updateHistogram(points) {

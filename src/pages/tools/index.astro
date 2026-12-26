@@ -114,14 +114,14 @@ const tools = [
 
       <div class="tools-grid fade-in">
         {tools.map(tool => (
-          <a href={tool.href} class="tool-card" style={`border-left: 4px solid ${tool.color}; background: linear-gradient(135deg, ${tool.color}08 0%, var(--white) 100%);`}>
-            <span class="tool-tag" style={`background: ${tool.color}18; color: ${tool.color};`}>{tool.tag}</span>
+          <a href={tool.href} class="tool-card" style={`background: ${tool.color}; color: #fff;`}>
+            <span class="tool-tag">{tool.tag}</span>
             <h3>{tool.title}</h3>
             <p class="tool-desc">{tool.desc}</p>
             <ul class="tool-bullets">
-              {tool.bullets.map(b => <li style={`--check-color: ${tool.color};`}>{b}</li>)}
+              {tool.bullets.map(b => <li>{b}</li>)}
             </ul>
-            <span class="tool-open" style={`color: ${tool.color};`}>Open tool &rarr;</span>
+            <span class="tool-open">Open tool &rarr;</span>
           </a>
         ))}
       </div>
@@ -185,18 +185,18 @@ const tools = [
   .tool-card {
     padding: 2rem;
     border-radius: 16px;
-    border: 1px solid var(--border);
-    background: var(--white);
+    border: none;
     text-decoration: none;
-    color: inherit;
+    color: #fff;
     transition: all 0.3s;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   }
 
   .tool-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(10, 94, 181, 0.12);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
   }
 
   .tool-tag {
@@ -209,18 +209,20 @@ const tools = [
     border-radius: 50px;
     margin-bottom: 0.8rem;
     align-self: flex-start;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
   }
 
   .tool-card h3 {
     font-family: var(--serif);
     font-size: 1.15rem;
-    color: var(--blue-deep);
+    color: #fff;
     margin-bottom: 0.4rem;
   }
 
   .tool-desc {
     font-size: 0.88rem;
-    color: var(--text-light);
+    color: rgba(255, 255, 255, 0.85);
     line-height: 1.6;
     margin-bottom: 0.8rem;
   }
@@ -234,7 +236,7 @@ const tools = [
 
   .tool-bullets li {
     font-size: 0.8rem;
-    color: var(--text-light);
+    color: rgba(255, 255, 255, 0.85);
     padding: 0.2rem 0;
     padding-left: 1rem;
     position: relative;
@@ -245,7 +247,7 @@ const tools = [
     content: '✓';
     position: absolute;
     left: 0;
-    color: var(--check-color, var(--teal));
+    color: rgba(255, 255, 255, 0.9);
     font-weight: 700;
     font-size: 0.75rem;
   }
@@ -253,7 +255,12 @@ const tools = [
   .tool-open {
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--blue);
+    color: #fff;
+    opacity: 0.9;
+  }
+
+  .tool-card:hover .tool-open {
+    opacity: 1;
   }
 
   .guides-intro {
