@@ -1,0 +1,488 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Find Water Near You"
+  description="Find the nearest water point to your location in Nairobi and across Kenya. Taps, boreholes, kiosks, and springs mapped with real data from OpenStreetMap and WPDx."
+  keywords="find water near me Kenya, nearest water point Nairobi, water kiosk near me, borehole near me Kenya, drinking water location Nairobi"
+>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <section class="page-hero">
+    <div class="hero-badge">Tool</div>
+    <h1>Find Water <em>Near You</em></h1>
+    <p>Locate the nearest tap, borehole, kiosk, or spring using live data.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section class="finder-section">
+    <div class="section-inner">
+
+      <!-- Pre-locate state -->
+      <div id="finder-start" class="finder-start">
+        <button id="btn-locate" class="btn-locate" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Find Water Near Me
+        </button>
+        <p class="finder-hint">Uses your phone's GPS. We don't store your location.</p>
+
+        <div class="finder-or">or choose an area</div>
+
+        <select id="area-select" class="area-select">
+          <option value="">Select a Nairobi estate</option>
+          <option value="-1.313,36.788">Kibera</option>
+          <option value="-1.264,36.803">Westlands</option>
+          <option value="-1.291,36.823">CBD / City Centre</option>
+          <option value="-1.260,36.879">Umoja</option>
+          <option value="-1.270,36.845">Eastleigh</option>
+          <option value="-1.321,36.846">South B / South C</option>
+          <option value="-1.242,36.886">Kayole</option>
+          <option value="-1.317,36.769">Karen</option>
+          <option value="-1.267,36.808">Parklands</option>
+          <option value="-1.279,36.829">Pangani</option>
+          <option value="-1.309,36.858">Nairobi West</option>
+          <option value="-1.297,36.773">Lavington</option>
+          <option value="-1.278,36.782">Kilimani</option>
+          <option value="-1.248,36.858">Mathare</option>
+          <option value="-1.300,36.868">Langata</option>
+          <option value="-1.259,36.869">Kariobangi</option>
+          <option value="-1.231,36.891">Ruai</option>
+          <option value="-1.183,36.930">Kangundo Road</option>
+          <option value="-1.219,36.899">Embakasi</option>
+          <option value="-1.332,36.715">Rongai</option>
+        </select>
+      </div>
+
+      <!-- Status -->
+      <div id="finder-status" class="finder-status" style="display:none"></div>
+
+      <!-- Map -->
+      <div id="finder-map-wrap" class="finder-map-wrap" style="display:none">
+        <div id="finder-map" class="finder-map"></div>
+      </div>
+
+      <!-- Results list -->
+      <div id="finder-results" class="finder-results" style="display:none">
+        <h3 id="results-title">Nearest water points</h3>
+        <div id="results-list" class="results-list"></div>
+      </div>
+
+      <!-- MiMaji CTA -->
+      <div id="finder-cta" class="finder-cta" style="display:none">
+        <div class="cta-card">
+          <h4>Want verified, quality-tested water delivered?</h4>
+          <p>Skip the queue. Order clean water on the MiMaji platform.</p>
+          <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Order on MiMaji.co.ke &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .finder-section {
+    padding: 3rem 1rem 5rem;
+  }
+
+  .finder-start {
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .btn-locate {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1rem 2.2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: #fff;
+    background: var(--blue);
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(10, 94, 181, 0.3);
+  }
+
+  .btn-locate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(10, 94, 181, 0.4);
+  }
+
+  .btn-locate:active { transform: scale(0.97); }
+
+  .btn-locate svg { flex-shrink: 0; }
+
+  .finder-hint {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 0.8rem;
+  }
+
+  .finder-or {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin: 1.5rem 0 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .area-select {
+    width: 100%;
+    max-width: 320px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .finder-status {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.95rem;
+    color: var(--text-light);
+  }
+
+  .finder-map-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(10, 94, 181, 0.12);
+    border: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+  }
+
+  .finder-map {
+    width: 100%;
+    height: 420px;
+    background: #eaf2fb;
+  }
+
+  .finder-results {
+    margin-bottom: 2rem;
+  }
+
+  .finder-results h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  :global(.result-item) {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  :global(.result-item:hover) {
+    border-color: var(--blue);
+    box-shadow: 0 4px 16px rgba(10, 94, 181, 0.08);
+  }
+
+  :global(.result-num) {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--blue);
+    min-width: 28px;
+    text-align: center;
+  }
+
+  :global(.result-info) {
+    flex-grow: 1;
+  }
+
+  :global(.result-name) {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--blue-deep);
+  }
+
+  :global(.result-meta) {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 0.15rem;
+  }
+
+  :global(.result-dist) {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  :global(.result-dot) {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .finder-cta {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .cta-card {
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    color: #fff;
+  }
+
+  .cta-card h4 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .cta-card p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 1.2rem;
+  }
+
+  @media (max-width: 600px) {
+    .finder-map { height: 320px; }
+  }
+</style>
+
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script is:inline>
+(function () {
+  var map, userMarker, resultMarkers = [];
+
+  function haversine(lat1, lon1, lat2, lon2) {
+    var R = 6371;
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon/2) * Math.sin(dLon/2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+
+  function colorFor(p) {
+    if (p.amenity === 'drinking_water' || p.amenity === 'water_point') return '#2ca58d';
+    if (p.man_made === 'water_tap') return '#2ca58d';
+    if (p.man_made === 'water_well') return '#8b5a2b';
+    if (p.man_made === 'water_works' || p.man_made === 'water_tower') return '#0a5eb5';
+    if (p.natural === 'spring') return '#1a9641';
+    return '#888';
+  }
+
+  function kindFor(p) {
+    var raw = p.amenity || p.man_made || p.natural || 'water point';
+    return raw.replace(/_/g, ' ');
+  }
+
+  function show(id) { var el = document.getElementById(id); if (el) el.style.display = ''; }
+  function hide(id) { var el = document.getElementById(id); if (el) el.style.display = 'none'; }
+
+  function setStatus(msg) {
+    var el = document.getElementById('finder-status');
+    if (el) { el.textContent = msg; show('finder-status'); }
+  }
+
+  function loadAllPoints() {
+    // OSM from cache/static
+    var osmPromise = fetch('/data/majimap/osm_water.geojson')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .catch(function () {
+        try {
+          var raw = localStorage.getItem('majimap:osm_water:v1');
+          if (raw) { var obj = JSON.parse(raw); return obj.data || obj; }
+        } catch (e) {}
+        return { type: 'FeatureCollection', features: [] };
+      });
+
+    return osmPromise.then(function (gj) {
+      var points = [];
+      var feats = gj.features || [];
+      for (var i = 0; i < feats.length; i++) {
+        var f = feats[i];
+        if (!f.geometry || f.geometry.type !== 'Point') continue;
+        var coords = f.geometry.coordinates;
+        var p = f.properties || {};
+        points.push({
+          lat: coords[1],
+          lon: coords[0],
+          name: p.name || p['name:en'] || kindFor(p),
+          type: kindFor(p),
+          color: colorFor(p),
+          status: 'OSM',
+          source: 'osm',
+          props: p,
+        });
+      }
+      return points;
+    });
+  }
+
+  function runFinder(lat, lon) {
+    setStatus('Finding water points near you...');
+    show('finder-map-wrap');
+
+    if (!map) {
+      map = L.map('finder-map', {
+        scrollWheelZoom: false,
+        preferCanvas: true,
+      }).setView([lat, lon], 14);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors',
+      }).addTo(map);
+    } else {
+      map.setView([lat, lon], 14);
+    }
+
+    // User position marker
+    if (userMarker) map.removeLayer(userMarker);
+    userMarker = L.circleMarker([lat, lon], {
+      radius: 10,
+      fillColor: '#0A5EB5',
+      color: '#fff',
+      weight: 3,
+      fillOpacity: 1,
+    }).addTo(map).bindPopup('You are here').openPopup();
+
+    // Clear old results
+    for (var i = 0; i < resultMarkers.length; i++) map.removeLayer(resultMarkers[i]);
+    resultMarkers = [];
+
+    loadAllPoints().then(function (points) {
+      // Calculate distances
+      for (var i = 0; i < points.length; i++) {
+        points[i].dist = haversine(lat, lon, points[i].lat, points[i].lon);
+      }
+
+      // Sort by distance, take 10 nearest
+      points.sort(function (a, b) { return a.dist - b.dist; });
+      var nearest = points.slice(0, 10);
+
+      if (nearest.length === 0) {
+        setStatus('No water points found nearby. Try the full MajiMap.');
+        return;
+      }
+
+      hide('finder-status');
+      show('finder-results');
+      show('finder-cta');
+
+      var titleEl = document.getElementById('results-title');
+      if (titleEl) titleEl.textContent = nearest.length + ' nearest water points';
+
+      var listEl = document.getElementById('results-list');
+      listEl.innerHTML = '';
+
+      var bounds = L.latLngBounds([[lat, lon]]);
+
+      for (var j = 0; j < nearest.length; j++) {
+        var pt = nearest[j];
+        bounds.extend([pt.lat, pt.lon]);
+
+        // Map marker
+        var marker = L.circleMarker([pt.lat, pt.lon], {
+          radius: 9,
+          fillColor: pt.color,
+          color: '#fff',
+          weight: 2,
+          fillOpacity: 0.9,
+        }).addTo(map);
+        marker.bindPopup(
+          '<strong>' + pt.name + '</strong><br/>' +
+          '<em>' + pt.type + '</em><br/>' +
+          pt.dist.toFixed(2) + ' km away'
+        );
+        resultMarkers.push(marker);
+
+        // List item
+        var item = document.createElement('div');
+        item.className = 'result-item';
+        item.dataset.lat = pt.lat;
+        item.dataset.lon = pt.lon;
+        item.innerHTML =
+          '<span class="result-num">' + (j + 1) + '</span>' +
+          '<span class="result-dot" style="background:' + pt.color + '"></span>' +
+          '<div class="result-info">' +
+            '<div class="result-name">' + pt.name + '</div>' +
+            '<div class="result-meta">' + pt.type + '</div>' +
+          '</div>' +
+          '<span class="result-dist">' + pt.dist.toFixed(1) + ' km</span>';
+        item.addEventListener('click', (function (m, la, lo) {
+          return function () {
+            map.setView([la, lo], 17);
+            m.openPopup();
+          };
+        })(marker, pt.lat, pt.lon));
+        listEl.appendChild(item);
+      }
+
+      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+    }).catch(function () {
+      setStatus('Could not load water point data. Try again later.');
+    });
+  }
+
+  // Locate button
+  var btnLocate = document.getElementById('btn-locate');
+  if (btnLocate) {
+    btnLocate.addEventListener('click', function () {
+      if (!navigator.geolocation) {
+        setStatus('Geolocation is not supported by your browser.');
+        return;
+      }
+      setStatus('Getting your location...');
+      hide('finder-start');
+      navigator.geolocation.getCurrentPosition(
+        function (pos) {
+          runFinder(pos.coords.latitude, pos.coords.longitude);
+        },
+        function () {
+          setStatus('Location access denied. Use the dropdown instead.');
+          show('finder-start');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+  }
+
+  // Area dropdown
+  var areaSelect = document.getElementById('area-select');
+  if (areaSelect) {
+    areaSelect.addEventListener('change', function () {
+      var val = this.value;
+      if (!val) return;
+      var parts = val.split(',');
+      hide('finder-start');
+      runFinder(parseFloat(parts[0]), parseFloat(parts[1]));
+    });
+  }
+})();
+</script>
