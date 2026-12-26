@@ -3,67 +3,75 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const tools = [
   {
-    href: '/majimap/',
-    title: 'MajiMap Nairobi',
-    desc: 'Live water infrastructure map for Nairobi with search and GPS location.',
-    bullets: ['3,000+ water points from OpenStreetMap', 'Search by estate name or use GPS', 'Report issues via WhatsApp'],
-    tag: 'Map',
-    color: '#0A5EB5',
-  },
-  {
-    href: '/tools/kenya-water-map/',
-    title: 'Kenya Water Point Map',
-    desc: 'All 21,310 water points across Kenya. Filter by county, status, and source.',
-    bullets: ['11 counties with WPDx data', 'Filter functional vs broken infrastructure', 'County boundaries overlay'],
-    tag: 'Map',
-    color: '#0A5EB5',
-  },
-  {
     href: '/tools/find-water/',
     title: 'Find Water Near Me',
-    desc: 'Uses your phone GPS to find the closest water points with walking time.',
-    bullets: ['10 nearest points ranked by distance', 'Walking time and distance color-coded', 'Water safety tips included'],
+    desc: 'Uses your phone GPS to find the closest water points anywhere in the world.',
+    bullets: ['Live data from OpenStreetMap', 'Walking time and directions', 'Works in any country'],
     tag: 'Finder',
+    scope: 'Global',
     color: '#1A9E8F',
   },
   {
     href: '/tools/water-quality-check/',
     title: 'Check Your Water Quality',
-    desc: 'Enter your TDS, pH, and turbidity results. Get an instant safety verdict based on WHO and KEBS standards.',
-    bullets: ['TDS, pH, turbidity, color, smell assessment', 'WHO and KEBS guideline comparison', 'Personalized recommendations'],
+    desc: 'Enter TDS, pH, and turbidity results. Get an instant WHO safety verdict.',
+    bullets: ['WHO guideline comparison', 'Visual gauge meters and score', 'Treatment recommendations'],
     tag: 'Checker',
+    scope: 'Global',
     color: '#16a34a',
   },
   {
+    href: '/tools/savings-calculator/',
+    title: 'Water Savings Calculator',
+    desc: 'Find out how much water and money your household can save.',
+    bullets: ['Toggle daily habits to see impact', 'Environmental impact (CO2, energy)', '30-day savings challenge'],
+    tag: 'Calculator',
+    scope: 'Global',
+    color: '#F4A930',
+  },
+  {
     href: '/tools/report-card/',
-    title: 'Estate Water Report Card',
-    desc: 'Get a letter grade (A to F) for your Nairobi estate on price, access, quality, and reliability.',
-    bullets: ['15 Nairobi estates scored', 'Compare two estates side by side', 'Specific tips to improve your situation'],
+    title: 'Water Report Card',
+    desc: 'Get an A-F grade for your area on price, access, quality, and reliability.',
+    bullets: ['15 Nairobi estates pre-loaded', 'Custom mode for any location worldwide', 'Personalized action plan'],
     tag: 'Score',
+    scope: 'Global',
     color: '#dc3545',
+  },
+  {
+    href: '/majimap/',
+    title: 'MajiMap Nairobi',
+    desc: 'Live water infrastructure map for Nairobi with search and GPS.',
+    bullets: ['3,000+ water points from OpenStreetMap', 'Search by estate name or use GPS', 'Report issues via WhatsApp'],
+    tag: 'Map',
+    scope: 'Nairobi',
+    color: '#0A5EB5',
   },
   {
     href: '/tools/price-calculator/',
     title: 'Water Price Calculator',
     desc: 'See what water really costs in your Nairobi estate and find savings.',
-    bullets: ['15 estates, 6 water sources compared', 'Monthly cost by family size', 'Affordability score vs minimum wage'],
+    bullets: ['15 estates, 6 water sources', 'Affordability score vs minimum wage', 'Compare two estates side by side'],
     tag: 'Calculator',
+    scope: 'Nairobi',
     color: '#F4A930',
   },
   {
-    href: '/tools/savings-calculator/',
-    title: 'Water Savings Calculator',
-    desc: 'Find out how much water and money your household can save with simple daily changes.',
-    bullets: ['Toggle habits to see impact', 'Annual savings in litres and KES', 'Benchmark against Kenya average and WHO'],
-    tag: 'Calculator',
-    color: '#F4A930',
+    href: '/tools/kenya-water-map/',
+    title: 'Kenya Water Point Map',
+    desc: 'All 21,310 water points across Kenya. Filter by county, status, and source.',
+    bullets: ['11 counties with WPDx data', 'Export filtered data as CSV', 'Heatmap and full-screen modes'],
+    tag: 'Map',
+    scope: 'Kenya',
+    color: '#0A5EB5',
   },
   {
     href: '/tools/county-dashboard/',
     title: 'County Water Dashboard',
     desc: 'County-by-county water infrastructure stats with source breakdowns.',
-    bullets: ['Sortable by functional rate', 'Download data as CSV', 'Click any county for details'],
+    bullets: ['Sortable by functional rate', 'Download data as CSV', 'Compare counties side by side'],
     tag: 'Dashboard',
+    scope: 'Kenya',
     color: '#3DA5D9',
   },
   {
@@ -72,6 +80,7 @@ const tools = [
     desc: 'Scan the QR code on a MiMaji bottle to verify source and quality.',
     bullets: ['Source, treatment, test results', 'Delivery rider verification', 'No app download needed'],
     tag: 'Checker',
+    scope: 'Nairobi',
     color: '#1A9E8F',
   },
   {
@@ -80,14 +89,16 @@ const tools = [
     desc: 'Estate-by-estate water pricing data for 2026.',
     bullets: ['Price per 20L by estate', 'Vendor vs piped vs delivery', 'The 10x price gap documented'],
     tag: 'Data',
+    scope: 'Nairobi',
     color: '#062E5A',
   },
   {
     href: '/data/water-treatment-methods-comparison/',
     title: 'Treatment Methods Compared',
     desc: '8 water treatment methods side by side.',
-    bullets: ['Cost, effectiveness, ease of use', 'Boiling, chlorination, filters, UV, SODIS', 'Which works best for Kenya households'],
+    bullets: ['Cost, effectiveness, ease of use', 'Boiling, chlorination, filters, UV, SODIS', 'Best options for any household'],
     tag: 'Reference',
+    scope: 'Global',
     color: '#062E5A',
   },
 ];
@@ -112,10 +123,50 @@ const tools = [
       <div class="section-label">Interactive Tools</div>
       <div class="section-title">Pick a Tool</div>
 
+      <h3 class="scope-heading">🌍 Global Tools</h3>
       <div class="tools-grid fade-in">
-        {tools.map(tool => (
+        {tools.filter(t => t.scope === 'Global').map(tool => (
           <a href={tool.href} class="tool-card" style={`background: ${tool.color}; color: #fff;`}>
-            <span class="tool-tag">{tool.tag}</span>
+            <div class="tool-tags">
+              <span class="tool-tag">{tool.tag}</span>
+              <span class="scope-tag">{tool.scope}</span>
+            </div>
+            <h3>{tool.title}</h3>
+            <p class="tool-desc">{tool.desc}</p>
+            <ul class="tool-bullets">
+              {tool.bullets.map(b => <li>{b}</li>)}
+            </ul>
+            <span class="tool-open">Open tool &rarr;</span>
+          </a>
+        ))}
+      </div>
+
+      <h3 class="scope-heading">🇰🇪 Kenya Tools</h3>
+      <div class="tools-grid fade-in">
+        {tools.filter(t => t.scope === 'Kenya').map(tool => (
+          <a href={tool.href} class="tool-card" style={`background: ${tool.color}; color: #fff;`}>
+            <div class="tool-tags">
+              <span class="tool-tag">{tool.tag}</span>
+              <span class="scope-tag">{tool.scope}</span>
+            </div>
+            <h3>{tool.title}</h3>
+            <p class="tool-desc">{tool.desc}</p>
+            <ul class="tool-bullets">
+              {tool.bullets.map(b => <li>{b}</li>)}
+            </ul>
+            <span class="tool-open">Open tool &rarr;</span>
+          </a>
+        ))}
+      </div>
+
+      <h3 class="scope-heading">📍 Nairobi Tools</h3>
+      <div class="tools-grid fade-in">
+        {tools.filter(t => t.scope === 'Nairobi').map(tool => (
+          <a href={tool.href} class="tool-card" style={`background: ${tool.color}; color: #fff;`}>
+            <div class="tool-tags">
+              <span class="tool-tag">{tool.tag}</span>
+              <span class="scope-tag">{tool.scope}</span>
+            </div>
             <h3>{tool.title}</h3>
             <p class="tool-desc">{tool.desc}</p>
             <ul class="tool-bullets">
@@ -207,10 +258,38 @@ const tools = [
     text-transform: uppercase;
     padding: 0.25rem 0.7rem;
     border-radius: 50px;
-    margin-bottom: 0.8rem;
-    align-self: flex-start;
     background: rgba(255, 255, 255, 0.2);
     color: #fff;
+  }
+
+  .tool-tags {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    align-items: center;
+  }
+
+  .scope-tag {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .scope-heading {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--blue-deep);
+    margin: 2.5rem 0 1rem;
+  }
+
+  .scope-heading:first-of-type {
+    margin-top: 1rem;
   }
 
   .tool-card h3 {
