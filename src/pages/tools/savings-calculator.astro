@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
+---
+
+<BaseLayout
+  title="Water Savings Calculator"
+  description="Find out how much water and money your household can save with simple changes. Interactive calculator for Kenyan households."
+  keywords="water savings calculator, save water Kenya, reduce water bill Nairobi, water conservation tips, household water usage"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Free Tool</div>
+    <h1>Water <em>Savings</em> Calculator</h1>
+    <p>See how much water and money your household can save with simple daily changes.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="calc-layout">
+        <div class="calc-inputs">
+          <h3>Your household</h3>
+
+          <div class="slider-field">
+            <label>Family size: <strong id="sc-family-val">4</strong> people</label>
+            <input type="range" id="sc-family" min="1" max="10" value="4" />
+            <div class="slider-labels"><span>1</span><span>5</span><span>10</span></div>
+          </div>
+
+          <div class="slider-field">
+            <label>Water price: <strong id="sc-price-val">25</strong> KES per 20L</label>
+            <input type="range" id="sc-price" min="3" max="60" value="25" />
+            <div class="slider-labels"><span>3 (piped)</span><span>30</span><span>60 (vendor)</span></div>
+          </div>
+
+          <h3>Your daily habits</h3>
+
+          <div class="habit-list" id="sc-habits">
+            <div class="habit-item">
+              <div class="habit-info">
+                <strong>Bathing</strong>
+                <span class="habit-desc" id="sc-bath-desc">Bucket bath: 20L per person</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="sc-bath" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-labels"><span>Bucket</span><span>Shower</span></span>
+              </label>
+            </div>
+            <div class="habit-item">
+              <div class="habit-info">
+                <strong>Washing dishes</strong>
+                <span class="habit-desc" id="sc-dish-desc">Basin: 15L per wash</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="sc-dish" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-labels"><span>Basin</span><span>Running tap</span></span>
+              </label>
+            </div>
+            <div class="habit-item">
+              <div class="habit-info">
+                <strong>Laundry</strong>
+                <span class="habit-desc" id="sc-laundry-desc">By hand: 40L per load</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="sc-laundry" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-labels"><span>By hand</span><span>Machine</span></span>
+              </label>
+            </div>
+            <div class="habit-item">
+              <div class="habit-info">
+                <strong>Toilet flushing</strong>
+                <span class="habit-desc" id="sc-toilet-desc">Pour flush: 6L per use</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="sc-toilet" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-labels"><span>Pour flush</span><span>Cistern</span></span>
+              </label>
+            </div>
+            <div class="habit-item">
+              <div class="habit-info">
+                <strong>Garden / cleaning</strong>
+                <span class="habit-desc" id="sc-garden-desc">Not used: 0L</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="sc-garden" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-labels"><span>No</span><span>Yes</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="fixed-usage">
+            <span>Cooking &amp; drinking: <strong>10L per person</strong> (fixed)</span>
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <h3>Your water usage</h3>
+
+          <div class="result-card current">
+            <div class="result-label">Current daily usage</div>
+            <div class="result-big" id="sc-daily">0</div>
+            <div class="result-unit">litres / day</div>
+          </div>
+
+          <div class="result-row">
+            <div class="result-mini">
+              <div class="result-label">Monthly</div>
+              <div class="result-num" id="sc-monthly">0</div>
+              <div class="result-unit">litres</div>
+            </div>
+            <div class="result-mini">
+              <div class="result-label">Monthly cost</div>
+              <div class="result-num" id="sc-cost">0</div>
+              <div class="result-unit">KES</div>
+            </div>
+            <div class="result-mini">
+              <div class="result-label">Per person / day</div>
+              <div class="result-num" id="sc-perperson">0</div>
+              <div class="result-unit">litres</div>
+            </div>
+          </div>
+
+          <div class="benchmark-bar">
+            <div class="bench-label">Your usage vs benchmarks</div>
+            <div class="bench-track">
+              <div class="bench-marker" id="sc-marker" style="left:30%">
+                <span class="bench-you">You</span>
+              </div>
+              <div class="bench-zone" style="left:0;width:25%" data-label="Kenya avg (50L)"></div>
+              <div class="bench-zone mid" style="left:25%;width:25%" data-label="WHO min (50-100L)"></div>
+              <div class="bench-zone high" style="left:50%;width:50%" data-label="High use (200L+)"></div>
+            </div>
+            <div class="bench-labels">
+              <span>0L</span><span>50L</span><span>100L</span><span>200L</span><span>300L+</span>
+            </div>
+          </div>
+
+          <h3>You could save</h3>
+
+          <div class="savings-list">
+            <div class="saving-item">
+              <span class="saving-icon">🔧</span>
+              <div>
+                <strong>Fix leaking taps</strong>
+                <span class="saving-amount" id="sc-save-leak">Saves 20L/day, <span id="sc-save-leak-kes"></span> KES/year</span>
+              </div>
+            </div>
+            <div class="saving-item">
+              <span class="saving-icon">🌧</span>
+              <div>
+                <strong>Collect rainwater</strong>
+                <span class="saving-amount" id="sc-save-rain">Saves ~50L/day during rainy season, <span id="sc-save-rain-kes"></span> KES/year</span>
+              </div>
+            </div>
+            <div class="saving-item">
+              <span class="saving-icon">♻</span>
+              <div>
+                <strong>Reuse greywater</strong>
+                <span class="saving-amount" id="sc-save-grey">Saves 30L/day for garden/cleaning, <span id="sc-save-grey-kes"></span> KES/year</span>
+              </div>
+            </div>
+            <div class="saving-item">
+              <span class="saving-icon">⏱</span>
+              <div>
+                <strong>Shorter bathing</strong>
+                <span class="saving-amount" id="sc-save-bath">Saves ~20L/day, <span id="sc-save-bath-kes"></span> KES/year</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="total-savings">
+            <div class="savings-label">Total potential annual savings</div>
+            <div class="savings-big" id="sc-total-save-kes">0</div>
+            <div class="savings-unit">KES / year</div>
+            <div class="savings-litres" id="sc-total-save-litres">0 litres / year</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <Comments pageId="savings-calculator" />
+    </div>
+  </section>
+
+  <div class="tool-footer">
+    <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a>.</p>
+    <p>Need quality water at a fair price? <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">Order on MiMaji</a>. Want to learn more? <a href="/data/">Explore our data</a>.</p>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MiMaji Water Savings Calculator",
+    "url": "https://mimaji.org/tools/savings-calculator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KES"},
+    "creator": {"@id": "https://mimaji.org/#organization"}
+  })} />
+</BaseLayout>
+
+<style>
+  .calc-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .calc-inputs h3, .calc-results h3 { font-family: var(--serif); font-size: 1.2rem; color: var(--blue-deep); margin-bottom: 1.2rem; }
+  .slider-field { margin-bottom: 1.5rem; }
+  .slider-field label { font-size: 0.88rem; color: var(--text); display: block; margin-bottom: 0.4rem; }
+  .slider-field label strong { color: var(--blue); font-family: var(--serif); font-size: 1.1rem; }
+  .slider-field input[type="range"] { width: 100%; accent-color: var(--blue); }
+  .slider-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-light); }
+
+  .habit-list { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1rem; }
+  .habit-item { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1rem; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
+  .habit-info strong { display: block; font-size: 0.88rem; color: var(--blue-deep); }
+  .habit-desc { font-size: 0.75rem; color: var(--text-light); }
+  .toggle { position: relative; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+  .toggle input { display: none; }
+  .toggle-slider { width: 44px; height: 24px; background: #16a34a; border-radius: 12px; position: relative; transition: background 0.3s; flex-shrink: 0; }
+  .toggle-slider::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform 0.3s; }
+  .toggle input:checked + .toggle-slider { background: #dc3545; }
+  .toggle input:checked + .toggle-slider::after { transform: translateX(20px); }
+  .toggle-labels { display: none; }
+  .fixed-usage { font-size: 0.82rem; color: var(--text-light); padding: 0.6rem 1rem; background: #f0f9ff; border-radius: 8px; }
+
+  .result-card { text-align: center; padding: 1.5rem; border-radius: 16px; background: linear-gradient(135deg, var(--blue-deep), var(--blue)); color: #fff; margin-bottom: 1rem; }
+  .result-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+  .result-big { font-family: var(--serif); font-size: 3.5rem; font-weight: 700; }
+  .result-unit { font-size: 0.82rem; opacity: 0.7; }
+
+  .result-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; margin-bottom: 1.5rem; }
+  .result-mini { text-align: center; padding: 1rem; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); }
+  .result-num { font-family: var(--serif); font-size: 1.5rem; color: var(--blue); font-weight: 700; }
+
+  .benchmark-bar { margin-bottom: 2rem; }
+  .bench-label { font-size: 0.78rem; color: var(--text-light); margin-bottom: 0.5rem; }
+  .bench-track { position: relative; height: 24px; background: #e2e8f0; border-radius: 12px; overflow: visible; }
+  .bench-zone { position: absolute; top: 0; height: 100%; opacity: 0.3; }
+  .bench-zone { background: #16a34a; border-radius: 12px 0 0 12px; }
+  .bench-zone.mid { background: #ca8a04; border-radius: 0; }
+  .bench-zone.high { background: #dc3545; border-radius: 0 12px 12px 0; }
+  .bench-marker { position: absolute; top: -8px; transform: translateX(-50%); z-index: 2; }
+  .bench-you { display: block; background: var(--blue-deep); color: #fff; padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
+  .bench-you::after { content: ''; display: block; width: 2px; height: 32px; background: var(--blue-deep); margin: 2px auto 0; }
+  .bench-labels { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-light); margin-top: 0.3rem; }
+
+  .savings-list { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.5rem; }
+  .saving-item { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.8rem 1rem; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .saving-icon { font-size: 1.3rem; }
+  .saving-item strong { font-size: 0.88rem; color: var(--blue-deep); display: block; }
+  .saving-amount { font-size: 0.78rem; color: var(--text-light); }
+
+  .total-savings { text-align: center; padding: 1.5rem; border-radius: 16px; background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+  .savings-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+  .savings-big { font-family: var(--serif); font-size: 3rem; font-weight: 700; }
+  .savings-unit { font-size: 0.82rem; opacity: 0.7; }
+  .savings-litres { font-size: 0.82rem; opacity: 0.6; margin-top: 0.3rem; }
+
+  .tool-footer { text-align: center; padding: 2rem; margin-top: 3rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-light); }
+  .tool-footer a { color: var(--blue); font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .calc-layout { grid-template-columns: 1fr; }
+    .result-row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .result-row { grid-template-columns: 1fr; } }
+</style>
+
+<script is:inline>
+(function() {
+  var familySlider = document.getElementById('sc-family');
+  var priceSlider = document.getElementById('sc-price');
+  var familyVal = document.getElementById('sc-family-val');
+  var priceVal = document.getElementById('sc-price-val');
+
+  var habits = {
+    bath: { el: document.getElementById('sc-bath'), desc: document.getElementById('sc-bath-desc'), off: 20, on: 60, offLabel: 'Bucket bath: 20L per person', onLabel: 'Shower: 60L per person' },
+    dish: { el: document.getElementById('sc-dish'), desc: document.getElementById('sc-dish-desc'), off: 15, on: 40, offLabel: 'Basin: 15L per wash', onLabel: 'Running tap: 40L per wash' },
+    laundry: { el: document.getElementById('sc-laundry'), desc: document.getElementById('sc-laundry-desc'), off: 40, on: 80, offLabel: 'By hand: 40L per load', onLabel: 'Machine: 80L per load' },
+    toilet: { el: document.getElementById('sc-toilet'), desc: document.getElementById('sc-toilet-desc'), off: 6, on: 12, offLabel: 'Pour flush: 6L per use (5x/day)', onLabel: 'Cistern: 12L per use (5x/day)' },
+    garden: { el: document.getElementById('sc-garden'), desc: document.getElementById('sc-garden-desc'), off: 0, on: 30, offLabel: 'Not used: 0L', onLabel: 'Garden/cleaning: 30L' },
+  };
+
+  function calc() {
+    var family = parseInt(familySlider.value);
+    var price = parseInt(priceSlider.value);
+    familyVal.textContent = family;
+    priceVal.textContent = price;
+
+    var perPerson = 10; // cooking/drinking
+    perPerson += habits.bath.el.checked ? habits.bath.on : habits.bath.off;
+    var shared = 0;
+    shared += habits.dish.el.checked ? habits.dish.on : habits.dish.off;
+    shared += habits.laundry.el.checked ? habits.laundry.on : habits.laundry.off;
+    var toiletPer = (habits.toilet.el.checked ? habits.toilet.on : habits.toilet.off) * 5;
+    perPerson += toiletPer;
+    var garden = habits.garden.el.checked ? habits.garden.on : habits.garden.off;
+
+    var daily = (perPerson * family) + shared + garden;
+    var monthly = daily * 30;
+    var perPersonDay = Math.round(daily / family);
+    var pricePerLitre = price / 20;
+    var monthlyCost = Math.round(monthly * pricePerLitre);
+
+    document.getElementById('sc-daily').textContent = daily;
+    document.getElementById('sc-monthly').textContent = monthly.toLocaleString();
+    document.getElementById('sc-cost').textContent = 'KES ' + monthlyCost.toLocaleString();
+    document.getElementById('sc-perperson').textContent = perPersonDay;
+
+    // Benchmark marker (0-300L scale)
+    var pct = Math.min(100, Math.max(0, (perPersonDay / 300) * 100));
+    document.getElementById('sc-marker').style.left = pct + '%';
+
+    // Savings calculations
+    var leakSave = 20; // litres/day
+    var rainSave = 50 * 0.5; // 50L/day * ~6 months
+    var greySave = 30;
+    var bathSave = family * 20;
+
+    var priceL = price / 20;
+    var leakKES = Math.round(leakSave * 365 * priceL);
+    var rainKES = Math.round(rainSave * 365 * priceL);
+    var greyKES = Math.round(greySave * 365 * priceL);
+    var bathKES = Math.round(bathSave * 365 * priceL);
+    var totalKES = leakKES + rainKES + greyKES + bathKES;
+    var totalLitres = (leakSave + rainSave + greySave + bathSave) * 365;
+
+    document.getElementById('sc-save-leak-kes').textContent = leakKES.toLocaleString();
+    document.getElementById('sc-save-rain-kes').textContent = rainKES.toLocaleString();
+    document.getElementById('sc-save-grey-kes').textContent = greyKES.toLocaleString();
+    document.getElementById('sc-save-bath-kes').textContent = bathKES.toLocaleString();
+    document.getElementById('sc-total-save-kes').textContent = 'KES ' + totalKES.toLocaleString();
+    document.getElementById('sc-total-save-litres').textContent = totalLitres.toLocaleString() + ' litres / year';
+
+    // Update habit descriptions
+    Object.keys(habits).forEach(function(k) {
+      var h = habits[k];
+      h.desc.textContent = h.el.checked ? h.onLabel : h.offLabel;
+    });
+  }
+
+  familySlider.addEventListener('input', calc);
+  priceSlider.addEventListener('input', calc);
+  Object.keys(habits).forEach(function(k) { habits[k].el.addEventListener('change', calc); });
+  calc();
+})();
+</script>
