@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
+import '../../styles/tool-ux.css';
 ---
 
 <BaseLayout
@@ -20,6 +21,19 @@ import Comments from '../../components/Comments.astro';
   </section>
 
   <section class="tool-section">
+    <div class="how-to-use">
+      <button class="how-to-toggle" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('open');">
+        How to use this tool <span class="arrow">&#9660;</span>
+      </button>
+      <div class="how-to-content">
+        <ol>
+          <li>Tap <strong>Load Water Points</strong> to map 21,000+ water points across Kenya.</li>
+          <li>Filter by status (functional / broken), source type, or county in the sidebar.</li>
+          <li>Click any point on the map for details and to report issues via WhatsApp.</li>
+        </ol>
+      </div>
+    </div>
+
     <div class="tool-layout">
       <!-- Sidebar -->
       <aside class="tool-sidebar" id="sidebar">
@@ -62,8 +76,17 @@ import Comments from '../../components/Comments.astro';
       </aside>
 
       <!-- Map -->
-      <div class="tool-map-wrap">
+      <div class="tool-map-wrap" style="position:relative;">
         <div id="kenya-map" class="tool-map-canvas"></div>
+        <div id="map-load-prompt" class="loading-overlay" style="cursor:pointer;" onclick="document.dispatchEvent(new Event('load-water-data'));">
+          <div class="load-icon" style="width:56px;height:56px;border-radius:50%;background:#0A5EB5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;">&#9660;</div>
+          <div class="load-title" style="font-family:var(--serif);font-size:1.1rem;color:var(--blue-deep);">Load Water Points</div>
+          <div class="load-desc" style="font-size:0.82rem;color:var(--text-light);text-align:center;max-width:280px;">This tool processes 21,000+ water points. Tap to load the data onto the map.</div>
+        </div>
+        <div id="map-loading" class="loading-overlay" style="display:none;">
+          <div class="spinner"></div>
+          <div class="loading-text" id="map-progress">Loading water point data...</div>
+        </div>
       </div>
     </div>
   </section>
@@ -81,6 +104,7 @@ import Comments from '../../components/Comments.astro';
     <div class="tool-footer">
       <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a> using data from <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">WPDx</a> and <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>
       <p>Want the data behind this tool? <a href="/contact/">Contact us</a> or <a href="/data/">explore our data pages</a>.</p>
+      <p class="tool-powered"><span class="privacy-note">No data is sent to our servers. Everything runs in your browser.</span></p>
     </div>
   </div>
 
@@ -434,65 +458,127 @@ import Comments from '../../components/Comments.astro';
       updateStats(filtered);
     }
 
-    // Bind filter events
+    // Bind filter events with debounce
+    var filterTimer;
+    function debouncedFilter() {
+      clearTimeout(filterTimer);
+      filterTimer = setTimeout(applyFilters, 200);
+    }
     document.querySelectorAll('input[data-filter]').forEach(function (cb) {
-      cb.addEventListener('change', applyFilters);
+      cb.addEventListener('change', debouncedFilter);
     });
-    countySelect.addEventListener('change', applyFilters);
+    countySelect.addEventListener('change', debouncedFilter);
 
-    // Load CSV
-    fetch('/Kenya_Data_20260412.csv')
-      .then(function (r) { return r.text(); })
-      .then(function (csv) {
-        var records = parseCSV(csv);
-        var counties = {};
+    // Load CSV only on user action (lazy loading for performance)
+    var loadPrompt = document.getElementById('map-load-prompt');
+    var loadingEl = document.getElementById('map-loading');
+    var progressEl = document.getElementById('map-progress');
 
-        for (var i = 0; i < records.length; i++) {
-          var rec = records[i];
-          var lat = parseFloat(pick(rec, ['#lat_deg', 'lat_deg', 'latitude']));
-          var lng = parseFloat(pick(rec, ['#lon_deg', 'lon_deg', 'longitude']));
-          if (!isFinite(lat) || !isFinite(lng)) continue;
+    function loadData() {
+      loadPrompt.style.display = 'none';
+      loadingEl.style.display = 'flex';
+      progressEl.textContent = 'Downloading water point data...';
 
-          var statusRaw = pick(rec, ['#status_id', 'status_id', '#status']);
-          var sourceRaw = pick(rec, ['#water_source', 'water_source']);
-          var county = pick(rec, ['#adm1', 'adm1']).replace(/^"|"$/g, '');
-          var adm2 = pick(rec, ['#adm2', 'adm2']);
-          var name = pick(rec, ['water_point_name', '#water_point_name', '#activity_id']) || 'Water point';
-          var tech = pick(rec, ['#water_tech', 'water_tech']);
-          var year = pick(rec, ['#install_year', 'install_year']);
-          var mgmt = pick(rec, ['#management', 'management']);
+      fetch('/Kenya_Data_20260412.csv')
+        .then(function (r) { return r.text(); })
+        .then(function (csv) {
+          progressEl.textContent = 'Parsing 21,000+ records...';
+          // Use setTimeout to let the UI update before heavy parsing
+          setTimeout(function() {
+            var records = parseCSV(csv);
+            var counties = {};
 
-          if (county) counties[county] = (counties[county] || 0) + 1;
+            progressEl.textContent = 'Processing water points...';
 
-          allPoints.push({
-            lat: lat,
-            lng: lng,
-            name: name,
-            county: county,
-            adm2: adm2,
-            source: sourceRaw,
-            sourceClass: classifySource(sourceRaw),
-            statusClass: classifyStatus(statusRaw),
-            tech: tech,
-            year: year,
-            mgmt: mgmt,
-          });
-        }
+            for (var i = 0; i < records.length; i++) {
+              var rec = records[i];
+              var lat = parseFloat(pick(rec, ['#lat_deg', 'lat_deg', 'latitude']));
+              var lng = parseFloat(pick(rec, ['#lon_deg', 'lon_deg', 'longitude']));
+              if (!isFinite(lat) || !isFinite(lng)) continue;
 
-        // Populate county dropdown
-        var sortedCounties = Object.keys(counties).sort();
-        for (var c = 0; c < sortedCounties.length; c++) {
-          var opt = document.createElement('option');
-          opt.value = sortedCounties[c];
-          opt.textContent = sortedCounties[c] + ' (' + counties[sortedCounties[c]] + ')';
-          countySelect.appendChild(opt);
-        }
+              var statusRaw = pick(rec, ['#status_id', 'status_id', '#status']);
+              var sourceRaw = pick(rec, ['#water_source', 'water_source']);
+              var county = pick(rec, ['#adm1', 'adm1']).replace(/^"|"$/g, '');
+              var adm2 = pick(rec, ['#adm2', 'adm2']);
+              var name = pick(rec, ['water_point_name', '#water_point_name', '#activity_id']) || 'Water point';
+              var tech = pick(rec, ['#water_tech', 'water_tech']);
+              var year = pick(rec, ['#install_year', 'install_year']);
+              var mgmt = pick(rec, ['#management', 'management']);
 
-        applyFilters();
-      })
-      .catch(function () {
-        totalEl.textContent = 'Error loading data';
-      });
+              if (county) counties[county] = (counties[county] || 0) + 1;
+
+              allPoints.push({
+                lat: lat, lng: lng, name: name, county: county, adm2: adm2,
+                source: sourceRaw, sourceClass: classifySource(sourceRaw),
+                statusClass: classifyStatus(statusRaw),
+                tech: tech, year: year, mgmt: mgmt,
+              });
+            }
+
+            // Populate county dropdown
+            var sortedCounties = Object.keys(counties).sort();
+            for (var c = 0; c < sortedCounties.length; c++) {
+              var opt = document.createElement('option');
+              opt.value = sortedCounties[c];
+              opt.textContent = sortedCounties[c] + ' (' + counties[sortedCounties[c]] + ')';
+              countySelect.appendChild(opt);
+            }
+
+            // Batch-plot markers using requestAnimationFrame to avoid UI freeze
+            progressEl.textContent = 'Plotting ' + allPoints.length + ' water points...';
+            var filtered = allPoints; // initially show all
+            var batchSize = 500;
+            var plotIdx = 0;
+
+            function plotBatch() {
+              var end = Math.min(plotIdx + batchSize, filtered.length);
+              for (var i = plotIdx; i < end; i++) {
+                var pt = filtered[i];
+                var marker = L.circleMarker([pt.lat, pt.lng], {
+                  radius: 5,
+                  fillColor: statusColor(pt.statusClass),
+                  color: '#fff',
+                  weight: 1,
+                  fillOpacity: 0.8,
+                });
+                // Lazy popup binding: only create popup on click
+                (function(point) {
+                  marker.on('click', function() {
+                    if (!this.getPopup()) {
+                      this.bindPopup(
+                        '<strong>' + point.name + '</strong>' +
+                        (point.county ? '<br/><em style="color:#6b7280">' + point.county + '</em>' : '') +
+                        (point.source ? '<br/>Source: ' + point.source : '') +
+                        (point.tech ? '<br/>Tech: ' + point.tech : '') +
+                        '<br/>Status: ' + point.statusClass +
+                        (point.year ? '<br/>Installed: ' + point.year : '') +
+                        (point.mgmt ? '<br/>Management: ' + point.mgmt : '') +
+                        '<br/><a href="https://wa.me/254758434076?text=Report%20issue%20with%20water%20point%20' + encodeURIComponent(point.name) + '%20in%20' + encodeURIComponent(point.county || 'Kenya') + '" target="_blank" rel="noopener noreferrer" style="color:#0A5EB5;font-size:0.8rem;margin-top:4px;display:inline-block;">Report issue via WhatsApp</a>'
+                      ).openPopup();
+                    }
+                  });
+                })(pt);
+                marker.addTo(markerLayer);
+              }
+              plotIdx = end;
+              if (plotIdx < filtered.length) {
+                progressEl.textContent = 'Plotting... ' + plotIdx + '/' + filtered.length;
+                requestAnimationFrame(plotBatch);
+              } else {
+                loadingEl.style.display = 'none';
+                updateStats(filtered);
+              }
+            }
+            plotBatch();
+          }, 50);
+        })
+        .catch(function () {
+          loadingEl.style.display = 'none';
+          totalEl.textContent = 'Error loading data';
+        });
+    }
+
+    document.addEventListener('load-water-data', loadData);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

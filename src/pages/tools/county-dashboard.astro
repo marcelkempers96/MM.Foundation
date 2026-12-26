@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
+import '../../styles/tool-ux.css';
 ---
 
 <BaseLayout
@@ -19,6 +20,19 @@ import Comments from '../../components/Comments.astro';
 
   <section>
     <div class="section-inner">
+      <div class="how-to-use">
+        <button class="how-to-toggle" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('open');">
+          How to use this tool <span class="arrow">&#9660;</span>
+        </button>
+        <div class="how-to-content">
+          <ol>
+            <li>Browse counties sorted by functional water point percentage.</li>
+            <li>Click any county row for a detailed breakdown of water sources.</li>
+            <li>Download the data as CSV for your own analysis.</li>
+          </ol>
+        </div>
+      </div>
+
       <!-- Summary bar -->
       <div class="summary-bar" id="summary-bar">
         <div class="summary-card">
@@ -90,6 +104,7 @@ import Comments from '../../components/Comments.astro';
       <div class="tool-footer">
         <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a> using data from <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">WPDx</a> and <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>
         <p>Want the data behind this tool? <a href="/contact/">Contact us</a> or <a href="/data/">explore our data pages</a>.</p>
+        <p class="tool-powered"><span class="privacy-note">No data is sent to our servers. Everything runs in your browser.</span></p>
       </div>
     </div>
   </section>
@@ -612,15 +627,35 @@ import Comments from '../../components/Comments.astro';
       tbody.querySelectorAll('tr').forEach(function(r){ r.classList.remove('active'); });
     });
 
-    // Search filter
+    // Search filter with debounce
     var searchInput = document.getElementById('county-search');
     if (searchInput) {
+      var searchTimer;
       searchInput.addEventListener('input', function () {
-        var q = this.value.toLowerCase();
-        tbody.querySelectorAll('tr').forEach(function (row) {
-          var name = (row.dataset.county || '').toLowerCase();
-          row.style.display = name.indexOf(q) !== -1 ? '' : 'none';
-        });
+        clearTimeout(searchTimer);
+        var self = this;
+        searchTimer = setTimeout(function() {
+          var q = self.value.toLowerCase();
+          var visibleCount = 0;
+          tbody.querySelectorAll('tr').forEach(function (row) {
+            var name = (row.dataset.county || '').toLowerCase();
+            var show = name.indexOf(q) !== -1;
+            row.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
+          });
+          if (visibleCount === 0 && q) {
+            if (!document.getElementById('empty-search-msg')) {
+              var msg = document.createElement('p');
+              msg.id = 'empty-search-msg';
+              msg.className = 'empty-state';
+              msg.textContent = 'No counties match "' + self.value + '". Try a different name.';
+              tbody.parentNode.after(msg);
+            }
+          } else {
+            var existingMsg = document.getElementById('empty-search-msg');
+            if (existingMsg) existingMsg.remove();
+          }
+        }, 200);
       });
     }
 

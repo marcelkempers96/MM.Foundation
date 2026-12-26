@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
+import '../../styles/tool-ux.css';
 ---
 
 <BaseLayout
@@ -19,6 +20,19 @@ import Comments from '../../components/Comments.astro';
 
   <section>
     <div class="section-inner">
+      <div class="how-to-use">
+        <button class="how-to-toggle" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('open');">
+          How to use this tool <span class="arrow">&#9660;</span>
+        </button>
+        <div class="how-to-content">
+          <ol>
+            <li>Select your Nairobi estate from the dropdown.</li>
+            <li>Choose your water source type (vendor, kiosk, piped, etc.).</li>
+            <li>Adjust family size to see your estimated monthly water cost.</li>
+            <li>Compare prices and see how much you could save.</li>
+          </ol>
+        </div>
+      </div>
       <div class="calc-container fade-in">
 
         <div class="calc-inputs">

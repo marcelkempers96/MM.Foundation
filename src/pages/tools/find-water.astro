@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
+import '../../styles/tool-ux.css';
 ---
 
 <BaseLayout
@@ -21,6 +22,18 @@ import Comments from '../../components/Comments.astro';
 
   <section class="finder-section">
     <div class="section-inner">
+      <div class="how-to-use">
+        <button class="how-to-toggle" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.nextElementSibling.classList.toggle('open');">
+          How to use this tool <span class="arrow">&#9660;</span>
+        </button>
+        <div class="how-to-content">
+          <ol>
+            <li>Tap <strong>Find Water Near Me</strong> to use GPS, or select a Nairobi estate from the dropdown.</li>
+            <li>See the 10 nearest water points with estimated walking time and distance.</li>
+            <li>Tap any result to zoom in on the map. Green = close, yellow = moderate, red = far.</li>
+          </ol>
+        </div>
+      </div>
 
       <!-- Pre-locate state -->
       <div id="finder-start" class="finder-start">
