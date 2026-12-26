@@ -1,0 +1,680 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
+---
+
+<BaseLayout
+  title="Water Impact Tracker"
+  description="Track your water-positive actions. Log refills, water savings, and quality tests. See your total impact in litres saved, plastic bottles avoided, and CO2 prevented."
+  keywords="water impact tracker, water savings tracker, plastic bottles saved, water footprint tracker, personal water impact, track water savings"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Free Tool</div>
+    <h1>Your Water <em>Impact</em></h1>
+    <p>Log your water-positive actions. See how much you've saved.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+
+      <!-- Impact dashboard -->
+      <div class="impact-dash" id="impact-dash">
+        <div class="dash-hero">
+          <div class="dash-level" id="dash-level">Water Saver</div>
+          <div class="dash-litres"><span id="dash-litres-num">0</span><span class="dash-unit">litres saved</span></div>
+        </div>
+        <div class="dash-stats">
+          <div class="dash-stat">
+            <span class="ds-num" id="ds-bottles">0</span>
+            <span class="ds-label">bottles avoided</span>
+          </div>
+          <div class="dash-stat">
+            <span class="ds-num" id="ds-co2">0</span>
+            <span class="ds-label">kg CO₂ prevented</span>
+          </div>
+          <div class="dash-stat">
+            <span class="ds-num" id="ds-streak">0</span>
+            <span class="ds-label">day streak</span>
+          </div>
+          <div class="dash-stat">
+            <span class="ds-num" id="ds-actions">0</span>
+            <span class="ds-label">actions logged</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly chart -->
+      <div class="weekly-chart" id="weekly-chart">
+        <h3>Last 7 Days</h3>
+        <div class="chart-bars" id="chart-bars"></div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="actions-panel">
+        <h3>Log an Action</h3>
+        <div class="action-grid" id="action-grid">
+          <button class="action-btn" data-litres="0.5" data-bottles="1" data-label="Refilled bottle">
+            <span class="ab-icon">🔄</span>
+            <span class="ab-text">Refilled my bottle</span>
+            <span class="ab-impact">+1 bottle saved</span>
+          </button>
+          <button class="action-btn" data-litres="40" data-bottles="0" data-label="Bucket bath">
+            <span class="ab-icon">🪣</span>
+            <span class="ab-text">Bucket instead of shower</span>
+            <span class="ab-impact">+40L saved</span>
+          </button>
+          <button class="action-btn" data-litres="20" data-bottles="0" data-label="Fixed leak">
+            <span class="ab-icon">🔧</span>
+            <span class="ab-text">Fixed a leaking tap</span>
+            <span class="ab-impact">+20L/day saved</span>
+          </button>
+          <button class="action-btn" data-litres="0" data-bottles="0" data-label="Tested water">
+            <span class="ab-icon">🔬</span>
+            <span class="ab-text">Tested my water quality</span>
+            <span class="ab-impact">+1 test</span>
+          </button>
+          <button class="action-btn" data-litres="0" data-bottles="0" data-label="Shared info">
+            <span class="ab-icon">📢</span>
+            <span class="ab-text">Shared water info</span>
+            <span class="ab-impact">+1 share</span>
+          </button>
+          <button class="action-btn" data-litres="15" data-bottles="0" data-label="Basin dishes">
+            <span class="ab-icon">🍽️</span>
+            <span class="ab-text">Washed dishes in basin</span>
+            <span class="ab-impact">+15L saved</span>
+          </button>
+          <button class="action-btn" data-litres="30" data-bottles="0" data-label="Collected rain">
+            <span class="ab-icon">🌧️</span>
+            <span class="ab-text">Collected rainwater</span>
+            <span class="ab-impact">+30L collected</span>
+          </button>
+          <button class="action-btn" data-litres="10" data-bottles="0" data-label="Reused greywater">
+            <span class="ab-icon">♻️</span>
+            <span class="ab-text">Reused greywater</span>
+            <span class="ab-impact">+10L saved</span>
+          </button>
+        </div>
+
+        <div class="custom-action">
+          <input type="text" id="custom-label" placeholder="Custom action..." />
+          <input type="number" id="custom-litres" placeholder="Litres" min="0" />
+          <button class="action-btn-small" id="custom-log">Log</button>
+        </div>
+      </div>
+
+      <!-- Action history -->
+      <div class="history-panel">
+        <h3>Recent Activity</h3>
+        <div id="history-list" class="history-list"></div>
+        <div class="history-actions">
+          <button class="btn-small" id="btn-share" onclick="shareImpact()">Share My Impact</button>
+          <button class="btn-small" id="btn-print" onclick="printCertificate()">Print Certificate</button>
+          <button class="btn-small btn-danger" id="btn-clear" onclick="if(confirm('Clear all data?')){localStorage.removeItem('mimaji-impact');location.reload();}">Reset</button>
+        </div>
+      </div>
+
+      <p class="privacy-note">Your data is stored locally on your device. Nothing is sent to our servers.</p>
+
+      <!-- Certificate (hidden, for print) -->
+      <div id="certificate" class="certificate" style="display:none;">
+        <div class="cert-inner">
+          <div class="cert-header">WATER IMPACT CERTIFICATE</div>
+          <div class="cert-logo">MiMaji Foundation</div>
+          <div class="cert-body">
+            <p>This certifies that</p>
+            <div class="cert-name" id="cert-name">Water Champion</div>
+            <p>has saved</p>
+            <div class="cert-big" id="cert-litres">0 litres</div>
+            <p>of water and avoided</p>
+            <div class="cert-big" id="cert-bottles">0 plastic bottles</div>
+            <p id="cert-since">since December 2026</p>
+          </div>
+          <div class="cert-footer">Verified by MiMaji Foundation &bull; mimaji.org/tools/impact-tracker</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <Comments pageId="impact-tracker" />
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">Every Drop Counts</div>
+    <p>Find water, check quality, save more. Use our free tools to make a difference.</p>
+    <div class="cta-buttons">
+      <a href="/tools/find-water/" class="btn btn-white">Find Water &rarr;</a>
+      <a href="/tools/water-quality-check/" class="btn btn-outline">Check Quality</a>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MiMaji Water Impact Tracker",
+    "url": "https://mimaji.org/tools/impact-tracker/",
+    "description": "Track your water-positive actions. Log refills, savings, and quality tests.",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "creator": {"@id": "https://mimaji.org/#organization"}
+  })} />
+</BaseLayout>
+
+<style>
+  .impact-dash {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 50%, var(--sky) 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .impact-dash.levelup {
+    animation: levelPulse 0.6s ease;
+  }
+
+  @keyframes levelPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); box-shadow: 0 0 40px rgba(244, 169, 48, 0.4); }
+  }
+
+  .dash-level {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.15);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    color: var(--gold);
+  }
+
+  .dash-litres {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .dash-litres span:first-child {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .dash-unit {
+    font-size: 1.1rem;
+    opacity: 0.7;
+  }
+
+  .dash-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .dash-stat {
+    text-align: center;
+  }
+
+  .ds-num {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.8rem;
+  }
+
+  .ds-label {
+    font-size: 0.72rem;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Weekly chart */
+  .weekly-chart {
+    margin-bottom: 2rem;
+  }
+
+  .weekly-chart h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    height: 120px;
+    padding: 0 0.5rem;
+  }
+
+  .chart-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+  }
+
+  .chart-bar .bar-fill {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    background: var(--blue);
+    transition: height 0.4s ease;
+    min-height: 2px;
+  }
+
+  .chart-bar .bar-label {
+    font-size: 0.65rem;
+    color: var(--text-light);
+    margin-top: 0.3rem;
+  }
+
+  .chart-bar .bar-value {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--blue-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  /* Action buttons */
+  .actions-panel {
+    margin-bottom: 2rem;
+  }
+
+  .actions-panel h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .action-btn:hover {
+    border-color: var(--blue);
+    box-shadow: 0 4px 16px rgba(10,94,181,0.1);
+  }
+
+  .action-btn:active {
+    transform: scale(0.96);
+    background: var(--blue-light);
+  }
+
+  .action-btn.logged {
+    animation: logFlash 0.4s ease;
+  }
+
+  @keyframes logFlash {
+    0% { background: var(--white); }
+    50% { background: #d1fae5; border-color: #16a34a; }
+    100% { background: var(--white); }
+  }
+
+  .ab-icon { font-size: 1.5rem; }
+  .ab-text { font-size: 0.82rem; font-weight: 600; color: var(--blue-deep); }
+  .ab-impact { font-size: 0.7rem; color: var(--teal); font-weight: 600; }
+
+  .custom-action {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .custom-action input[type="text"] {
+    flex: 1;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-family: inherit;
+  }
+
+  .custom-action input[type="number"] {
+    width: 80px;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-family: inherit;
+  }
+
+  .action-btn-small {
+    padding: 0.65rem 1.2rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+
+  /* History */
+  .history-panel h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .history-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+  }
+
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .hi-label { color: var(--text); font-weight: 500; }
+  .hi-impact { color: var(--teal); font-weight: 600; font-size: 0.8rem; }
+  .hi-date { color: var(--text-light); font-size: 0.72rem; }
+
+  .history-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-small {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--blue);
+    cursor: pointer;
+  }
+
+  .btn-small:hover { background: var(--blue-light); }
+  .btn-danger { color: #dc3545; }
+  .btn-danger:hover { background: #fef2f2; }
+
+  .privacy-note {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 1.5rem;
+  }
+
+  /* Certificate */
+  .certificate {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .cert-inner {
+    background: #fff;
+    border-radius: 16px;
+    padding: 3rem;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    border: 3px solid var(--gold);
+  }
+
+  .cert-header {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .cert-logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--blue-deep);
+    margin-bottom: 1.5rem;
+  }
+
+  .cert-body p { font-size: 0.85rem; color: var(--text-light); margin: 0.3rem 0; }
+  .cert-name { font-family: var(--serif); font-size: 1.5rem; color: var(--blue-deep); margin: 0.5rem 0; }
+  .cert-big { font-family: var(--serif); font-size: 2rem; color: var(--blue); margin: 0.5rem 0; }
+  .cert-footer { font-size: 0.7rem; color: var(--text-light); margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+  @media print {
+    .site-header, .site-footer, .page-hero, .hero-wave, .cta-section,
+    .actions-panel, .history-panel, .weekly-chart, .privacy-note,
+    .community-section { display: none !important; }
+    .certificate { position: static; background: none; padding: 0; }
+    .cert-inner { border: 2px solid #ccc; box-shadow: none; }
+  }
+
+  @media (max-width: 600px) {
+    .dash-stats { grid-template-columns: repeat(2, 1fr); }
+    .action-grid { grid-template-columns: 1fr; }
+    .custom-action { flex-wrap: wrap; }
+    .custom-action input[type="text"] { width: 100%; }
+  }
+</style>
+
+<script is:inline>
+(function() {
+  var STORAGE_KEY = 'mimaji-impact';
+  var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function getData() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { actions: [], startDate: new Date().toISOString() }; }
+    catch(e) { return { actions: [], startDate: new Date().toISOString() }; }
+  }
+
+  function saveData(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+
+  function today() { return new Date().toISOString().slice(0, 10); }
+
+  function totals(data) {
+    var litres = 0, bottles = 0, actions = 0;
+    var days = {};
+    for (var i = 0; i < data.actions.length; i++) {
+      var a = data.actions[i];
+      litres += a.litres || 0;
+      bottles += a.bottles || 0;
+      actions++;
+      days[a.date] = true;
+    }
+    var streak = 0;
+    var d = new Date();
+    for (var s = 0; s < 365; s++) {
+      var key = d.toISOString().slice(0, 10);
+      if (days[key]) { streak++; d.setDate(d.getDate() - 1); }
+      else break;
+    }
+    return { litres: litres, bottles: bottles, co2: (bottles * 0.08).toFixed(1), streak: streak, actions: actions };
+  }
+
+  function level(litres) {
+    if (litres >= 2000) return 'Water Hero';
+    if (litres >= 500) return 'Water Champion';
+    if (litres >= 100) return 'Water Guardian';
+    return 'Water Saver';
+  }
+
+  function render() {
+    var data = getData();
+    var t = totals(data);
+
+    document.getElementById('dash-litres-num').textContent = Math.round(t.litres).toLocaleString();
+    document.getElementById('ds-bottles').textContent = t.bottles;
+    document.getElementById('ds-co2').textContent = t.co2;
+    document.getElementById('ds-streak').textContent = t.streak;
+    document.getElementById('ds-actions').textContent = t.actions;
+    document.getElementById('dash-level').textContent = level(t.litres);
+
+    // Weekly chart
+    var chartEl = document.getElementById('chart-bars');
+    chartEl.innerHTML = '';
+    var maxDay = 1;
+    var weekData = [];
+    for (var w = 6; w >= 0; w--) {
+      var d = new Date(); d.setDate(d.getDate() - w);
+      var key = d.toISOString().slice(0, 10);
+      var dayTotal = 0;
+      for (var i = 0; i < data.actions.length; i++) {
+        if (data.actions[i].date === key) dayTotal += (data.actions[i].litres || 0);
+      }
+      if (dayTotal > maxDay) maxDay = dayTotal;
+      weekData.push({ day: DAYS[d.getDay()], total: dayTotal });
+    }
+    for (var j = 0; j < weekData.length; j++) {
+      var pct = Math.max(2, (weekData[j].total / maxDay) * 100);
+      var bar = document.createElement('div');
+      bar.className = 'chart-bar';
+      bar.innerHTML = '<div class="bar-value">' + (weekData[j].total > 0 ? Math.round(weekData[j].total) + 'L' : '') + '</div>' +
+        '<div class="bar-fill" style="height:' + pct + '%;' + (weekData[j].total === 0 ? 'background:#e8ecf1;' : '') + '"></div>' +
+        '<div class="bar-label">' + weekData[j].day + '</div>';
+      chartEl.appendChild(bar);
+    }
+
+    // History
+    var histEl = document.getElementById('history-list');
+    histEl.innerHTML = '';
+    var recent = data.actions.slice(-20).reverse();
+    if (recent.length === 0) {
+      histEl.innerHTML = '<p style="color:var(--text-light);font-size:0.85rem;">No actions yet. Tap a button above to start tracking!</p>';
+    }
+    for (var h = 0; h < recent.length; h++) {
+      var a = recent[h];
+      var item = document.createElement('div');
+      item.className = 'history-item';
+      var impact = '';
+      if (a.litres > 0) impact = '+' + a.litres + 'L';
+      if (a.bottles > 0) impact += (impact ? ' ' : '') + '+' + a.bottles + ' bottle';
+      if (!impact) impact = 'logged';
+      item.innerHTML = '<span class="hi-label">' + (a.label || 'Action') + '</span>' +
+        '<span class="hi-impact">' + impact + '</span>' +
+        '<span class="hi-date">' + a.date + '</span>';
+      histEl.appendChild(item);
+    }
+  }
+
+  function logAction(label, litres, bottles) {
+    var data = getData();
+    var prevLevel = level(totals(data).litres);
+    data.actions.push({ label: label, litres: litres, bottles: bottles, date: today(), time: Date.now() });
+    saveData(data);
+    var newLevel = level(totals(data).litres);
+    render();
+    if (newLevel !== prevLevel) {
+      document.getElementById('impact-dash').classList.add('levelup');
+      setTimeout(function() { document.getElementById('impact-dash').classList.remove('levelup'); }, 700);
+    }
+  }
+
+  // Action buttons
+  document.querySelectorAll('.action-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var litres = parseFloat(btn.dataset.litres) || 0;
+      var bottles = parseInt(btn.dataset.bottles) || 0;
+      var label = btn.dataset.label || 'Action';
+      logAction(label, litres, bottles);
+      btn.classList.add('logged');
+      setTimeout(function() { btn.classList.remove('logged'); }, 500);
+    });
+  });
+
+  // Custom action
+  document.getElementById('custom-log').addEventListener('click', function() {
+    var label = document.getElementById('custom-label').value.trim();
+    var litres = parseFloat(document.getElementById('custom-litres').value) || 0;
+    if (!label) return;
+    logAction(label, litres, 0);
+    document.getElementById('custom-label').value = '';
+    document.getElementById('custom-litres').value = '';
+  });
+
+  render();
+})();
+
+function shareImpact() {
+  var data;
+  try { data = JSON.parse(localStorage.getItem('mimaji-impact')) || { actions: [] }; } catch(e) { data = { actions: [] }; }
+  var litres = 0, bottles = 0;
+  for (var i = 0; i < data.actions.length; i++) {
+    litres += data.actions[i].litres || 0;
+    bottles += data.actions[i].bottles || 0;
+  }
+  var text = "I've saved " + Math.round(litres) + " litres of water and avoided " + bottles + " plastic bottles. Track your impact at mimaji.org/tools/impact-tracker/";
+  if (navigator.share) {
+    navigator.share({ title: 'My Water Impact', text: text, url: 'https://mimaji.org/tools/impact-tracker/' });
+  } else {
+    navigator.clipboard.writeText(text).then(function() { alert('Copied to clipboard!'); });
+  }
+}
+
+function printCertificate() {
+  var data;
+  try { data = JSON.parse(localStorage.getItem('mimaji-impact')) || { actions: [], startDate: new Date().toISOString() }; } catch(e) { data = { actions: [], startDate: new Date().toISOString() }; }
+  var litres = 0, bottles = 0;
+  for (var i = 0; i < data.actions.length; i++) {
+    litres += data.actions[i].litres || 0;
+    bottles += data.actions[i].bottles || 0;
+  }
+  var lvl = litres >= 2000 ? 'Water Hero' : litres >= 500 ? 'Water Champion' : litres >= 100 ? 'Water Guardian' : 'Water Saver';
+  document.getElementById('cert-name').textContent = lvl;
+  document.getElementById('cert-litres').textContent = Math.round(litres) + ' litres';
+  document.getElementById('cert-bottles').textContent = bottles + ' plastic bottles';
+  var start = new Date(data.startDate);
+  document.getElementById('cert-since').textContent = 'since ' + start.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  document.getElementById('certificate').style.display = 'flex';
+  document.getElementById('certificate').onclick = function(e) {
+    if (e.target === document.getElementById('certificate')) {
+      document.getElementById('certificate').style.display = 'none';
+    }
+  };
+  setTimeout(function() { window.print(); }, 300);
+}
+</script>

@@ -1,0 +1,491 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
+---
+
+<BaseLayout
+  title="Global Water Point Map"
+  description="Find drinking water, taps, boreholes, springs, and free refill points anywhere in the world. Live data from OpenStreetMap."
+  keywords="global water map, find water worldwide, water points map, drinking water map, free water refill map, water fountain map, borehole map"
+>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <section class="page-hero">
+    <div class="hero-badge">Global Tool</div>
+    <h1>Global Water <em>Map</em></h1>
+    <p>Find drinking water, taps, boreholes, springs, and free refill points anywhere in the world.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section class="tool-section">
+    <div class="section-inner">
+      <div class="gmap-controls">
+        <div class="gmap-search">
+          <input type="text" id="gmap-search-input" placeholder="Search a city or country..." />
+          <button id="gmap-search-btn">Search</button>
+          <button id="gmap-locate-btn" title="My location">📍</button>
+        </div>
+        <div class="gmap-status" id="gmap-status">Zoom into any area to load water points</div>
+      </div>
+
+      <div class="gmap-wrap">
+        <div id="global-map" class="gmap-canvas"></div>
+        <div class="gmap-loading" id="gmap-loading" style="display:none;">
+          <div class="gmap-spinner"></div>
+        </div>
+      </div>
+
+      <div class="gmap-legend-bar">
+        <span class="gmap-chip"><span class="gmap-dot" style="background:#2ca58d"></span> Drinking water / tap</span>
+        <span class="gmap-chip"><span class="gmap-dot" style="background:#8b5a2b"></span> Well / borehole</span>
+        <span class="gmap-chip"><span class="gmap-dot" style="background:#0a5eb5"></span> Water works</span>
+        <span class="gmap-chip"><span class="gmap-dot" style="background:#1a9641"></span> Spring</span>
+        <span class="gmap-chip"><span class="gmap-dot" style="background:#8b5cf6"></span> Free refill</span>
+        <span class="gmap-chip"><span class="gmap-dot" style="background:#3DA5D9"></span> Fountain</span>
+      </div>
+
+      <div class="gmap-meta">
+        <span id="gmap-count"><strong>0</strong> water points loaded</span>
+        <a href="/tools/submit-water-point/">Know a water point? Add it to the map &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">Water data, open and free.</div>
+    <p>All data comes from OpenStreetMap contributors worldwide. Help grow the map by submitting water points you know.</p>
+    <div class="cta-buttons">
+      <a href="/tools/submit-water-point/" class="btn btn-white">Submit a Water Point &rarr;</a>
+      <a href="/tools/find-water/" class="btn btn-outline">Find Water Near Me</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <Comments pageId="global-water-map" />
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Global Water Point Map",
+    "url": "https://mimaji.org/tools/global-water-map/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "description": "Find drinking water, taps, boreholes, springs, and free refill points anywhere in the world using live OpenStreetMap data."
+  })} />
+</BaseLayout>
+
+<style>
+  .tool-section { padding: 2rem 0 4rem; }
+
+  .gmap-controls { margin-bottom: 1rem; }
+
+  .gmap-search {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    max-width: 600px;
+  }
+
+  .gmap-search input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+
+  .gmap-search input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  .gmap-search button {
+    padding: 0.75rem 1.2rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .gmap-search button:hover { background: var(--blue-deep); }
+
+  #gmap-locate-btn {
+    padding: 0.75rem;
+    min-width: 44px;
+    font-size: 1.1rem;
+    background: var(--teal);
+  }
+
+  #gmap-locate-btn:hover { background: #158a7d; }
+
+  .gmap-status {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    padding: 0.4rem 0;
+  }
+
+  .gmap-wrap {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(10, 94, 181, 0.12);
+    border: 1px solid var(--border);
+  }
+
+  .gmap-canvas {
+    width: 100%;
+    height: 600px;
+    background: #eaf2fb;
+  }
+
+  .gmap-loading {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255,255,255,0.9);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 600;
+    font-size: 0.8rem;
+    color: var(--text-light);
+  }
+
+  .gmap-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #e8ecf1;
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .gmap-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    margin-top: 1rem;
+    padding: 0.8rem 1.2rem;
+    background: var(--sand);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .gmap-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  .gmap-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+  }
+
+  .gmap-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .gmap-meta strong {
+    color: var(--blue);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+  }
+
+  .gmap-meta a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .gmap-meta a:hover { text-decoration: underline; }
+
+  @media (max-width: 700px) {
+    .gmap-canvas { height: 450px; }
+    .gmap-search { flex-wrap: wrap; }
+    .gmap-search input { min-width: 100%; }
+  }
+</style>
+
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script is:inline>
+(function () {
+  function init() {
+    if (typeof L === 'undefined') return setTimeout(init, 80);
+    var el = document.getElementById('global-map');
+    if (!el || el.dataset.inited === '1') return;
+    el.dataset.inited = '1';
+
+    var statusEl = document.getElementById('gmap-status');
+    var countEl = document.getElementById('gmap-count');
+    var loadingEl = document.getElementById('gmap-loading');
+    var totalLoaded = 0;
+
+    var map = L.map('global-map', {
+      preferCanvas: true,
+      scrollWheelZoom: true,
+      zoomControl: true,
+    }).setView([20, 0], 2);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot; MiMaji Foundation',
+    }).addTo(map);
+
+    var waterLayer = L.layerGroup().addTo(map);
+    var queriedAreas = [];
+    var debounceTimer = null;
+    var endpoints = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter',
+      'https://overpass.private.coffee/api/interpreter',
+    ];
+    var currentEndpoint = 0;
+
+    function colorFor(tags) {
+      if (tags.refill === 'yes') return '#8b5cf6';
+      if (tags.amenity === 'cafe' || tags.amenity === 'restaurant' || tags.amenity === 'pub' || tags.amenity === 'fast_food') return '#8b5cf6';
+      if (tags.amenity === 'fountain') return '#3DA5D9';
+      if (tags.amenity === 'drinking_water' || tags.amenity === 'water_point' || tags.man_made === 'water_tap') return '#2ca58d';
+      if (tags.man_made === 'water_well') return '#8b5a2b';
+      if (tags.man_made === 'water_works' || tags.man_made === 'water_tower') return '#0a5eb5';
+      if (tags.natural === 'spring') return '#1a9641';
+      return '#2ca58d';
+    }
+
+    function kindFor(tags) {
+      if (tags.refill === 'yes') return 'Free refill';
+      if (tags.amenity === 'cafe') return 'Cafe (refill)';
+      if (tags.amenity === 'restaurant') return 'Restaurant (refill)';
+      if (tags.amenity === 'fountain') return 'Fountain';
+      if (tags.amenity === 'drinking_water') return 'Drinking water';
+      if (tags.amenity === 'water_point') return 'Water point';
+      if (tags.man_made === 'water_tap') return 'Water tap';
+      if (tags.man_made === 'water_well') return 'Well / borehole';
+      if (tags.man_made === 'water_works') return 'Water works';
+      if (tags.man_made === 'water_tower') return 'Water tower';
+      if (tags.natural === 'spring') return 'Spring';
+      if (tags.drinking_water === 'yes') return 'Drinking water';
+      return 'Water point';
+    }
+
+    function alreadyQueried(bounds) {
+      var s = bounds.getSouth(), w = bounds.getWest(), n = bounds.getNorth(), e = bounds.getEast();
+      for (var i = 0; i < queriedAreas.length; i++) {
+        var a = queriedAreas[i];
+        if (s >= a.s && w >= a.w && n <= a.n && e <= a.e) return true;
+      }
+      return false;
+    }
+
+    function loadWaterPoints() {
+      var zoom = map.getZoom();
+      if (zoom < 12) {
+        statusEl.textContent = 'Zoom in closer to load water points (level 12+, currently ' + zoom + ')';
+        return;
+      }
+
+      var bounds = map.getBounds();
+      if (alreadyQueried(bounds)) {
+        return;
+      }
+
+      var pad = 0.005;
+      var bbox = [
+        (bounds.getSouth() - pad).toFixed(5),
+        (bounds.getWest() - pad).toFixed(5),
+        (bounds.getNorth() + pad).toFixed(5),
+        (bounds.getEast() + pad).toFixed(5)
+      ].join(',');
+
+      var query = '[out:json][timeout:25];(' +
+        'node["amenity"="drinking_water"](' + bbox + ');' +
+        'node["amenity"="water_point"](' + bbox + ');' +
+        'node["amenity"="fountain"]["drinking_water"!="no"](' + bbox + ');' +
+        'node["man_made"="water_tap"](' + bbox + ');' +
+        'node["man_made"="water_well"](' + bbox + ');' +
+        'node["man_made"="water_works"](' + bbox + ');' +
+        'node["man_made"="water_tower"](' + bbox + ');' +
+        'node["natural"="spring"](' + bbox + ');' +
+        'node["drinking_water"="yes"](' + bbox + ');' +
+        'node["refill"="yes"](' + bbox + ');' +
+        'node["amenity"="cafe"]["drinking_water"="yes"](' + bbox + ');' +
+        'node["amenity"="restaurant"]["drinking_water"="yes"](' + bbox + ');' +
+        ');out body;';
+
+      statusEl.textContent = 'Loading water points...';
+      loadingEl.style.display = 'flex';
+
+      function tryFetch(idx) {
+        if (idx >= endpoints.length) {
+          statusEl.textContent = 'Could not reach OpenStreetMap. Try again later.';
+          loadingEl.style.display = 'none';
+          return;
+        }
+        fetch(endpoints[idx], {
+          method: 'POST',
+          body: 'data=' + encodeURIComponent(query),
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function (osm) {
+          var els = (osm && osm.elements) || [];
+          if (els.length > 5000) els = els.slice(0, 5000);
+
+          var added = 0;
+          var seen = {};
+          for (var i = 0; i < els.length; i++) {
+            var node = els[i];
+            if (node.lat == null || node.lon == null) continue;
+            var key = node.lat.toFixed(5) + ',' + node.lon.toFixed(5);
+            if (seen[key]) continue;
+            seen[key] = true;
+
+            var tags = node.tags || {};
+            var name = tags.name || tags['name:en'] || tags['name:local'] || kindFor(tags);
+            var kind = kindFor(tags);
+            var color = colorFor(tags);
+
+            var marker = L.circleMarker([node.lat, node.lon], {
+              radius: 6,
+              fillColor: color,
+              color: '#fff',
+              weight: 1.5,
+              fillOpacity: 0.85,
+            });
+
+            (function(n, k, lat, lon, t) {
+              marker.on('click', function() {
+                if (!marker.getPopup()) {
+                  var extras = '';
+                  if (t.opening_hours) extras += '<br/>Hours: ' + t.opening_hours;
+                  if (t.operator) extras += '<br/>Operator: ' + t.operator;
+                  if (t.fee) extras += '<br/>Fee: ' + t.fee;
+                  var directions = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon;
+                  marker.bindPopup(
+                    '<strong>' + n + '</strong><br/>' +
+                    '<em style="color:#6b7280">' + k + '</em>' + extras +
+                    '<br/><a href="' + directions + '" target="_blank" rel="noopener" style="color:#0A5EB5;font-weight:600;">Get directions &rarr;</a>'
+                  ).openPopup();
+                }
+              });
+            })(name, kind, node.lat, node.lon, tags);
+
+            marker.addTo(waterLayer);
+            added++;
+          }
+
+          queriedAreas.push({
+            s: bounds.getSouth(), w: bounds.getWest(),
+            n: bounds.getNorth(), e: bounds.getEast()
+          });
+
+          totalLoaded += added;
+          countEl.innerHTML = '<strong>' + totalLoaded + '</strong> water points loaded';
+          statusEl.textContent = added + ' new points loaded (' + totalLoaded + ' total)';
+          loadingEl.style.display = 'none';
+          currentEndpoint = idx;
+        }).catch(function () {
+          tryFetch(idx + 1);
+        });
+      }
+
+      tryFetch(currentEndpoint);
+    }
+
+    // Debounced load on map move
+    map.on('moveend', function () {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(loadWaterPoints, 500);
+    });
+
+    map.on('zoomend', function () {
+      var zoom = map.getZoom();
+      if (zoom < 12) {
+        statusEl.textContent = 'Zoom in closer to load water points (level 12+, currently ' + zoom + ')';
+      }
+    });
+
+    // Search (Nominatim geocoding)
+    var searchInput = document.getElementById('gmap-search-input');
+    var searchBtn = document.getElementById('gmap-search-btn');
+
+    function doSearch() {
+      var q = searchInput.value.trim();
+      if (!q) return;
+      statusEl.textContent = 'Searching for "' + q + '"...';
+      fetch('https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(q) + '&format=json&limit=1', {
+        headers: { 'Accept': 'application/json' }
+      }).then(function (r) { return r.json(); })
+      .then(function (results) {
+        if (results.length === 0) {
+          statusEl.textContent = 'Location not found. Try a different search.';
+          return;
+        }
+        var r = results[0];
+        map.flyTo([parseFloat(r.lat), parseFloat(r.lon)], 14, { duration: 1.5 });
+        statusEl.textContent = 'Flew to ' + r.display_name.split(',').slice(0, 2).join(', ');
+      }).catch(function () {
+        statusEl.textContent = 'Search failed. Try again.';
+      });
+    }
+
+    searchBtn.addEventListener('click', doSearch);
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') doSearch();
+    });
+
+    // GPS locate
+    document.getElementById('gmap-locate-btn').addEventListener('click', function () {
+      if (!navigator.geolocation) {
+        statusEl.textContent = 'Geolocation not supported.';
+        return;
+      }
+      statusEl.textContent = 'Getting your location...';
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos.coords.latitude, lon = pos.coords.longitude;
+        map.flyTo([lat, lon], 15, { duration: 1.5 });
+        L.circleMarker([lat, lon], {
+          radius: 10, fillColor: '#0A5EB5', color: '#fff', weight: 3, fillOpacity: 1
+        }).addTo(map).bindPopup('You are here').openPopup();
+        statusEl.textContent = 'Located! Loading water points...';
+      }, function () {
+        statusEl.textContent = 'Could not get your location. Try searching instead.';
+      }, { enableHighAccuracy: true, timeout: 10000 });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
