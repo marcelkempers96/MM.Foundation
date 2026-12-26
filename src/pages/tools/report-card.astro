@@ -28,33 +28,54 @@ import Comments from '../../components/Comments.astro';
         </div>
 
         <div class="rc-card" id="rc-card" style="display:none;">
+          <!-- Header with animated grade -->
           <div class="rc-header">
             <div class="rc-estate-name" id="rc-name"></div>
-            <div class="rc-overall-grade" id="rc-grade"></div>
+            <div class="rc-grade-ring">
+              <div class="rc-overall-grade" id="rc-grade"></div>
+              <div class="rc-overall-score" id="rc-score-num"></div>
+            </div>
             <div class="rc-overall-label">Overall Water Access Grade</div>
+            <div class="rc-ranking" id="rc-ranking"></div>
           </div>
 
+          <!-- Score breakdown with bars -->
           <div class="rc-scores" id="rc-scores"></div>
 
-          <div class="rc-insight" id="rc-insight"></div>
-
-          <div class="rc-tips" id="rc-tips">
-            <h4>How to improve your water situation</h4>
-            <div id="rc-tips-list"></div>
+          <!-- Comparison bars: estate vs Nairobi average -->
+          <div class="rc-comparison" id="rc-comparison">
+            <h4>Your estate vs Nairobi average</h4>
+            <div id="rc-compare-bars"></div>
           </div>
 
+          <!-- Insight -->
+          <div class="rc-insight" id="rc-insight"></div>
+
+          <!-- Action plan with checkboxes -->
+          <div class="rc-action-plan" id="rc-action-plan">
+            <h4>Your Water Action Plan</h4>
+            <div id="rc-action-list"></div>
+          </div>
+
+          <!-- Compare with another estate -->
           <div class="rc-compare">
             <label for="rc-compare-select">Compare with another estate</label>
             <select id="rc-compare-select">
               <option value="" disabled selected>Choose to compare...</option>
             </select>
           </div>
-
           <div class="rc-compare-card" id="rc-compare-card" style="display:none;"></div>
 
+          <!-- Full estate ranking -->
+          <details class="rc-ranking-details">
+            <summary>See all 15 estate rankings</summary>
+            <div id="rc-ranking-list" class="rc-ranking-list"></div>
+          </details>
+
+          <!-- Actions -->
           <div class="rc-actions">
-            <button class="share-btn" id="rc-share">Share Your Score</button>
-            <a href="/tools/price-calculator/" class="btn btn-outline-dark">Calculate Your Water Cost</a>
+            <button class="share-btn" id="rc-share">Share Report Card</button>
+            <button class="print-btn" id="rc-print">Save as PDF</button>
             <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get Better Water on MiMaji</a>
           </div>
         </div>
@@ -74,7 +95,8 @@ import Comments from '../../components/Comments.astro';
 
   <div class="tool-footer">
     <p>Scores are based on MiMaji Foundation research, NCWSC coverage data, and estate surveys. This is an estimate, not a lab result.</p>
-    <p><a href="/data/nairobi-water-prices/">See pricing data</a> or <a href="/contact/">contact us</a> with corrections.</p>
+    <p>No data is sent to our servers. Everything runs in your browser.</p>
+    <p><a href="/data/nairobi-water-prices/">See pricing data</a> | <a href="/contact/">Contact us</a> with corrections.</p>
   </div>
 
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -96,122 +118,313 @@ import Comments from '../../components/Comments.astro';
   .rc-select select { width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 1rem; color: var(--text); background: #fff; }
 
   .rc-card { border-radius: 20px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 12px 40px rgba(10,94,181,0.1); }
-  .rc-header { text-align: center; padding: 2.5rem 2rem 1.5rem; background: linear-gradient(135deg, var(--blue-deep), var(--blue)); color: #fff; }
-  .rc-estate-name { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; margin-bottom: 0.5rem; }
-  .rc-overall-grade { font-family: var(--serif); font-size: 5rem; font-weight: 700; line-height: 1; }
-  .rc-overall-label { font-size: 0.82rem; opacity: 0.7; margin-top: 0.3rem; }
 
-  .rc-scores { padding: 1.5rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  :global(.rc-score-item) { padding: 1rem; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); }
-  :global(.rc-score-item .score-category) { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 0.3rem; }
-  :global(.rc-score-item .score-grade) { font-family: var(--serif); font-size: 2rem; font-weight: 700; }
-  :global(.rc-score-item .score-desc) { font-size: 0.78rem; color: var(--text-light); line-height: 1.4; margin-top: 0.2rem; }
+  /* Header with animated grade */
+  .rc-header { text-align: center; padding: 2.5rem 2rem 1.5rem; background: linear-gradient(135deg, var(--blue-deep), var(--blue)); color: #fff; }
+  .rc-estate-name { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; margin-bottom: 0.8rem; }
+  .rc-grade-ring { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 120px; height: 120px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.3); margin: 0 auto; }
+  .rc-overall-grade { font-family: var(--serif); font-size: 4.5rem; font-weight: 700; line-height: 1; opacity: 0; transform: scale(0); }
+  .rc-overall-grade.animate-in { animation: gradeReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards; }
+  .rc-overall-score { font-size: 0.75rem; opacity: 0.7; margin-top: -0.2rem; }
+  .rc-overall-label { font-size: 0.82rem; opacity: 0.7; margin-top: 0.6rem; }
+  .rc-ranking { font-size: 0.78rem; opacity: 0.65; margin-top: 0.3rem; }
+
+  @keyframes gradeReveal {
+    0% { opacity: 0; transform: scale(0); }
+    60% { opacity: 1; transform: scale(1.15); }
+    80% { transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Score bars */
+  .rc-scores { padding: 1.5rem 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  :global(.rc-score-row) { }
+  :global(.rc-score-top) { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+  :global(.rc-score-label) { font-size: 0.82rem; font-weight: 600; color: var(--blue-deep); display: flex; align-items: center; gap: 0.4rem; }
+  :global(.rc-score-trend) { font-size: 0.75rem; padding: 0.1rem 0.4rem; border-radius: 50px; }
+  :global(.trend-up) { color: #16a34a; background: rgba(22,163,74,0.1); }
+  :global(.trend-stable) { color: #ca8a04; background: rgba(202,138,4,0.1); }
+  :global(.trend-down) { color: #dc3545; background: rgba(220,53,69,0.1); }
+  :global(.rc-score-grade-badge) { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; }
+  :global(.rc-score-bar-wrap) { height: 8px; background: #e8ecf1; border-radius: 4px; overflow: hidden; }
+  :global(.rc-score-bar-fill) { height: 100%; border-radius: 4px; width: 0; transition: width 0.8s ease-out; }
+  :global(.rc-score-details) { display: flex; justify-content: space-between; margin-top: 0.3rem; font-size: 0.75rem; color: var(--text-light); }
+  :global(.rc-score-improve) { font-style: italic; color: var(--teal); }
+
+  /* Comparison bars */
+  .rc-comparison { padding: 1rem 2rem 1.5rem; border-top: 1px solid var(--border); }
+  .rc-comparison h4 { font-family: var(--serif); font-size: 1rem; color: var(--blue-deep); margin-bottom: 1rem; }
+  :global(.compare-row) { margin-bottom: 0.8rem; }
+  :global(.compare-row-label) { font-size: 0.75rem; color: var(--text-light); margin-bottom: 0.25rem; }
+  :global(.compare-bars) { display: flex; flex-direction: column; gap: 0.2rem; }
+  :global(.compare-bar-line) { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; }
+  :global(.compare-bar-track) { flex: 1; height: 6px; background: #e8ecf1; border-radius: 3px; overflow: hidden; }
+  :global(.compare-bar-fill) { height: 100%; border-radius: 3px; transition: width 0.8s ease-out; }
+  :global(.compare-bar-fill.estate) { background: var(--blue); }
+  :global(.compare-bar-fill.average) { background: var(--gold); }
+  :global(.compare-legend) { display: flex; gap: 1.5rem; margin-top: 0.5rem; font-size: 0.72rem; color: var(--text-light); }
+  :global(.legend-dot) { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.3rem; }
+
+  /* Insight */
+  .rc-insight { padding: 1.5rem 2rem; border-top: 1px solid var(--border); }
+  :global(.rc-insight p) { font-size: 0.92rem; color: var(--text); line-height: 1.7; }
+
+  /* Action plan */
+  .rc-action-plan { padding: 0 2rem 1.5rem; }
+  .rc-action-plan h4 { font-family: var(--serif); font-size: 1rem; color: var(--blue-deep); margin-bottom: 0.8rem; }
+  :global(.action-step) { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.7rem 0; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  :global(.action-step:last-child) { border-bottom: none; }
+  :global(.action-check) { width: 22px; height: 22px; min-width: 22px; border-radius: 6px; border: 2px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; margin-top: 0.1rem; appearance: none; -webkit-appearance: none; background: #fff; }
+  :global(.action-check:checked) { background: var(--teal); border-color: var(--teal); }
+  :global(.action-check:checked::after) { content: '✓'; color: #fff; font-size: 0.75rem; font-weight: 700; }
+  :global(.action-text) { font-size: 0.85rem; color: var(--text); line-height: 1.5; }
+  :global(.action-text.done) { text-decoration: line-through; opacity: 0.5; }
+
+  /* Compare */
+  .rc-compare { padding: 0 2rem 1rem; }
+  .rc-compare label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 0.3rem; }
+  .rc-compare select { width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 0.9rem; }
+  .rc-compare-card { padding: 1rem 2rem; margin: 0 2rem 1.5rem; border-radius: 12px; background: #fff7ed; border: 1px solid #fed7aa; }
+  :global(.rc-compare-row) { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; font-size: 0.85rem; border-bottom: 1px solid rgba(0,0,0,0.05); }
+  :global(.rc-compare-row:last-child) { border-bottom: none; }
+  :global(.rc-compare-label) { color: var(--text-light); flex: 1; }
+
+  /* Rankings */
+  .rc-ranking-details { padding: 0 2rem 1.5rem; }
+  .rc-ranking-details summary { font-size: 0.85rem; font-weight: 600; color: var(--blue); cursor: pointer; padding: 0.5rem 0; }
+  .rc-ranking-list { margin-top: 0.5rem; }
+  :global(.rank-row) { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.5rem; border-radius: 6px; font-size: 0.82rem; }
+  :global(.rank-row.active) { background: rgba(10,94,181,0.08); font-weight: 700; }
+  :global(.rank-pos) { width: 24px; text-align: center; color: var(--text-light); font-size: 0.75rem; }
+  :global(.rank-name) { flex: 1; color: var(--text); }
+  :global(.rank-grade) { font-family: var(--serif); font-size: 1rem; font-weight: 700; }
+
+  /* Actions */
+  .rc-actions { padding: 1.5rem 2rem 2rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .share-btn, .print-btn { padding: 0.7rem 1.5rem; border-radius: 50px; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-weight: 600; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+  .share-btn:hover, .print-btn:hover { background: var(--blue); color: #fff; }
+
+  .rc-empty { text-align: center; padding: 3rem; color: var(--text-light); font-size: 1rem; }
+  .tool-footer { text-align: center; padding: 2rem; margin-top: 3rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-light); }
+  .tool-footer a { color: var(--blue); font-weight: 600; }
+
   :global(.grade-a) { color: #16a34a; }
   :global(.grade-b) { color: #65a30d; }
   :global(.grade-c) { color: #ca8a04; }
   :global(.grade-d) { color: #ea580c; }
   :global(.grade-f) { color: #dc3545; }
 
-  .rc-insight { padding: 1.5rem 2rem; border-top: 1px solid var(--border); }
-  :global(.rc-insight p) { font-size: 0.92rem; color: var(--text); line-height: 1.7; }
-
-  .rc-tips { padding: 0 2rem 1.5rem; }
-  .rc-tips h4 { font-family: var(--serif); font-size: 1rem; color: var(--blue-deep); margin-bottom: 0.8rem; }
-  :global(.rc-tip) { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.6rem 0; font-size: 0.85rem; color: var(--text); line-height: 1.5; }
-  :global(.rc-tip-num) { width: 24px; height: 24px; min-width: 24px; border-radius: 50%; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; }
-
-  .rc-compare { padding: 0 2rem 1rem; }
-  .rc-compare label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 0.3rem; }
-  .rc-compare select { width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 0.9rem; }
-
-  .rc-compare-card { padding: 1rem 2rem; margin: 0 2rem 1.5rem; border-radius: 12px; background: #fff7ed; border: 1px solid #fed7aa; }
-  :global(.rc-compare-row) { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; font-size: 0.85rem; border-bottom: 1px solid rgba(0,0,0,0.05); }
-  :global(.rc-compare-row:last-child) { border-bottom: none; }
-  :global(.rc-compare-label) { color: var(--text-light); }
-
-  .rc-actions { padding: 1.5rem 2rem 2rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
-  .share-btn { padding: 0.7rem 1.5rem; border-radius: 50px; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-weight: 600; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
-  .share-btn:hover { background: var(--blue); color: #fff; }
-
-  .rc-empty { text-align: center; padding: 3rem; color: var(--text-light); font-size: 1rem; }
-  .tool-footer { text-align: center; padding: 2rem; margin-top: 3rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-light); }
-  .tool-footer a { color: var(--blue); font-weight: 600; }
-
   @media (max-width: 600px) {
-    .rc-scores { grid-template-columns: 1fr; }
     .rc-actions { flex-direction: column; }
+    .rc-grade-ring { width: 100px; height: 100px; }
+    .rc-overall-grade { font-size: 3.5rem; }
+  }
+
+  /* Print styles */
+  @media print {
+    .site-header, .site-footer, .page-hero, .hero-wave, .cta-section,
+    .rc-select, .rc-compare, .rc-actions, .rc-ranking-details,
+    .community-section, .tool-footer, .rc-compare-card, .share-btn, .print-btn { display: none !important; }
+    .rc-card { box-shadow: none !important; border: 2px solid #000 !important; }
+    .rc-header { background: #f0f0f0 !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .rc-overall-grade { opacity: 1 !important; transform: scale(1) !important; }
+    body { font-size: 11pt; }
+    .rc-layout { max-width: 100%; }
+    .rc-card::after { content: 'Generated by MiMaji Foundation | mimaji.org'; display: block; text-align: center; padding: 1rem; font-size: 9pt; color: #666; border-top: 1px solid #ccc; }
   }
 </style>
 
 <script is:inline>
 (function() {
   var estates = {
-    'Kibera':      { price: 'F', access: 'F', quality: 'D', reliability: 'F', overall: 'F', pricePer20L: '20-50', ncwsc: '5%',  insight: 'Kibera faces the worst water access in Nairobi. Residents pay up to 10x more than connected estates for water of unknown quality. Most households depend on informal vendors with no quality verification.', tips: ['Use MiMaji for verified, fairly-priced delivery', 'Request free water testing from MiMaji Foundation', 'Report contamination to NCWSC or via MiMaji WhatsApp'] },
-    'Mathare':     { price: 'F', access: 'F', quality: 'D', reliability: 'F', overall: 'F', pricePer20L: '15-40', ncwsc: '8%',  insight: 'Mathare has very limited piped water coverage. High vendor prices and inconsistent quality make water one of the biggest household expenses.', tips: ['Group-buy with neighbours through MiMaji for better rates', 'Boil all water from unknown sources', 'Store water in covered, clean containers'] },
-    'Kawangware':  { price: 'D', access: 'D', quality: 'C', reliability: 'D', overall: 'D', pricePer20L: '15-35', ncwsc: '15%', insight: 'Kawangware has partial NCWSC coverage, but most households still rely on vendors. Prices are high but quality is slightly better than Kibera.', tips: ['Apply for NCWSC connection if pipes reach your area', 'Test borehole water for TDS and bacteria', 'Use a ceramic or carbon filter'] },
-    'Eastleigh':   { price: 'D', access: 'C', quality: 'C', reliability: 'D', overall: 'D', pricePer20L: '10-30', ncwsc: '20%', insight: 'Eastleigh has mixed coverage. Some blocks have piped water, others depend on vendors. Quality varies significantly by source.', tips: ['Check if your building can connect to NCWSC mains', 'Install a TDS meter on your tap', 'Compare vendor prices on MajiMap'] },
-    'Umoja':       { price: 'C', access: 'C', quality: 'C', reliability: 'C', overall: 'C', pricePer20L: '10-25', ncwsc: '35%', insight: 'Umoja has moderate coverage with some piped connections. Borehole water is common. Prices are mid-range for Nairobi.', tips: ['Test your borehole water every 6 months', 'Consider rainwater harvesting for non-drinking use', 'Order from MiMaji for quality-verified delivery'] },
-    'Dandora':     { price: 'D', access: 'D', quality: 'D', reliability: 'D', overall: 'D', pricePer20L: '15-35', ncwsc: '12%', insight: 'Dandora has poor NCWSC coverage and many households use vendor water. Proximity to the dumpsite raises quality concerns for some water sources.', tips: ['Always boil or filter vendor water', 'Get your water tested through MiMaji Foundation events', 'Report discolored or smelly water immediately'] },
-    'Pipeline':    { price: 'C', access: 'C', quality: 'B', reliability: 'C', overall: 'C', pricePer20L: '8-20', ncwsc: '40%', insight: 'Pipeline has reasonable NCWSC coverage. Many flats have piped connections, though supply interruptions are common.', tips: ['Store water during supply hours in clean tanks', 'Report pipe leaks to NCWSC for faster response', 'Use a simple carbon filter for taste'] },
-    'Kayole':      { price: 'D', access: 'D', quality: 'C', reliability: 'D', overall: 'D', pricePer20L: '12-30', ncwsc: '18%', insight: 'Kayole has limited piped water. Many residents depend on boreholes and vendors. Quality is variable.', tips: ['Form a water user group to negotiate better vendor rates', 'Install a household TDS meter', 'Consider MiMaji for consistent quality'] },
-    'Kilimani':    { price: 'A', access: 'A', quality: 'A', reliability: 'B', overall: 'A', pricePer20L: '5-15', ncwsc: '90%', insight: 'Kilimani has excellent NCWSC coverage with piped water to most buildings. Prices are low and quality is good. Occasional supply interruptions during dry season.', tips: ['Store 2-3 days of water for dry-season interruptions', 'Your water is likely safe, but annual testing confirms it', 'Support MiMaji Foundation to extend this access to all estates'] },
-    'Karen':       { price: 'A', access: 'A', quality: 'A', reliability: 'A', overall: 'A', pricePer20L: '3-8', ncwsc: '95%', insight: 'Karen has the best water access in Nairobi. Full NCWSC coverage, clean piped water, and the lowest prices in the city. Many homes also have private boreholes.', tips: ['Your access is excellent. Consider donating water tests to underserved estates', 'Support MiMaji Foundation to close the gap', 'Encourage your water vendor to get MiMaji verified'] },
-    'Westlands':   { price: 'A', access: 'A', quality: 'A', reliability: 'B', overall: 'A', pricePer20L: '5-12', ncwsc: '88%', insight: 'Westlands has very good water access with high NCWSC coverage. Prices are low for Nairobi. Quality is consistently good.', tips: ['Consider backup storage for occasional interruptions', 'Your advantage is access. Help spread it by supporting MiMaji', 'Share MajiMap data with friends in underserved estates'] },
-    'Lavington':   { price: 'A', access: 'A', quality: 'A', reliability: 'B', overall: 'A', pricePer20L: '5-12', ncwsc: '85%', insight: 'Lavington has excellent coverage and clean piped water. Prices are among the lowest in Nairobi.', tips: ['Annual water testing is good practice even with piped water', 'Support water equity initiatives', 'Consider rainwater harvesting for garden use'] },
-    'Runda':       { price: 'A', access: 'A', quality: 'A', reliability: 'A', overall: 'A', pricePer20L: '3-8', ncwsc: '95%', insight: 'Runda has premium water access with full piped coverage and many private boreholes. This is the standard that all Nairobi estates deserve.', tips: ['Your situation is the benchmark. Help close the gap.', 'Consider sponsoring water testing in nearby informal settlements', 'Share the MiMaji Foundation story'] },
-    'Muthaiga':    { price: 'A', access: 'A', quality: 'A', reliability: 'A', overall: 'A', pricePer20L: '3-8', ncwsc: '95%', insight: 'Muthaiga has full coverage, reliable supply, and the lowest water prices in Nairobi.', tips: ['Premium access. Consider supporting water equity.', 'Donate to MiMaji Foundation', 'Share MajiMap with colleagues'] },
-    'Kileleshwa':  { price: 'A', access: 'A', quality: 'A', reliability: 'B', overall: 'A', pricePer20L: '5-12', ncwsc: '85%', insight: 'Kileleshwa has very good water infrastructure. Most apartments have reliable piped connections.', tips: ['Report any supply interruptions to NCWSC', 'Consider storage tanks for dry season backup', 'Explore MiMaji for office water delivery'] },
+    'Kibera':     { price: 15, access: 10, quality: 30, reliability: 15, coverage: 5,  ncwsc: '5%',  pricePer20L: '20-50', priceTrend: 'down', accessTrend: 'stable', qualityTrend: 'up', reliabilityTrend: 'stable', insight: 'Kibera faces the worst water access in Nairobi. Residents pay up to 10x more than connected estates for water of unknown quality.', actions: ['Compare water prices on MiMaji before buying from your usual vendor', 'Request free water testing from MiMaji Foundation', 'Install a simple ceramic or carbon filter for drinking water', 'Join or form a water user group to negotiate vendor rates', 'Report contamination to NCWSC or MiMaji Foundation on WhatsApp'] },
+    'Mathare':    { price: 20, access: 12, quality: 28, reliability: 18, coverage: 8,  ncwsc: '8%',  pricePer20L: '15-40', priceTrend: 'down', accessTrend: 'stable', qualityTrend: 'stable', reliabilityTrend: 'stable', insight: 'Mathare has very limited piped water coverage. High vendor prices and inconsistent quality make water one of the biggest household expenses.', actions: ['Group-buy with neighbours through MiMaji for better rates', 'Boil all water from unknown sources before drinking', 'Store water in covered, clean containers off the ground', 'Get your water tested at the next MiMaji Foundation event', 'Report broken water points via MiMaji WhatsApp'] },
+    'Kawangware': { price: 35, access: 30, quality: 45, reliability: 32, coverage: 15, ncwsc: '15%', pricePer20L: '15-35', priceTrend: 'stable', accessTrend: 'up', qualityTrend: 'stable', reliabilityTrend: 'stable', insight: 'Kawangware has partial NCWSC coverage, but most households still rely on vendors. Prices are high but quality is slightly better than Kibera.', actions: ['Apply for NCWSC connection if pipes reach your area', 'Test borehole water for TDS and bacteria regularly', 'Use a ceramic or carbon filter for all drinking water', 'Compare delivery prices on the MiMaji platform', 'Collect rainwater for cleaning and laundry use'] },
+    'Eastleigh':  { price: 40, access: 42, quality: 48, reliability: 35, coverage: 20, ncwsc: '20%', pricePer20L: '10-30', priceTrend: 'stable', accessTrend: 'up', qualityTrend: 'stable', reliabilityTrend: 'stable', insight: 'Eastleigh has mixed coverage. Some blocks have piped water, others depend on vendors. Quality varies significantly by source.', actions: ['Check if your building can connect to NCWSC mains', 'Install a TDS meter on your tap to monitor quality', 'Compare vendor prices using MajiMap data', 'Store 2-3 days of water for supply interruptions', 'Report any discolored water to NCWSC immediately'] },
+    'Umoja':      { price: 50, access: 50, quality: 52, reliability: 48, coverage: 35, ncwsc: '35%', pricePer20L: '10-25', priceTrend: 'stable', accessTrend: 'up', qualityTrend: 'up', reliabilityTrend: 'stable', insight: 'Umoja has moderate coverage with some piped connections. Borehole water is common. Prices are mid-range for Nairobi.', actions: ['Test your borehole water every 6 months', 'Consider rainwater harvesting for non-drinking use', 'Order from MiMaji for quality-verified delivery', 'Check your NCWSC bill for unusual charges', 'Share MajiMap data with your neighbours'] },
+    'Dandora':    { price: 32, access: 28, quality: 30, reliability: 30, coverage: 12, ncwsc: '12%', pricePer20L: '15-35', priceTrend: 'down', accessTrend: 'stable', qualityTrend: 'stable', reliabilityTrend: 'down', insight: 'Dandora has poor NCWSC coverage. Proximity to the dumpsite raises quality concerns for some water sources.', actions: ['Always boil or filter vendor water before drinking', 'Get your water tested through MiMaji Foundation events', 'Report discolored or smelly water immediately', 'Avoid vendors near the dumpsite without quality verification', 'Consider MiMaji delivery for tested, verified water'] },
+    'Pipeline':   { price: 55, access: 55, quality: 68, reliability: 50, coverage: 40, ncwsc: '40%', pricePer20L: '8-20', priceTrend: 'stable', accessTrend: 'up', qualityTrend: 'stable', reliabilityTrend: 'up', insight: 'Pipeline has reasonable NCWSC coverage. Many flats have piped connections, though supply interruptions are common.', actions: ['Store water during supply hours in clean tanks', 'Report pipe leaks to NCWSC for faster response', 'Use a simple carbon filter for taste improvement', 'Monitor your water meter for unexpected spikes', 'Share the MiMaji water quality checker with neighbours'] },
+    'Kayole':     { price: 38, access: 32, quality: 45, reliability: 30, coverage: 18, ncwsc: '18%', pricePer20L: '12-30', priceTrend: 'stable', accessTrend: 'stable', qualityTrend: 'up', reliabilityTrend: 'stable', insight: 'Kayole has limited piped water. Many residents depend on boreholes and vendors. Quality is variable.', actions: ['Form a water user group to negotiate better vendor rates', 'Install a household TDS meter to check quality', 'Consider MiMaji for consistent quality delivery', 'Report non-functional water points to your MCA', 'Store water safely in covered containers'] },
+    'Kilimani':   { price: 88, access: 90, quality: 92, reliability: 72, coverage: 90, ncwsc: '90%', pricePer20L: '5-15', priceTrend: 'stable', accessTrend: 'up', qualityTrend: 'stable', reliabilityTrend: 'up', insight: 'Kilimani has excellent NCWSC coverage. Prices are low and quality is good. Occasional supply interruptions during dry season.', actions: ['Store 2-3 days of water for dry-season interruptions', 'Your water is likely safe. Annual testing confirms it.', 'Support MiMaji Foundation to extend this access to all estates', 'Consider donating water tests to underserved areas', 'Share MajiMap with colleagues in other estates'] },
+    'Karen':      { price: 95, access: 95, quality: 95, reliability: 92, coverage: 95, ncwsc: '95%', pricePer20L: '3-8', priceTrend: 'stable', accessTrend: 'stable', qualityTrend: 'stable', reliabilityTrend: 'stable', insight: 'Karen has the best water access in Nairobi. Full NCWSC coverage, clean piped water, and the lowest prices. Many homes also have private boreholes.', actions: ['Your access is excellent. Consider donating water tests to underserved estates.', 'Support MiMaji Foundation to close the gap across Nairobi', 'Encourage your water vendor to get MiMaji verified', 'Consider sponsoring water testing in nearby informal settlements', 'Share the MiMaji Foundation story with your network'] },
+    'Westlands':  { price: 85, access: 88, quality: 90, reliability: 70, coverage: 88, ncwsc: '88%', pricePer20L: '5-12', priceTrend: 'stable', accessTrend: 'stable', qualityTrend: 'stable', reliabilityTrend: 'up', insight: 'Westlands has very good water access with high NCWSC coverage. Prices are low for Nairobi.', actions: ['Consider backup storage for occasional interruptions', 'Your advantage is access. Help spread it by supporting MiMaji', 'Share MajiMap data with friends in underserved estates', 'Report any infrastructure issues to NCWSC promptly', 'Explore MiMaji for office water delivery'] },
+    'Lavington':  { price: 85, access: 87, quality: 88, reliability: 72, coverage: 85, ncwsc: '85%', pricePer20L: '5-12', priceTrend: 'stable', accessTrend: 'stable', qualityTrend: 'stable', reliabilityTrend: 'stable', insight: 'Lavington has excellent coverage and clean piped water. Prices are among the lowest in Nairobi.', actions: ['Annual water testing is good practice even with piped water', 'Support water equity initiatives in Nairobi', 'Consider rainwater harvesting for garden use', 'Share the water price calculator with others', 'Help close the gap by supporting MiMaji Foundation'] },
+    'Runda':      { price: 95, access: 95, quality: 94, reliability: 93, coverage: 95, ncwsc: '95%', pricePer20L: '3-8', priceTrend: 'stable', accessTrend: 'stable', qualityTrend: 'stable', reliabilityTrend: 'stable', insight: 'Runda has premium water access. This is the standard that all Nairobi estates deserve.', actions: ['Your situation is the benchmark. Help close the gap.', 'Consider sponsoring water testing in nearby informal settlements', 'Share the MiMaji Foundation story with your network', 'Donate to MiMaji Foundation', 'Advocate for water equity in Nairobi County government'] },
+    'Muthaiga':   { price: 95, access: 95, quality: 95, reliability: 94, coverage: 95, ncwsc: '95%', pricePer20L: '3-8', priceTrend: 'stable', accessTrend: 'stable', qualityTrend: 'stable', reliabilityTrend: 'stable', insight: 'Muthaiga has full coverage, reliable supply, and the lowest prices in Nairobi.', actions: ['Premium access. Consider supporting water equity.', 'Donate to MiMaji Foundation', 'Share MajiMap with your household staff', 'Advocate for NCWSC expansion to underserved areas', 'Sponsor a school water testing programme'] },
+    'Kileleshwa': { price: 85, access: 85, quality: 88, reliability: 70, coverage: 85, ncwsc: '85%', pricePer20L: '5-12', priceTrend: 'stable', accessTrend: 'stable', qualityTrend: 'stable', reliabilityTrend: 'up', insight: 'Kileleshwa has very good water infrastructure. Most apartments have reliable piped connections.', actions: ['Report any supply interruptions to NCWSC', 'Consider storage tanks for dry season backup', 'Explore MiMaji for office water delivery', 'Share the water report card with neighbours', 'Support MiMaji Foundation to extend access across Nairobi'] },
   };
 
+  var NAIROBI_AVG = { price: 60, access: 55, quality: 60, reliability: 52, coverage: 50 };
   var gradeColors = { A: '#16a34a', B: '#65a30d', C: '#ca8a04', D: '#ea580c', F: '#dc3545' };
-  var gradeClass = function(g) { return 'grade-' + g.toLowerCase(); };
-  var scoreDescs = {
-    price: { A: 'Among the lowest in Nairobi', B: 'Below city average', C: 'Near city average', D: 'Above average, expensive', F: 'Extreme. Up to 10x the connected rate.' },
-    access: { A: 'Full piped coverage', B: 'Good coverage, minor gaps', C: 'Moderate, mixed sources', D: 'Limited, mostly vendors', F: 'Very limited. Heavy vendor reliance.' },
-    quality: { A: 'Treated, tested, safe', B: 'Generally good', C: 'Variable, test recommended', D: 'Inconsistent, boil advisory', F: 'Unknown. Test before drinking.' },
-    reliability: { A: 'Consistent supply', B: 'Occasional interruptions', C: 'Frequent interruptions', D: 'Unreliable, plan ahead', F: 'No reliable supply.' },
-  };
+  var trendSymbols = { up: '↑', stable: '→', down: '↓' };
+  var trendClasses = { up: 'trend-up', stable: 'trend-stable', down: 'trend-down' };
+  var trendLabels = { up: 'Improving', stable: 'Stable', down: 'Declining' };
+
+  function scoreToGrade(s) { return s >= 80 ? 'A' : s >= 60 ? 'B' : s >= 40 ? 'C' : s >= 25 ? 'D' : 'F'; }
+  function overallScore(e) { return Math.round((e.price + e.access + e.quality + e.reliability + e.coverage) / 5); }
+  function gradeClass(g) { return 'grade-' + g.toLowerCase(); }
+  function barColor(score) { return score >= 80 ? '#16a34a' : score >= 60 ? '#65a30d' : score >= 40 ? '#ca8a04' : score >= 25 ? '#ea580c' : '#dc3545'; }
+
+  var categories = [
+    { key: 'price', label: 'Price Affordability', icon: '💰', trendKey: 'priceTrend',
+      descs: { A: 'Among the cheapest in Nairobi', B: 'Below city average', C: 'Near city average', D: 'Expensive for Nairobi', F: 'Extreme. Up to 10x the connected rate.' },
+      improve: { A: 'Maintain by supporting NCWSC expansion', B: 'Compare vendors on MiMaji for better deals', C: 'Group purchasing can reduce your rate', D: 'Switch to MiMaji delivery for fairer pricing', F: 'Urgently compare prices on MajiMap' } },
+    { key: 'access', label: 'Infrastructure Access', icon: '🚰', trendKey: 'accessTrend',
+      descs: { A: 'Full piped coverage', B: 'Good coverage, minor gaps', C: 'Mixed sources, moderate access', D: 'Limited, mostly vendors', F: 'Very limited. Heavy vendor reliance.' },
+      improve: { A: 'Help extend access to underserved areas', B: 'Report infrastructure gaps to NCWSC', C: 'Apply for NCWSC connection if pipes are nearby', D: 'Use MiMaji for reliable delivery', F: 'Petition your MCA for water infrastructure funding' } },
+    { key: 'quality', label: 'Water Quality', icon: '🔬', trendKey: 'qualityTrend',
+      descs: { A: 'Treated, tested, consistently safe', B: 'Generally good quality', C: 'Variable, testing recommended', D: 'Inconsistent, boil before drinking', F: 'Unknown quality. Test before use.' },
+      improve: { A: 'Annual testing confirms safety', B: 'Monthly TDS checks recommended', C: 'Get a TDS meter (KES 500-1500)', D: 'Boil or filter all drinking water', F: 'Use MiMaji Know Your Water QR for verified sources' } },
+    { key: 'reliability', label: 'Supply Reliability', icon: '⚡', trendKey: 'reliabilityTrend',
+      descs: { A: 'Consistent, year-round supply', B: 'Occasional dry-season interruptions', C: 'Frequent interruptions, plan ahead', D: 'Unreliable, storage essential', F: 'No reliable supply.' },
+      improve: { A: 'Report any interruptions promptly', B: 'Install a 500L backup tank', C: 'Store 2-3 days of water always', D: 'Consider MiMaji for on-demand delivery', F: 'Multiple storage containers are essential' } },
+  ];
+
+  // Build ranked list
+  var ranked = Object.keys(estates).map(function(n) { return { name: n, score: overallScore(estates[n]) }; });
+  ranked.sort(function(a, b) { return b.score - a.score; });
 
   var mainSelect = document.getElementById('rc-estate');
   var compareSelect = document.getElementById('rc-compare-select');
-
-  Object.keys(estates).forEach(function(name) {
-    var o1 = document.createElement('option'); o1.value = name; o1.textContent = name;
-    var o2 = o1.cloneNode(true);
-    mainSelect.appendChild(o1);
-    compareSelect.appendChild(o2);
+  Object.keys(estates).sort().forEach(function(name) {
+    mainSelect.appendChild(new Option(name, name));
+    compareSelect.appendChild(new Option(name, name));
   });
 
   function renderCard(name) {
     var e = estates[name]; if (!e) return;
+    var score = overallScore(e);
+    var grade = scoreToGrade(score);
+
     document.getElementById('rc-empty').style.display = 'none';
     document.getElementById('rc-card').style.display = 'block';
     document.getElementById('rc-name').textContent = name;
-    var gradeEl = document.getElementById('rc-grade');
-    gradeEl.textContent = e.overall;
-    gradeEl.style.color = gradeColors[e.overall];
 
-    var categories = [
+    // Animated grade
+    var gradeEl = document.getElementById('rc-grade');
+    gradeEl.textContent = grade;
+    gradeEl.style.color = gradeColors[grade];
+    gradeEl.className = 'rc-overall-grade';
+    void gradeEl.offsetWidth; // force reflow
+    gradeEl.classList.add('animate-in');
+
+    document.getElementById('rc-score-num').textContent = score + '/100';
+
+    // Ranking
+    var rank = ranked.findIndex(function(r) { return r.name === name; }) + 1;
+    document.getElementById('rc-ranking').textContent = 'Ranked #' + rank + ' of 15 estates in Nairobi';
+
+    // Score bars
+    document.getElementById('rc-scores').innerHTML = categories.map(function(c) {
+      var s = e[c.key];
+      var g = scoreToGrade(s);
+      var trend = e[c.trendKey] || 'stable';
+      return '<div class="rc-score-row">' +
+        '<div class="rc-score-top">' +
+          '<span class="rc-score-label">' + c.icon + ' ' + c.label + ' <span class="rc-score-trend ' + trendClasses[trend] + '">' + trendSymbols[trend] + ' ' + trendLabels[trend] + '</span></span>' +
+          '<span class="rc-score-grade-badge ' + gradeClass(g) + '">' + g + '</span>' +
+        '</div>' +
+        '<div class="rc-score-bar-wrap"><div class="rc-score-bar-fill" data-width="' + s + '" style="background:' + barColor(s) + ';"></div></div>' +
+        '<div class="rc-score-details">' +
+          '<span>' + c.descs[g] + '</span>' +
+          '<span class="rc-score-improve">Improve: ' + c.improve[g] + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    // Animate bars after render
+    setTimeout(function() {
+      document.querySelectorAll('.rc-score-bar-fill[data-width]').forEach(function(bar) {
+        bar.style.width = bar.dataset.width + '%';
+      });
+      document.querySelectorAll('.compare-bar-fill[data-width]').forEach(function(bar) {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }, 50);
+
+    // Comparison bars
+    var dims = [
       { key: 'price', label: 'Price' },
       { key: 'access', label: 'Access' },
       { key: 'quality', label: 'Quality' },
       { key: 'reliability', label: 'Reliability' },
+      { key: 'coverage', label: 'NCWSC Coverage' },
     ];
-    document.getElementById('rc-scores').innerHTML = categories.map(function(c) {
-      return '<div class="rc-score-item"><div class="score-category">' + c.label + '</div><div class="score-grade ' + gradeClass(e[c.key]) + '">' + e[c.key] + '</div><div class="score-desc">' + (scoreDescs[c.key][e[c.key]] || '') + '</div></div>';
-    }).join('');
+    document.getElementById('rc-compare-bars').innerHTML =
+      dims.map(function(d) {
+        return '<div class="compare-row">' +
+          '<div class="compare-row-label">' + d.label + '</div>' +
+          '<div class="compare-bars">' +
+            '<div class="compare-bar-line"><span style="width:50px;color:var(--blue);font-weight:600;">' + e[d.key] + '</span><div class="compare-bar-track"><div class="compare-bar-fill estate" data-width="' + e[d.key] + '"></div></div></div>' +
+            '<div class="compare-bar-line"><span style="width:50px;color:var(--gold);">' + NAIROBI_AVG[d.key] + '</span><div class="compare-bar-track"><div class="compare-bar-fill average" data-width="' + NAIROBI_AVG[d.key] + '"></div></div></div>' +
+          '</div>' +
+        '</div>';
+      }).join('') +
+      '<div class="compare-legend"><span><span class="legend-dot" style="background:var(--blue);"></span> ' + name + '</span><span><span class="legend-dot" style="background:var(--gold);"></span> Nairobi average</span></div>';
 
+    // Insight
     document.getElementById('rc-insight').innerHTML = '<p><strong>' + name + '</strong>: ' + e.insight + ' <em>NCWSC coverage: ~' + e.ncwsc + '. Typical price: KES ' + e.pricePer20L + ' per 20L.</em></p>';
 
-    document.getElementById('rc-tips-list').innerHTML = e.tips.map(function(t, i) {
-      return '<div class="rc-tip"><span class="rc-tip-num">' + (i+1) + '</span><span>' + t + '</span></div>';
+    // Action plan with checkboxes
+    var storageKey = 'mimaji-actions-' + name.toLowerCase().replace(/\s+/g, '-');
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch(ex) {}
+
+    document.getElementById('rc-action-list').innerHTML = e.actions.map(function(a, i) {
+      var checked = saved[i] ? 'checked' : '';
+      var doneClass = saved[i] ? ' done' : '';
+      return '<div class="action-step">' +
+        '<input type="checkbox" class="action-check" data-idx="' + i + '" ' + checked + ' />' +
+        '<span class="action-text' + doneClass + '">' + a + '</span>' +
+      '</div>';
     }).join('');
 
+    // Listen for checkbox changes
+    document.querySelectorAll('#rc-action-list .action-check').forEach(function(cb) {
+      cb.addEventListener('change', function() {
+        var idx = this.dataset.idx;
+        saved[idx] = this.checked;
+        try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch(ex) {}
+        var text = this.nextElementSibling;
+        if (this.checked) text.classList.add('done');
+        else text.classList.remove('done');
+      });
+    });
+
+    // Ranking list
+    document.getElementById('rc-ranking-list').innerHTML = ranked.map(function(r, i) {
+      var g = scoreToGrade(r.score);
+      var active = r.name === name ? ' active' : '';
+      return '<div class="rank-row' + active + '"><span class="rank-pos">#' + (i+1) + '</span><span class="rank-name">' + r.name + '</span><span class="rank-grade ' + gradeClass(g) + '">' + g + '</span></div>';
+    }).join('');
+
+    // Share button
     document.getElementById('rc-share').onclick = function() {
-      var text = 'My estate ' + name + ' scores ' + e.overall + ' for water access in Nairobi. Check yours at mimaji.org/tools/report-card/';
-      if (navigator.share) { navigator.share({ title: 'Water Report Card', text: text, url: 'https://mimaji.org/tools/report-card/' }); }
-      else { navigator.clipboard.writeText(text).then(function() { alert('Copied!'); }); }
+      var text = '\uD83C\uDFE0 ' + name + ' Water Report Card\n' +
+        'Overall: ' + grade + ' (' + score + '/100)\n' +
+        '\uD83D\uDCB0 Price: ' + scoreToGrade(e.price) + ' | \uD83D\uDEB0 Access: ' + scoreToGrade(e.access) + '\n' +
+        '\uD83D\uDD2C Quality: ' + scoreToGrade(e.quality) + ' | \u26A1 Reliability: ' + scoreToGrade(e.reliability) + '\n' +
+        'Check your estate: mimaji.org/tools/report-card/';
+      if (navigator.share) {
+        navigator.share({ title: name + ' Water Report Card', text: text, url: 'https://mimaji.org/tools/report-card/' }).catch(function(){});
+      } else {
+        navigator.clipboard.writeText(text).then(function() {
+          var btn = document.getElementById('rc-share');
+          btn.textContent = 'Copied!';
+          setTimeout(function() { btn.textContent = 'Share Report Card'; }, 2000);
+        });
+      }
     };
+
+    // Print button
+    document.getElementById('rc-print').onclick = function() { window.print(); };
+
+    // Animate comparison bars
+    setTimeout(function() {
+      document.querySelectorAll('.compare-bar-fill[data-width]').forEach(function(bar) {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }, 100);
   }
 
   mainSelect.addEventListener('change', function() {
@@ -227,11 +440,17 @@ import Comments from '../../components/Comments.astro';
     var m = estates[mName], c = estates[cName];
     var card = document.getElementById('rc-compare-card');
     card.style.display = 'block';
+    var dims = [
+      { key: 'price', label: 'Price' }, { key: 'access', label: 'Access' },
+      { key: 'quality', label: 'Quality' }, { key: 'reliability', label: 'Reliability' },
+      { key: 'coverage', label: 'Coverage' },
+    ];
     card.innerHTML = '<strong>' + mName + ' vs ' + cName + '</strong>' +
-      ['price','access','quality','reliability','overall'].map(function(k) {
-        var label = k.charAt(0).toUpperCase() + k.slice(1);
-        return '<div class="rc-compare-row"><span class="rc-compare-label">' + label + '</span><span class="' + gradeClass(m[k]) + '">' + m[k] + '</span><span>vs</span><span class="' + gradeClass(c[k]) + '">' + c[k] + '</span></div>';
-      }).join('');
+      dims.map(function(d) {
+        var mg = scoreToGrade(m[d.key]), cg = scoreToGrade(c[d.key]);
+        return '<div class="rc-compare-row"><span class="rc-compare-label">' + d.label + '</span><span class="' + gradeClass(mg) + '" style="font-weight:700;">' + mg + ' (' + m[d.key] + ')</span><span>vs</span><span class="' + gradeClass(cg) + '" style="font-weight:700;">' + cg + ' (' + c[d.key] + ')</span></div>';
+      }).join('') +
+      '<div class="rc-compare-row" style="font-weight:700;"><span class="rc-compare-label">Overall</span><span class="' + gradeClass(scoreToGrade(overallScore(m))) + '">' + scoreToGrade(overallScore(m)) + ' (' + overallScore(m) + ')</span><span>vs</span><span class="' + gradeClass(scoreToGrade(overallScore(c))) + '">' + scoreToGrade(overallScore(c)) + ' (' + overallScore(c) + ')</span></div>';
   });
 })();
 </script>
