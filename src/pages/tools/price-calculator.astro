@@ -1,0 +1,470 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Nairobi Water Price Calculator"
+  description="Find out how much water really costs in your Nairobi estate. Compare prices across vendors, kiosks, piped water, tankers, and MiMaji delivery."
+  keywords="water price calculator Nairobi, how much does water cost Nairobi, water price Kenya estate, Kibera water price, Karen water price"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Free Tool</div>
+    <h1>Water Price <em>Calculator</em></h1>
+    <p>Select your estate and water source to see what you're really paying.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="calc-container fade-in">
+
+        <div class="calc-inputs">
+          <div class="calc-field">
+            <label for="estate-select">Your Estate</label>
+            <select id="estate-select">
+              <option value="">Select estate</option>
+              <optgroup label="Informal / Low-income">
+                <option value="kibera">Kibera</option>
+                <option value="mathare">Mathare</option>
+                <option value="kawangware">Kawangware</option>
+                <option value="dandora">Dandora</option>
+                <option value="pipeline">Pipeline</option>
+                <option value="kayole">Kayole</option>
+              </optgroup>
+              <optgroup label="Middle-income">
+                <option value="eastleigh">Eastleigh</option>
+                <option value="umoja">Umoja</option>
+                <option value="kileleshwa">Kileleshwa</option>
+              </optgroup>
+              <optgroup label="Upper-income">
+                <option value="kilimani">Kilimani</option>
+                <option value="westlands">Westlands</option>
+                <option value="lavington">Lavington</option>
+                <option value="karen">Karen</option>
+                <option value="runda">Runda</option>
+                <option value="muthaiga">Muthaiga</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="source-select">Water Source</label>
+            <select id="source-select">
+              <option value="">Select source</option>
+              <option value="vendor">Informal vendor (jerrycan)</option>
+              <option value="boda">Boda boda delivery</option>
+              <option value="kiosk">Water kiosk</option>
+              <option value="piped">NCWSC piped (if connected)</option>
+              <option value="tanker">Water tanker (bowser)</option>
+              <option value="mimaji">MiMaji platform delivery</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="calc-results" class="calc-results" style="display:none">
+          <div class="result-cards">
+            <div class="result-card primary">
+              <div class="result-label">Price per 20L</div>
+              <div class="result-value" id="res-price">-</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">Monthly cost (family of 4)</div>
+              <div class="result-value" id="res-monthly">-</div>
+              <div class="result-sub">Based on 80 L/day</div>
+            </div>
+            <div class="result-card gap-card" id="gap-card" style="display:none">
+              <div class="result-label">You pay</div>
+              <div class="result-value" id="res-gap">-</div>
+              <div class="result-sub">more than piped water</div>
+            </div>
+          </div>
+
+          <div class="comparison-section">
+            <h3>Price comparison for <span id="comp-estate">your estate</span></h3>
+            <div id="comparison-bars" class="comparison-bars"></div>
+          </div>
+
+          <div class="calc-cta">
+            <p>Looking for quality-tested water at fair prices?</p>
+            <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Order on MiMaji.co.ke &rarr;</a>
+            <a href="/majimap/" class="btn btn-outline-dark">View MajiMap Data &rarr;</a>
+          </div>
+        </div>
+
+        <div id="calc-empty" class="calc-empty">
+          <p>Select your estate and water source above to see pricing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-sand">
+    <div class="section-inner">
+      <div class="section-label">About This Tool</div>
+      <div class="section-title">Where the data comes from</div>
+      <p class="tool-about">Prices are estimated ranges based on MiMaji Foundation field surveys across Nairobi estates. Actual prices vary by vendor, season, and distance. For live, verified data, see <a href="/majimap/">MajiMap</a>. For verified water delivery, visit <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">MiMaji.co.ke</a>.</p>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Nairobi Water Price Calculator",
+    "url": "https://mimaji.org/tools/price-calculator/",
+    "description": "Calculate and compare water prices across Nairobi estates and source types",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Any",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KES"},
+    "creator": {"@id": "https://mimaji.org/#organization"}
+  })} />
+</BaseLayout>
+
+<style>
+  .calc-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .calc-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .calc-field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--blue-deep);
+    margin-bottom: 0.4rem;
+  }
+
+  .calc-field select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--white);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .calc-field select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  .result-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .result-card {
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    text-align: center;
+  }
+
+  .result-card.primary {
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+    border: none;
+    color: #fff;
+  }
+
+  .result-card.primary .result-label {
+    color: rgba(255,255,255,0.7);
+  }
+
+  .result-card.primary .result-value {
+    color: var(--gold);
+  }
+
+  .result-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .result-value {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--blue);
+  }
+
+  .result-sub {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+  }
+
+  .gap-card .result-value {
+    color: #d7191c;
+  }
+
+  .comparison-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .comparison-section h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--blue-deep);
+    margin-bottom: 1.2rem;
+  }
+
+  .comparison-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 80px;
+    gap: 0.8rem;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  .bar-label {
+    color: var(--text);
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .bar-track {
+    height: 24px;
+    background: var(--sand);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.6s ease;
+    min-width: 4px;
+  }
+
+  .bar-fill.active {
+    background: var(--blue);
+  }
+
+  .bar-fill.piped {
+    background: var(--teal);
+  }
+
+  .bar-fill.mimaji {
+    background: var(--gold);
+  }
+
+  .bar-fill.other {
+    background: #94a3b8;
+  }
+
+  .bar-price {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.82rem;
+  }
+
+  .bar-row.selected .bar-label {
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .bar-row.selected .bar-price {
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .calc-cta {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 16px;
+    background: var(--sand);
+    border: 1px solid var(--border);
+  }
+
+  .calc-cta p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+
+  .calc-cta .btn {
+    margin: 0 0.4rem;
+  }
+
+  .calc-empty {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-light);
+    font-size: 0.95rem;
+  }
+
+  .tool-about {
+    max-width: 640px;
+    margin: 1rem auto 0;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .tool-about a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  @media (max-width: 700px) {
+    .calc-inputs {
+      grid-template-columns: 1fr;
+    }
+
+    .result-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .bar-row {
+      grid-template-columns: 100px 1fr 60px;
+    }
+
+    .bar-label {
+      font-size: 0.75rem;
+    }
+  }
+</style>
+
+<script is:inline>
+(function () {
+  // Price data: KES per 20L jerrycan [low, high]
+  var DATA = {
+    kibera:     { vendor: [20,50], boda: [30,60], kiosk: [15,30], piped: null,    tanker: [15,35], mimaji: [15,25] },
+    mathare:    { vendor: [15,40], boda: [25,50], kiosk: [10,25], piped: null,    tanker: [15,30], mimaji: [15,25] },
+    kawangware: { vendor: [15,35], boda: [25,45], kiosk: [10,25], piped: null,    tanker: [12,28], mimaji: [15,25] },
+    dandora:    { vendor: [10,30], boda: [20,40], kiosk: [8,20],  piped: [5,10],  tanker: [10,25], mimaji: [15,25] },
+    pipeline:   { vendor: [10,25], boda: [20,35], kiosk: [8,18],  piped: [5,10],  tanker: [10,22], mimaji: [15,25] },
+    kayole:     { vendor: [10,30], boda: [20,40], kiosk: [8,20],  piped: [5,10],  tanker: [10,25], mimaji: [15,25] },
+    eastleigh:  { vendor: [10,30], boda: [20,40], kiosk: [8,22],  piped: [5,10],  tanker: [10,25], mimaji: [15,25] },
+    umoja:      { vendor: [10,25], boda: [18,35], kiosk: [8,18],  piped: [4,8],   tanker: [10,22], mimaji: [15,25] },
+    kileleshwa: { vendor: [8,20],  boda: [15,30], kiosk: [8,15],  piped: [4,8],   tanker: [8,18],  mimaji: [15,22] },
+    kilimani:   { vendor: [8,18],  boda: [15,28], kiosk: [6,15],  piped: [4,8],   tanker: [8,18],  mimaji: [15,22] },
+    westlands:  { vendor: [8,18],  boda: [12,25], kiosk: [5,12],  piped: [3,7],   tanker: [8,15],  mimaji: [15,22] },
+    lavington:  { vendor: [6,15],  boda: [12,22], kiosk: [5,12],  piped: [3,7],   tanker: [6,14],  mimaji: [15,22] },
+    karen:      { vendor: [5,12],  boda: [10,20], kiosk: [5,10],  piped: [3,8],   tanker: [6,12],  mimaji: [15,22] },
+    runda:      { vendor: [5,12],  boda: [10,20], kiosk: [5,10],  piped: [3,7],   tanker: [5,12],  mimaji: [15,22] },
+    muthaiga:   { vendor: [5,12],  boda: [10,20], kiosk: [5,10],  piped: [3,7],   tanker: [5,12],  mimaji: [15,22] },
+  };
+
+  var LABELS = {
+    vendor: 'Informal vendor',
+    boda: 'Boda boda delivery',
+    kiosk: 'Water kiosk',
+    piped: 'NCWSC piped',
+    tanker: 'Water tanker',
+    mimaji: 'MiMaji delivery',
+  };
+
+  var ESTATE_NAMES = {
+    kibera: 'Kibera', mathare: 'Mathare', kawangware: 'Kawangware', dandora: 'Dandora',
+    pipeline: 'Pipeline', kayole: 'Kayole', eastleigh: 'Eastleigh', umoja: 'Umoja',
+    kileleshwa: 'Kileleshwa', kilimani: 'Kilimani', westlands: 'Westlands',
+    lavington: 'Lavington', karen: 'Karen', runda: 'Runda', muthaiga: 'Muthaiga',
+  };
+
+  function avg(range) { return range ? Math.round((range[0] + range[1]) / 2) : null; }
+  function fmt(n) { return 'KES ' + n.toLocaleString(); }
+
+  function update() {
+    var estate = document.getElementById('estate-select').value;
+    var source = document.getElementById('source-select').value;
+    var resultsEl = document.getElementById('calc-results');
+    var emptyEl = document.getElementById('calc-empty');
+
+    if (!estate || !source) {
+      resultsEl.style.display = 'none';
+      emptyEl.style.display = 'block';
+      return;
+    }
+
+    var estateData = DATA[estate];
+    if (!estateData) return;
+
+    var range = estateData[source];
+    if (!range) {
+      document.getElementById('res-price').textContent = 'N/A';
+      document.getElementById('res-monthly').textContent = 'Not available';
+      document.getElementById('gap-card').style.display = 'none';
+    } else {
+      var price = avg(range);
+      var monthly = Math.round(price * (80 / 20) * 30);
+      document.getElementById('res-price').textContent = fmt(price);
+      document.getElementById('res-monthly').textContent = fmt(monthly);
+
+      // Gap vs piped
+      var pipedRange = estateData.piped;
+      var gapCard = document.getElementById('gap-card');
+      if (pipedRange && source !== 'piped') {
+        var pipedAvg = avg(pipedRange);
+        var multiplier = (price / pipedAvg).toFixed(1);
+        document.getElementById('res-gap').textContent = multiplier + 'x';
+        gapCard.style.display = 'block';
+      } else if (!pipedRange && source !== 'piped') {
+        document.getElementById('res-gap').textContent = 'No piped';
+        document.querySelector('#gap-card .result-sub').textContent = 'water available here';
+        gapCard.style.display = 'block';
+      } else {
+        gapCard.style.display = 'none';
+      }
+    }
+
+    // Comparison bars
+    document.getElementById('comp-estate').textContent = ESTATE_NAMES[estate] || estate;
+    var barsEl = document.getElementById('comparison-bars');
+    var maxPrice = 0;
+    var sources = ['piped', 'kiosk', 'vendor', 'boda', 'tanker', 'mimaji'];
+    sources.forEach(function (s) {
+      var r = estateData[s];
+      if (r) { var a = avg(r); if (a > maxPrice) maxPrice = a; }
+    });
+
+    var html = '';
+    sources.forEach(function (s) {
+      var r = estateData[s];
+      var a = r ? avg(r) : null;
+      var pct = a ? Math.round((a / maxPrice) * 100) : 0;
+      var cls = s === source ? ' selected' : '';
+      var fillCls = s === source ? 'active' : (s === 'piped' ? 'piped' : (s === 'mimaji' ? 'mimaji' : 'other'));
+      var priceStr = a ? ('KES ' + a) : 'N/A';
+
+      html += '<div class="bar-row' + cls + '">';
+      html += '  <div class="bar-label">' + LABELS[s] + '</div>';
+      html += '  <div class="bar-track"><div class="bar-fill ' + fillCls + '" style="width:' + pct + '%"></div></div>';
+      html += '  <div class="bar-price">' + priceStr + '</div>';
+      html += '</div>';
+    });
+    barsEl.innerHTML = html;
+
+    resultsEl.style.display = 'block';
+    emptyEl.style.display = 'none';
+  }
+
+  document.getElementById('estate-select').addEventListener('change', update);
+  document.getElementById('source-select').addEventListener('change', update);
+})();
+</script>
