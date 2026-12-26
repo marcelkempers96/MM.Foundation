@@ -60,6 +60,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <option value="mimaji">MiMaji platform delivery</option>
             </select>
           </div>
+          <div class="calc-field">
+            <label for="family-size">Family Size: <span id="family-label">4</span> people</label>
+            <input type="range" id="family-size" min="1" max="8" value="4" class="family-slider" />
+            <div class="slider-labels"><span>1</span><span>8</span></div>
+          </div>
         </div>
 
         <div id="calc-results" class="calc-results" style="display:none">
@@ -69,14 +74,40 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
               <div class="result-value" id="res-price">-</div>
             </div>
             <div class="result-card">
-              <div class="result-label">Monthly cost (family of 4)</div>
+              <div class="result-label">Monthly cost</div>
               <div class="result-value" id="res-monthly">-</div>
-              <div class="result-sub">Based on 80 L/day</div>
+              <div class="result-sub" id="res-monthly-sub">Based on 80 L/day</div>
             </div>
             <div class="result-card gap-card" id="gap-card" style="display:none">
               <div class="result-label">You pay</div>
               <div class="result-value" id="res-gap">-</div>
               <div class="result-sub">more than piped water</div>
+            </div>
+          </div>
+
+          <!-- Affordability score -->
+          <div class="affordability-bar" id="afford-section" style="display:none">
+            <div class="afford-title">Water affordability score</div>
+            <div class="afford-track">
+              <div class="afford-fill" id="afford-fill"></div>
+            </div>
+            <div class="afford-text" id="afford-text"></div>
+          </div>
+
+          <!-- Savings section -->
+          <div class="savings-section" id="savings-section" style="display:none">
+            <h4>What you could save</h4>
+            <div class="savings-cards" id="savings-cards"></div>
+          </div>
+
+          <!-- Did you know fact -->
+          <div class="fact-box" id="fact-box" style="display:none">
+            <div class="fact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <div>
+              <strong>Did you know?</strong>
+              <p id="fact-text"></p>
             </div>
           </div>
 
@@ -86,9 +117,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </div>
 
           <div class="calc-cta">
-            <p>Looking for quality-tested water at fair prices?</p>
-            <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Order on MiMaji.co.ke &rarr;</a>
-            <a href="/majimap/" class="btn btn-outline-dark">View MajiMap Data &rarr;</a>
+            <button id="btn-share-price" class="btn-share-price" type="button">Share this result</button>
+            <span id="share-price-confirm" class="share-confirm" style="display:none">Copied!</span>
+            <div style="margin-top: 1rem">
+              <p>Looking for quality-tested water at fair prices?</p>
+              <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Order on MiMaji.co.ke &rarr;</a>
+              <a href="/majimap/" class="btn btn-outline-dark">View MajiMap Data &rarr;</a>
+            </div>
           </div>
         </div>
 
@@ -106,6 +141,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <p class="tool-about">Prices are estimated ranges based on MiMaji Foundation field surveys across Nairobi estates. Actual prices vary by vendor, season, and distance. For live, verified data, see <a href="/majimap/">MajiMap</a>. For verified water delivery, visit <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">MiMaji.co.ke</a>.</p>
     </div>
   </section>
+
+  <div class="tool-footer-wrap">
+    <div class="tool-footer">
+      <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a> using field survey data from Nairobi estates.</p>
+      <p>Want the data behind this tool? <a href="/contact/">Contact us</a> or <a href="/data/">explore our data pages</a>.</p>
+    </div>
+  </div>
 
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -348,6 +390,179 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       font-size: 0.75rem;
     }
   }
+
+  /* Family slider */
+  .family-slider {
+    width: 100%;
+    margin-top: 0.3rem;
+    accent-color: var(--blue);
+  }
+
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+  }
+
+  /* Affordability */
+  .affordability-bar {
+    margin-bottom: 2rem;
+    padding: 1.2rem 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .afford-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .afford-track {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .afford-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.6s, background 0.3s;
+  }
+
+  .afford-text {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+  }
+
+  /* Savings */
+  .savings-section {
+    margin-bottom: 2rem;
+  }
+
+  .savings-section h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .savings-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  :global(.saving-card) {
+    padding: 1.2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    text-align: center;
+  }
+
+  :global(.saving-amount) {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--teal);
+    margin-bottom: 0.3rem;
+  }
+
+  :global(.saving-label) {
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  /* Fact box */
+  .fact-box {
+    display: flex;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border-radius: 12px;
+    background: var(--blue-light);
+    border: 1px solid rgba(10, 94, 181, 0.15);
+    margin-bottom: 2rem;
+    align-items: flex-start;
+  }
+
+  .fact-icon {
+    color: var(--blue);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .fact-box strong {
+    color: var(--blue-deep);
+    font-size: 0.85rem;
+  }
+
+  .fact-box p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin: 0.3rem 0 0;
+  }
+
+  /* Share */
+  .btn-share-price {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--blue);
+    background: transparent;
+    border: 1.5px solid var(--blue);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 0.5rem;
+  }
+
+  .btn-share-price:hover {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .share-confirm {
+    font-size: 0.82rem;
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* Tool footer */
+  .tool-footer-wrap {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-page);
+  }
+
+  .tool-footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  .tool-footer a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .savings-cards {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 
 <script is:inline>
@@ -387,14 +602,37 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     lavington: 'Lavington', karen: 'Karen', runda: 'Runda', muthaiga: 'Muthaiga',
   };
 
+  var FACTS = {
+    kibera: 'Kibera residents can spend up to 20% of their income on water, while households in Karen spend less than 1%.',
+    mathare: 'In Mathare, most households buy water daily from vendors because there are no piped connections in most sections.',
+    kawangware: 'Kawangware water vendors often source from the same boreholes as formal providers but charge 3-5x more.',
+    dandora: 'Dandora sits near the Dandora dumpsite, making groundwater quality a serious concern for borehole users.',
+    pipeline: 'Pipeline estate was named after the NCWSC pipeline that runs through it, yet many residents remain unconnected.',
+    kayole: 'Kayole is one of the most water-stressed estates in Eastlands, with frequent rationing from NCWSC.',
+    eastleigh: 'Eastleigh has one of the densest populations in Nairobi, putting extreme pressure on water infrastructure.',
+    umoja: 'Umoja has partial NCWSC coverage but frequent water rationing, pushing residents to vendors on dry days.',
+    kileleshwa: 'Kileleshwa has better NCWSC coverage but still experiences low pressure during peak hours.',
+    kilimani: 'Kilimani residents benefit from relatively good infrastructure but pay premium prices for private boreholes.',
+    westlands: 'Westlands has among the best water infrastructure in Nairobi, yet even here, some buildings rely on tanker deliveries.',
+    lavington: 'Lavington households typically have both piped and borehole backup, spending less than 2% of income on water.',
+    karen: 'Karen has piped water from Kabete treatment works at some of the lowest prices in the city.',
+    runda: 'Runda estate uses primarily borehole water and has its own community water system.',
+    muthaiga: 'Muthaiga is one of the most water-secure areas in Nairobi with almost universal piped connections.',
+  };
+
+  var MIN_WAGE = 15000;
+
   function avg(range) { return range ? Math.round((range[0] + range[1]) / 2) : null; }
   function fmt(n) { return 'KES ' + n.toLocaleString(); }
 
   function update() {
     var estate = document.getElementById('estate-select').value;
     var source = document.getElementById('source-select').value;
+    var familySize = parseInt(document.getElementById('family-size').value) || 4;
     var resultsEl = document.getElementById('calc-results');
     var emptyEl = document.getElementById('calc-empty');
+
+    document.getElementById('family-label').textContent = familySize;
 
     if (!estate || !source) {
       resultsEl.style.display = 'none';
@@ -406,15 +644,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     if (!estateData) return;
 
     var range = estateData[source];
+    var dailyLitres = familySize * 20;
+    var jerrycansPerDay = dailyLitres / 20;
+
     if (!range) {
       document.getElementById('res-price').textContent = 'N/A';
       document.getElementById('res-monthly').textContent = 'Not available';
+      document.getElementById('res-monthly-sub').textContent = '';
       document.getElementById('gap-card').style.display = 'none';
+      document.getElementById('afford-section').style.display = 'none';
+      document.getElementById('savings-section').style.display = 'none';
     } else {
       var price = avg(range);
-      var monthly = Math.round(price * (80 / 20) * 30);
+      var monthly = Math.round(price * jerrycansPerDay * 30);
       document.getElementById('res-price').textContent = fmt(price);
       document.getElementById('res-monthly').textContent = fmt(monthly);
+      document.getElementById('res-monthly-sub').textContent = 'Family of ' + familySize + ' (' + dailyLitres + ' L/day)';
 
       // Gap vs piped
       var pipedRange = estateData.piped;
@@ -431,7 +676,50 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       } else {
         gapCard.style.display = 'none';
       }
+
+      // Affordability score
+      var affordPct = Math.round((monthly / MIN_WAGE) * 100);
+      var affordFill = document.getElementById('afford-fill');
+      var affordText = document.getElementById('afford-text');
+      affordFill.style.width = Math.min(affordPct, 100) + '%';
+      affordFill.style.background = affordPct < 5 ? '#1a9641' : affordPct < 10 ? '#f4a930' : '#d7191c';
+      affordText.textContent = affordPct + '% of Kenya minimum wage (KES ' + MIN_WAGE.toLocaleString() + '/month)';
+      if (affordPct > 10) affordText.textContent += '. The UN recommends water costs stay below 3-5%.';
+      document.getElementById('afford-section').style.display = 'block';
+
+      // Savings section
+      var savingsHtml = '';
+      var mimajiAvg = avg(estateData.mimaji);
+      var pipedMonthly = pipedRange ? avg(pipedRange) * jerrycansPerDay * 30 : null;
+      var mimajiMonthly = mimajiAvg ? mimajiAvg * jerrycansPerDay * 30 : null;
+
+      if (source !== 'mimaji' && mimajiMonthly && monthly > mimajiMonthly) {
+        var saveMimaji = (monthly - mimajiMonthly) * 12;
+        savingsHtml += '<div class="saving-card"><div class="saving-amount">' + fmt(saveMimaji) + '/yr</div><div class="saving-label">saved by switching to MiMaji</div></div>';
+      }
+      if (source !== 'piped' && pipedMonthly && monthly > pipedMonthly) {
+        var savePiped = (monthly - pipedMonthly) * 12;
+        savingsHtml += '<div class="saving-card"><div class="saving-amount">' + fmt(savePiped) + '/yr</div><div class="saving-label">saved with piped water (if available)</div></div>';
+      }
+      if (savingsHtml) {
+        document.getElementById('savings-cards').innerHTML = savingsHtml;
+        document.getElementById('savings-section').style.display = 'block';
+      } else {
+        document.getElementById('savings-section').style.display = 'none';
+      }
     }
+
+    // Fact box
+    var fact = FACTS[estate];
+    if (fact) {
+      document.getElementById('fact-text').textContent = fact;
+      document.getElementById('fact-box').style.display = 'flex';
+    } else {
+      document.getElementById('fact-box').style.display = 'none';
+    }
+
+    // Store for sharing
+    window._priceResult = { estate: ESTATE_NAMES[estate], source: LABELS[source], price: range ? avg(range) : null, monthly: range ? Math.round(avg(range) * jerrycansPerDay * 30) : null };
 
     // Comparison bars
     document.getElementById('comp-estate').textContent = ESTATE_NAMES[estate] || estate;
@@ -466,5 +754,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   document.getElementById('estate-select').addEventListener('change', update);
   document.getElementById('source-select').addEventListener('change', update);
+  document.getElementById('family-size').addEventListener('input', update);
+
+  // Share button
+  var btnSharePrice = document.getElementById('btn-share-price');
+  if (btnSharePrice) {
+    btnSharePrice.addEventListener('click', function () {
+      var r = window._priceResult;
+      var text = r && r.price
+        ? 'Water in ' + r.estate + ' costs ~KES ' + r.price + ' per 20L via ' + r.source + '. Monthly: ~KES ' + r.monthly.toLocaleString() + '. Check your area: mimaji.org/tools/price-calculator/'
+        : 'Find out how much water costs in your Nairobi estate: mimaji.org/tools/price-calculator/';
+      if (navigator.share) {
+        navigator.share({ title: 'Nairobi Water Price Calculator', text: text, url: 'https://mimaji.org/tools/price-calculator/' }).catch(function(){});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          var conf = document.getElementById('share-price-confirm');
+          if (conf) { conf.style.display = 'inline'; setTimeout(function(){ conf.style.display = 'none'; }, 2000); }
+        });
+      }
+    });
+  }
 })();
 </script>

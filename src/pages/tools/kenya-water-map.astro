@@ -75,6 +75,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <a href="/majimap/" class="btn btn-outline">Explore MajiMap Nairobi</a>
     </div>
   </section>
+
+  <div style="max-width: var(--max-width); margin: 0 auto; padding: 0 var(--spacing-page);">
+    <div class="tool-footer">
+      <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a> using data from <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">WPDx</a> and <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>
+      <p>Want the data behind this tool? <a href="/contact/">Contact us</a> or <a href="/data/">explore our data pages</a>.</p>
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
@@ -256,6 +263,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       min-width: 100%;
     }
   }
+  .tool-footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  .tool-footer a {
+    color: var(--blue);
+    font-weight: 600;
+  }
 </style>
 
 <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -400,7 +420,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           (pt.tech ? '<br/>Tech: ' + pt.tech : '') +
           '<br/>Status: ' + pt.statusClass +
           (pt.year ? '<br/>Installed: ' + pt.year : '') +
-          (pt.mgmt ? '<br/>Management: ' + pt.mgmt : '')
+          (pt.mgmt ? '<br/>Management: ' + pt.mgmt : '') +
+          '<br/><a href="https://wa.me/254758434076?text=Report%20issue%20with%20water%20point%20' + encodeURIComponent(pt.name) + '%20in%20' + encodeURIComponent(pt.county || 'Kenya') + '" target="_blank" rel="noopener noreferrer" style="color:#0A5EB5;font-size:0.8rem;margin-top:4px;display:inline-block;">Report issue via WhatsApp</a>'
         ).addTo(markerLayer);
       }
       updateStats(filtered);

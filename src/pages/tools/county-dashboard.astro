@@ -38,7 +38,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
       </div>
 
+      <!-- Search filter -->
+      <div class="dash-search">
+        <input type="text" id="county-search" placeholder="Search counties..." class="county-search-input" />
+        <button type="button" id="btn-download-csv" class="btn-download">Download CSV</button>
+      </div>
+
       <p class="dash-status" id="dash-status">Loading data...</p>
+
+      <!-- Insight sentence -->
+      <div class="dash-insight" id="dash-insight" style="display:none"></div>
 
       <!-- County table -->
       <div class="table-wrap">
@@ -76,6 +85,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
 
       <p class="dash-note">Data from the <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">Water Point Data Exchange (WPDx)</a>. Covers water points reported by implementing partners, not all water infrastructure. <a href="/majimap/">See the full interactive map</a>.</p>
+
+      <div class="tool-footer">
+        <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a> using data from <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">WPDx</a> and <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>
+        <p>Want the data behind this tool? <a href="/contact/">Contact us</a> or <a href="/data/">explore our data pages</a>.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -321,6 +335,75 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .summary-bar { grid-template-columns: repeat(2, 1fr); }
     .bar-label { width: 120px; font-size: 0.75rem; }
     .detail-panel { padding: 1.2rem; }
+    .dash-search { flex-direction: column; }
+  }
+
+  .dash-search {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    align-items: center;
+  }
+
+  .county-search-input {
+    flex: 1;
+    max-width: 300px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    color: var(--text);
+    outline: none;
+  }
+
+  .county-search-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  .btn-download {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--blue);
+    background: transparent;
+    border: 1.5px solid var(--blue);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-download:hover {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .dash-insight {
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    background: var(--blue-light);
+    border: 1px solid rgba(10, 94, 181, 0.15);
+    font-size: 0.85rem;
+    color: var(--blue-deep);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .tool-footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  .tool-footer a {
+    color: var(--blue);
+    font-weight: 600;
   }
 </style>
 
@@ -521,6 +604,45 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       panel.style.display = 'none';
       tbody.querySelectorAll('tr').forEach(function(r){ r.classList.remove('active'); });
     });
+
+    // Search filter
+    var searchInput = document.getElementById('county-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        var q = this.value.toLowerCase();
+        tbody.querySelectorAll('tr').forEach(function (row) {
+          var name = (row.dataset.county || '').toLowerCase();
+          row.style.display = name.indexOf(q) !== -1 ? '' : 'none';
+        });
+      });
+    }
+
+    // CSV download
+    var btnCSV = document.getElementById('btn-download-csv');
+    if (btnCSV) {
+      btnCSV.addEventListener('click', function () {
+        var csv = 'County,Total,Functional,Functional %,Non-functional,Non-functional %,Unknown,Unknown %,Top Source\n';
+        counties.forEach(function (d) {
+          csv += [d.name, d.total, d.functional, d.func_pct, d.broken, d.broken_pct, d.unknown, d.unknown_pct, d.topSource].join(',') + '\n';
+        });
+        var blob = new Blob([csv], { type: 'text/csv' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'kenya-water-data-mimaji.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    // Insight sentence
+    var insightEl = document.getElementById('dash-insight');
+    if (insightEl && counties.length > 0) {
+      var worst = counties.reduce(function (a, b) { return a.broken_pct > b.broken_pct ? a : b; });
+      var best = counties.reduce(function (a, b) { return a.func_pct > b.func_pct ? a : b; });
+      insightEl.textContent = best.name + ' has the highest functional rate at ' + best.func_pct + '%. ' + worst.name + ' has the most infrastructure needing repair at ' + worst.broken_pct + '% non-functional.';
+      insightEl.style.display = 'block';
+    }
 
   }).catch(function(err) {
     setStatus('Could not load data: ' + err.message);

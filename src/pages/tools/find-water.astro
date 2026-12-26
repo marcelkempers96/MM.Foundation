@@ -79,6 +79,66 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
       </div>
 
+      <!-- Share results -->
+      <div id="finder-share" class="finder-share" style="display:none">
+        <button id="btn-share" class="btn-share" type="button">Share my results</button>
+        <span id="share-confirm" class="share-confirm" style="display:none">Copied!</span>
+      </div>
+
+      <!-- Water Safety Tips accordion -->
+      <div id="safety-tips" class="safety-tips" style="display:none">
+        <button class="safety-toggle" id="safety-toggle" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Water Safety Tips
+          <span class="safety-arrow" id="safety-arrow">+</span>
+        </button>
+        <div class="safety-content" id="safety-content" style="display:none">
+          <div class="safety-card">
+            <h5>How to check if water is safe</h5>
+            <ul>
+              <li>Clear water is not always safe. Contamination is often invisible.</li>
+              <li>Use a TDS meter: readings below 500 mg/L are generally acceptable (WHO).</li>
+              <li>Smell and taste: chemical or metallic taste, or a sulphur smell, means do not drink.</li>
+              <li>Check the source: piped water from NCWSC is treated; borehole and vendor water often is not.</li>
+            </ul>
+          </div>
+          <div class="safety-card">
+            <h5>What TDS levels mean</h5>
+            <ul>
+              <li><strong>0-50 mg/L:</strong> Very pure (reverse osmosis or distilled).</li>
+              <li><strong>50-300 mg/L:</strong> Good quality. Most treated water falls here.</li>
+              <li><strong>300-500 mg/L:</strong> Acceptable. Some mineral content.</li>
+              <li><strong>500-1000 mg/L:</strong> Poor. Consider treatment before drinking.</li>
+              <li><strong>1000+ mg/L:</strong> Unsafe. Do not drink without treatment.</li>
+            </ul>
+          </div>
+          <div class="safety-card">
+            <h5>When to boil or treat</h5>
+            <ul>
+              <li>Always boil water from unknown sources for at least 1 minute at a rolling boil.</li>
+              <li>Use Water Guard or Aquatabs after boiling for extra safety.</li>
+              <li>Rainy season increases contamination risk in all surface sources.</li>
+              <li>If a borehole floods or the well cover is damaged, treat the water.</li>
+            </ul>
+          </div>
+          <div class="safety-card">
+            <h5>Signs of contamination</h5>
+            <ul>
+              <li>Cloudy or murky appearance (high turbidity).</li>
+              <li>Unusual colour: yellow, brown, or green tint.</li>
+              <li>Oily film on the surface.</li>
+              <li>Stomach problems after drinking from a new source.</li>
+              <li>Residents in the area reporting illness.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-footer">
+        <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a> using data from <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">WPDx</a> and <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>
+        <p>Want the data behind this tool? <a href="/contact/">Contact us</a> or <a href="/data/">explore our data pages</a>.</p>
+      </div>
+
     </div>
   </section>
 </BaseLayout>
@@ -270,6 +330,138 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   @media (max-width: 600px) {
     .finder-map { height: 320px; }
   }
+
+  /* Share */
+  .finder-share {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-share {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--blue);
+    background: var(--white);
+    border: 1.5px solid var(--blue);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-share:hover {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .share-confirm {
+    font-size: 0.82rem;
+    color: var(--teal);
+    font-weight: 600;
+    margin-left: 0.5rem;
+  }
+
+  /* Safety tips */
+  .safety-tips {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+
+  .safety-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 1rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--blue-deep);
+    background: var(--sand);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .safety-toggle:hover {
+    background: var(--blue-light);
+  }
+
+  .safety-toggle svg {
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+
+  .safety-arrow {
+    margin-left: auto;
+    font-size: 1.2rem;
+    color: var(--text-light);
+  }
+
+  .safety-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .safety-card {
+    padding: 1.2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .safety-card h5 {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.6rem;
+  }
+
+  .safety-card ul {
+    padding-left: 1.2rem;
+    margin: 0;
+  }
+
+  .safety-card li {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 0.3rem;
+  }
+
+  .safety-card strong {
+    color: var(--blue-deep);
+  }
+
+  /* Distance colors */
+  :global(.dist-close) { color: #1a9641 !important; }
+  :global(.dist-mid) { color: #f4a930 !important; }
+  :global(.dist-far) { color: #d7191c !important; }
+
+  /* Tool footer */
+  .tool-footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  .tool-footer a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .safety-content {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 
 <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -394,6 +586,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       hide('finder-status');
       show('finder-results');
       show('finder-cta');
+      show('finder-share');
+      show('safety-tips');
+
+      // Store first result for sharing
+      window._firstResult = nearest[0];
 
       var titleEl = document.getElementById('results-title');
       if (titleEl) titleEl.textContent = nearest.length + ' nearest water points';
@@ -423,6 +620,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         resultMarkers.push(marker);
 
         // List item
+        var distClass = pt.dist < 0.5 ? 'dist-close' : pt.dist < 1 ? 'dist-mid' : 'dist-far';
+        var walkMin = Math.round(pt.dist / 4 * 60);
+        var walkStr = walkMin < 60 ? walkMin + ' min walk' : Math.floor(walkMin/60) + 'h ' + (walkMin%60) + 'm walk';
         var item = document.createElement('div');
         item.className = 'result-item';
         item.dataset.lat = pt.lat;
@@ -432,9 +632,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           '<span class="result-dot" style="background:' + pt.color + '"></span>' +
           '<div class="result-info">' +
             '<div class="result-name">' + pt.name + '</div>' +
-            '<div class="result-meta">' + pt.type + '</div>' +
+            '<div class="result-meta">' + pt.type + ' &middot; ' + walkStr + '</div>' +
           '</div>' +
-          '<span class="result-dist">' + pt.dist.toFixed(1) + ' km</span>';
+          '<span class="result-dist ' + distClass + '">' + pt.dist.toFixed(1) + ' km</span>';
         item.addEventListener('click', (function (m, la, lo) {
           return function () {
             map.setView([la, lo], 17);
@@ -482,6 +682,41 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       var parts = val.split(',');
       hide('finder-start');
       runFinder(parseFloat(parts[0]), parseFloat(parts[1]));
+    });
+  }
+
+  // Share button
+  var btnShare = document.getElementById('btn-share');
+  if (btnShare) {
+    btnShare.addEventListener('click', function () {
+      var r = window._firstResult;
+      var text = r
+        ? 'Nearest water point: ' + r.name + ', ' + r.dist.toFixed(1) + ' km away. Find yours at mimaji.org/tools/find-water/'
+        : 'Find the nearest water point near you at mimaji.org/tools/find-water/';
+      if (navigator.share) {
+        navigator.share({ title: 'Find Water Near Me', text: text, url: 'https://mimaji.org/tools/find-water/' }).catch(function(){});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          var conf = document.getElementById('share-confirm');
+          if (conf) { conf.style.display = 'inline'; setTimeout(function(){ conf.style.display = 'none'; }, 2000); }
+        });
+      }
+    });
+  }
+
+  // Safety tips toggle
+  var safetyToggle = document.getElementById('safety-toggle');
+  if (safetyToggle) {
+    safetyToggle.addEventListener('click', function () {
+      var content = document.getElementById('safety-content');
+      var arrow = document.getElementById('safety-arrow');
+      if (content.style.display === 'none') {
+        content.style.display = 'grid';
+        arrow.textContent = '\u2212';
+      } else {
+        content.style.display = 'none';
+        arrow.textContent = '+';
+      }
     });
   }
 })();

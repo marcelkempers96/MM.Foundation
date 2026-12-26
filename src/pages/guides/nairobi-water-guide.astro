@@ -1,0 +1,423 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="The Complete Guide to Water in Nairobi (2026)"
+  description="A 15-chapter guide to water sources, pricing, quality testing, storage, treatment, and consumer rights in Nairobi. Practical advice for every household."
+  keywords="Nairobi water guide, water quality Nairobi, water pricing Kenya, TDS drinking water, safe water storage Kenya, NCWSC bill guide, water rights Kenya"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Free Guide</div>
+    <h1>The Complete Guide to Water in <em>Nairobi</em></h1>
+    <p>Everything you need to know about the water you drink, store, and pay for. 15 chapters of practical, data-backed advice.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <article class="guide-content">
+    <div class="guide-inner">
+
+      <nav class="guide-toc">
+        <h3>Contents</h3>
+        <ol>
+          <li><a href="#sources">Where Nairobi Gets Its Water</a></li>
+          <li><a href="#ncwsc">NCWSC Coverage and Gaps</a></li>
+          <li><a href="#pricing">Water Pricing by Estate</a></li>
+          <li><a href="#testing">How to Test Your Water at Home</a></li>
+          <li><a href="#tds">TDS Levels: What the Numbers Mean</a></li>
+          <li><a href="#storage">Safe Water Storage</a></li>
+          <li><a href="#treatment">Treatment Methods Compared</a></li>
+          <li><a href="#bill">How to Read Your NCWSC Bill</a></li>
+          <li><a href="#vendor-vs-app">Vendor vs Delivery App</a></li>
+          <li><a href="#qr">The MiMaji QR Code System</a></li>
+          <li><a href="#majimap">How MajiMap Works</a></li>
+          <li><a href="#disease">Waterborne Disease Prevention</a></li>
+          <li><a href="#reporting">Where to Report Water Issues</a></li>
+          <li><a href="#rights">Water Rights Under Kenyan Law</a></li>
+          <li><a href="#resources">Resources and Contacts</a></li>
+        </ol>
+      </nav>
+
+      <section id="sources" class="guide-chapter">
+        <h2>1. Where Nairobi Gets Its Water</h2>
+        <p>Nairobi's water comes from four main sources, each with different reliability, quality, and cost profiles.</p>
+        <p><strong>Surface water (dams).</strong> The city's formal supply depends on reservoirs in the Aberdare Range and surrounding highlands. The two largest are Ndakaini Dam (capacity 70 million cubic metres, supplying about 85% of NCWSC's raw water) and Sasumua Dam. Water is treated at Ngethu, Kabete, and Ng'ethu treatment works before entering the pipe network. This system was designed for a population of around 2 million. Nairobi now exceeds 5 million.</p>
+        <p><strong>Boreholes.</strong> Private and community boreholes supplement the piped supply, particularly in estates where NCWSC pipes do not reach. The Water Resources Authority (WRA) has licensed over 3,000 boreholes in Nairobi County. Quality varies significantly depending on depth, geology, and proximity to contamination sources. Many are unregulated.</p>
+        <p><strong>Informal vendors.</strong> Handcart pushers, boda boda riders, and water kiosk operators serve an estimated 60% of the population that is not reliably connected to NCWSC. These vendors draw from boreholes, divert from NCWSC pipes (sometimes illegally), or buy from tanker trucks. Pricing and quality are unregulated.</p>
+        <p><strong>Tanker trucks (bowsers).</strong> Large tankers deliver bulk water to estates, schools, and businesses. A single 10,000-litre delivery costs KES 3,000 to KES 10,000 depending on distance and demand. Tanker water may come from treated or untreated sources, and testing is rare.</p>
+      </section>
+
+      <section id="ncwsc" class="guide-chapter">
+        <h2>2. NCWSC Coverage and Gaps</h2>
+        <p>Nairobi City Water and Sewerage Company (NCWSC) is mandated to supply water to Nairobi County. In practice, its pipe network reaches less than half the city's population.</p>
+        <p><strong>What NCWSC covers:</strong> formally planned estates, most of the CBD, industrial areas, and middle- to upper-income residential zones. If your estate was planned and gazetted, there is likely a NCWSC pipe nearby. Connection requires application, a meter, and monthly billing.</p>
+        <p><strong>What NCWSC does not cover:</strong> most informal settlements (Kibera, Mathare, Mukuru, Kawangware, Korogocho), newly developed peri-urban areas (parts of Ruiru, Juja, Athi River), and areas where the pipe network has degraded. In these zones, residents rely entirely on vendors, boreholes, or private tanker deliveries.</p>
+        <p><strong>Intermittent supply.</strong> Even in connected areas, water rationing is common. Many households receive piped water only 2 to 3 days per week. During dry seasons, some estates go weeks without supply, forcing even connected households to buy from vendors.</p>
+        <p><strong>Non-revenue water.</strong> NCWSC loses an estimated 42% of treated water to leaks, illegal connections, and unbilled use (IWA data). This means ratepayers subsidise the losses through higher tariffs, and less water reaches end users.</p>
+      </section>
+
+      <section id="pricing" class="guide-chapter">
+        <h2>3. Water Pricing by Estate</h2>
+        <p>Water pricing in Nairobi follows an inverted equity pattern: the poorest residents pay the most per litre. This is the central finding of <a href="/majimap/">MajiMap</a> research.</p>
+        <table class="guide-table">
+          <thead>
+            <tr><th>Estate</th><th>Main source</th><th>Price per 20L</th><th>Monthly cost (family of 4)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Kibera</td><td>Vendor / kiosk</td><td>KES 20 to 50</td><td>KES 2,400 to 6,000</td></tr>
+            <tr><td>Mathare</td><td>Vendor / kiosk</td><td>KES 15 to 40</td><td>KES 1,800 to 4,800</td></tr>
+            <tr><td>Kawangware</td><td>Vendor / borehole</td><td>KES 15 to 35</td><td>KES 1,800 to 4,200</td></tr>
+            <tr><td>Eastleigh</td><td>Vendor / borehole</td><td>KES 10 to 30</td><td>KES 1,200 to 3,600</td></tr>
+            <tr><td>Umoja</td><td>Mixed (NCWSC + vendor)</td><td>KES 10 to 25</td><td>KES 1,200 to 3,000</td></tr>
+            <tr><td>Kilimani</td><td>NCWSC piped</td><td>KES 5 to 15</td><td>KES 600 to 1,800</td></tr>
+            <tr><td>Westlands</td><td>NCWSC piped</td><td>KES 5 to 12</td><td>KES 600 to 1,440</td></tr>
+            <tr><td>Karen</td><td>NCWSC piped / borehole</td><td>KES 3 to 8</td><td>KES 360 to 960</td></tr>
+          </tbody>
+        </table>
+        <p>A family in Kibera can pay up to 10 times more for water than a family in Karen. The gap is driven by infrastructure access: Karen has piped water at subsidised rates, Kibera does not.</p>
+        <p>Use the <a href="/tools/price-calculator/">MiMaji Price Calculator</a> for personalised estimates.</p>
+      </section>
+
+      <section id="testing" class="guide-chapter">
+        <h2>4. How to Test Your Water at Home</h2>
+        <p>You do not need a laboratory to get a basic picture of your water quality. Three simple tests give you useful information.</p>
+        <p><strong>Visual test.</strong> Fill a clean glass and hold it against white paper in daylight. Clear water is a good sign but does not guarantee safety. Visible cloudiness (turbidity), colour, or particles indicate contamination.</p>
+        <p><strong>Smell and taste test.</strong> Safe water should have no odour. A chlorine smell from NCWSC water is normal and indicates treatment. Metallic, earthy, or sulphur smells suggest contamination. Never taste water you suspect is contaminated.</p>
+        <p><strong>TDS meter test.</strong> A digital TDS meter costs KES 500 to 1,500 from electronics shops in Nairobi. Dip the probe in a sample and read the number. See the next section for what it means. MiMaji Foundation offers free TDS testing at community events.</p>
+        <p><strong>Bacteriological test kits.</strong> Presence/absence test kits for E. coli and coliforms cost KES 2,000 to 5,000 for a pack of 10. These are more complex but essential for confirming biological safety. KEBS and university labs also offer testing for KES 3,000 to 8,000 per sample.</p>
+      </section>
+
+      <section id="tds" class="guide-chapter">
+        <h2>5. TDS Levels: What the Numbers Mean</h2>
+        <p>TDS (Total Dissolved Solids) measures the concentration of dissolved minerals, salts, and metals in water, expressed in parts per million (ppm) or milligrams per litre (mg/L).</p>
+        <table class="guide-table">
+          <thead>
+            <tr><th>TDS (ppm)</th><th>Rating</th><th>What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0 to 50</td><td>Very low</td><td>Distilled or reverse-osmosis treated. Safe but may taste flat.</td></tr>
+            <tr><td>50 to 150</td><td>Excellent</td><td>Well-filtered water with healthy mineral content.</td></tr>
+            <tr><td>150 to 300</td><td>Good</td><td>Acceptable for drinking. Most Nairobi piped water falls here.</td></tr>
+            <tr><td>300 to 500</td><td>Fair</td><td>Acceptable per WHO guidelines (max 500). Some borehole water.</td></tr>
+            <tr><td>500 to 1,000</td><td>Poor</td><td>Above WHO guidelines. May cause taste issues and long-term health effects.</td></tr>
+            <tr><td>Above 1,000</td><td>Unsafe</td><td>Not suitable for drinking without treatment.</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Important:</strong> TDS does not detect bacteria, viruses, or specific chemical contaminants. Water with low TDS can still carry E. coli. TDS is a screening tool, not a comprehensive safety test. The Kenya Bureau of Standards (KEBS) standard KS EAS 12:2014 sets the maximum at 1,500 mg/L, but WHO recommends below 500.</p>
+      </section>
+
+      <section id="storage" class="guide-chapter">
+        <h2>6. Safe Water Storage</h2>
+        <p>How you store water matters as much as its source. Contamination often happens between collection and consumption.</p>
+        <ul>
+          <li><strong>Use narrow-mouth containers.</strong> Wide-mouth buckets are easily contaminated by hands, cups, and dust. Narrow-mouth jerrycans reduce contact.</li>
+          <li><strong>Clean containers regularly.</strong> Wash jerrycans weekly with soap and a small amount of bleach (1 capful per 20L container). Rinse thoroughly. Biofilm builds up inside plastic containers within days.</li>
+          <li><strong>Keep containers covered.</strong> Always close lids. Never store water in open containers, even indoors.</li>
+          <li><strong>Elevate storage.</strong> Place containers off the floor, away from children, animals, and latrines. At least 30cm elevation reduces splash contamination risk.</li>
+          <li><strong>Replace containers.</strong> Plastic jerrycans degrade with UV exposure and repeated use. Replace scratched, discoloured, or cracked containers. Used chemical containers must never be used for drinking water.</li>
+          <li><strong>First in, first out.</strong> Use older water before newer water to prevent stagnation. Stored water should be consumed within 3 days, or re-treated with chlorine.</li>
+        </ul>
+      </section>
+
+      <section id="treatment" class="guide-chapter">
+        <h2>7. Treatment Methods Compared</h2>
+        <table class="guide-table">
+          <thead>
+            <tr><th>Method</th><th>Effectiveness</th><th>Cost</th><th>Ease</th><th>Best for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Boiling (1 min rolling)</td><td>Kills all pathogens</td><td>Fuel cost only</td><td>Easy</td><td>All households</td></tr>
+            <tr><td>Chlorination (WaterGuard)</td><td>Kills bacteria and viruses</td><td>KES 30 per bottle (500L)</td><td>Very easy</td><td>Bulk treatment</td></tr>
+            <tr><td>SODIS (solar)</td><td>UV kills most pathogens</td><td>Free (clear PET bottles + sun)</td><td>Easy, slow (6+ hrs)</td><td>Rural, low-cost</td></tr>
+            <tr><td>Ceramic filter</td><td>Removes bacteria, turbidity</td><td>KES 2,000 to 5,000</td><td>Easy, gravity-fed</td><td>Households, schools</td></tr>
+            <tr><td>Biosand filter</td><td>Removes bacteria, turbidity</td><td>KES 3,000 to 8,000</td><td>Moderate (needs setup)</td><td>Households, institutions</td></tr>
+            <tr><td>Reverse osmosis</td><td>Removes everything (99%+)</td><td>KES 15,000 to 50,000</td><td>Requires installation</td><td>Businesses, affluent households</td></tr>
+            <tr><td>UV lamp</td><td>Kills pathogens, fast</td><td>KES 5,000 to 15,000</td><td>Requires electricity</td><td>Urban households with power</td></tr>
+          </tbody>
+        </table>
+        <p><strong>MiMaji Foundation recommends:</strong> for most Nairobi households, chlorination (WaterGuard) is the most cost-effective daily treatment. Boiling is reliable but fuel-intensive. For institutions, ceramic or biosand filters offer good long-term value. The <a href="/know-your-water/">MiMaji QR code system</a> verifies treatment at the source, so water ordered through the <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">MiMaji platform</a> arrives already treated and tested.</p>
+      </section>
+
+      <section id="bill" class="guide-chapter">
+        <h2>8. How to Read Your NCWSC Bill</h2>
+        <p>If you are connected to NCWSC, understanding your bill can save you money and catch billing errors.</p>
+        <p><strong>Tariff structure.</strong> NCWSC uses a rising block tariff: the first units are cheapest, and the rate increases as consumption rises. As of 2026, the domestic tariff bands are approximately:</p>
+        <table class="guide-table">
+          <thead><tr><th>Consumption (m3/month)</th><th>Rate per m3</th></tr></thead>
+          <tbody>
+            <tr><td>0 to 6</td><td>KES 42</td></tr>
+            <tr><td>7 to 20</td><td>KES 56</td></tr>
+            <tr><td>21 to 50</td><td>KES 70</td></tr>
+            <tr><td>51 to 100</td><td>KES 84</td></tr>
+            <tr><td>Above 100</td><td>KES 98</td></tr>
+          </tbody>
+        </table>
+        <p>A family of 4 using 15 m3/month pays roughly KES 252 (first 6 m3) + KES 504 (next 9 m3) = KES 756 plus fixed charges. Compare this to KES 2,400 to 6,000 for the same volume from a vendor in Kibera.</p>
+        <p><strong>Check your meter.</strong> Read your own meter monthly. If the bill shows consumption far higher than your reading, there may be a leak in your line or a billing error. Report discrepancies to NCWSC on 0719 044 000.</p>
+      </section>
+
+      <section id="vendor-vs-app" class="guide-chapter">
+        <h2>9. Vendor vs Delivery App: Which Is Safer?</h2>
+        <p>When you buy water from a street vendor, you have no way to verify the source, treatment, or container hygiene. Vendors may refill branded bottles with untreated borehole water. There is no accountability chain.</p>
+        <p>A delivery platform like <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">MiMaji</a> addresses this by:</p>
+        <ul>
+          <li>Verifying every water source on the platform</li>
+          <li>Testing water quality with TDS and microbiological checks</li>
+          <li>Attaching a QR code to each delivery for full traceability</li>
+          <li>Maintaining a rider verification system</li>
+          <li>Enabling customer complaints and tracking</li>
+        </ul>
+        <p>This does not mean all vendors are unsafe. Many community kiosks are run by responsible operators. But without testing or traceability, the consumer cannot tell the difference. The <a href="/majimap/">MajiMap</a> platform aims to surface this information publicly.</p>
+      </section>
+
+      <section id="qr" class="guide-chapter">
+        <h2>10. The MiMaji QR Code System</h2>
+        <p>Every water bottle and refill container on the <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">MiMaji platform</a> carries a unique QR code label. Scan it with your phone camera (no app needed) to see:</p>
+        <ul>
+          <li>Water source (borehole, refinery, or treatment plant)</li>
+          <li>Treatment method (filtration, RO, UV, chlorination)</li>
+          <li>Latest TDS reading and microbiological test results</li>
+          <li>Bottling date and delivery timestamp</li>
+          <li>Rider/vendor verification</li>
+          <li>Issue reporting link</li>
+        </ul>
+        <p>This system is explained in detail on the <a href="/know-your-water/">Know Your Water</a> page. The goal is to make water quality information as standard as nutritional labels on food.</p>
+      </section>
+
+      <section id="majimap" class="guide-chapter">
+        <h2>11. How MajiMap Works</h2>
+        <p><a href="/majimap/">MajiMap</a> is MiMaji Foundation's public water data platform. It maps three layers of information across Nairobi:</p>
+        <ol>
+          <li><strong>Water pricing.</strong> Average cost per litre by estate, source type, and vendor. Updated from field surveys.</li>
+          <li><strong>Water quality.</strong> TDS readings, bacteriological results, and quality ratings (safe/caution/unsafe) from Foundation testing events.</li>
+          <li><strong>Access points.</strong> Locations of taps, kiosks, boreholes, water works, and springs from OpenStreetMap and the Water Point Data Exchange.</li>
+        </ol>
+        <p>The data is public, open, and freely usable. Journalists, researchers, and advocates can reference it. The <a href="/tools/">tools section</a> offers additional interactive features including a <a href="/tools/find-water/">nearest water point finder</a>, <a href="/tools/price-calculator/">price calculator</a>, and <a href="/tools/county-dashboard/">county dashboard</a>.</p>
+      </section>
+
+      <section id="disease" class="guide-chapter">
+        <h2>12. Waterborne Disease Prevention</h2>
+        <p>The most common waterborne diseases in Nairobi are:</p>
+        <ul>
+          <li><strong>Cholera</strong> (Vibrio cholerae): causes severe diarrhoea and dehydration. Outbreaks occur during rainy seasons when sewage contaminates water sources. Prevention: treat all drinking water, wash hands with soap, avoid street food washed with untreated water.</li>
+          <li><strong>Typhoid</strong> (Salmonella typhi): spread through contaminated water and food. Symptoms include prolonged fever, weakness, and abdominal pain. Prevention: boil or treat water, eat only well-cooked food.</li>
+          <li><strong>Diarrhoeal diseases</strong> (various pathogens): the leading cause of child mortality from water-related causes. Children under 5 are most vulnerable. Prevention: exclusive breastfeeding for infants, treated water for weaning, proper handwashing.</li>
+          <li><strong>Hepatitis A and E</strong>: viral infections spread through contaminated water. Prevention: water treatment, sanitation, and hygiene (WASH).</li>
+        </ul>
+        <p><strong>Key rule:</strong> if you do not know the source or treatment status of water, assume it is unsafe. Treat it before drinking. When in doubt, boil for at least one minute at a rolling boil.</p>
+      </section>
+
+      <section id="reporting" class="guide-chapter">
+        <h2>13. Where to Report Water Issues</h2>
+        <table class="guide-table">
+          <thead><tr><th>Issue</th><th>Contact</th></tr></thead>
+          <tbody>
+            <tr><td>NCWSC billing, leaks, connections</td><td>0719 044 000 or visit nairobiwater.co.ke</td></tr>
+            <tr><td>Water quality complaints</td><td>KEBS: standards@kebs.org</td></tr>
+            <tr><td>Illegal water extraction</td><td>Water Resources Authority: wra.go.ke</td></tr>
+            <tr><td>MiMaji delivery issues</td><td><a href="https://wa.me/254758434076" target="_blank" rel="noopener noreferrer">WhatsApp: +254 758 434 076</a></td></tr>
+            <tr><td>Community water testing</td><td><a href="/contact/">MiMaji Foundation</a></td></tr>
+            <tr><td>General water access</td><td>County Government of Nairobi, Dept. of Water</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="rights" class="guide-chapter">
+        <h2>14. Water Rights Under Kenyan Law</h2>
+        <p>Article 43(1)(d) of the Constitution of Kenya (2010) guarantees every person the right to "clean and safe water in adequate quantities." This is a justiciable right, meaning it can be enforced in court.</p>
+        <p>The Water Act 2016 establishes the institutional framework:</p>
+        <ul>
+          <li><strong>Water Resources Authority (WRA)</strong> regulates water resources (rivers, lakes, aquifers)</li>
+          <li><strong>Water Services Regulatory Board (WASREB)</strong> regulates water services (supply, pricing, quality)</li>
+          <li><strong>Water Service Providers (WSPs)</strong> like NCWSC deliver water to consumers</li>
+          <li><strong>Water Sector Trust Fund (WSTF)</strong> funds water projects for underserved communities</li>
+        </ul>
+        <p>In practice, the right to water is not fully realised for millions of Kenyans. MiMaji Foundation's <a href="/the-problem/">crisis briefing</a> and <a href="/majimap/">MajiMap</a> data are designed to support advocacy for equitable water access under this constitutional guarantee.</p>
+      </section>
+
+      <section id="resources" class="guide-chapter">
+        <h2>15. Resources and Contacts</h2>
+        <table class="guide-table">
+          <thead><tr><th>Organization</th><th>What they do</th><th>Contact</th></tr></thead>
+          <tbody>
+            <tr><td>MiMaji Foundation</td><td>Water testing, education, MajiMap data</td><td><a href="/contact/">mimaji.org/contact</a></td></tr>
+            <tr><td>MiMaji Platform</td><td>Verified water delivery in Nairobi</td><td><a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">mimaji.co.ke</a></td></tr>
+            <tr><td>NCWSC</td><td>Nairobi water supply and sewerage</td><td>0719 044 000</td></tr>
+            <tr><td>WASREB</td><td>Water services regulation</td><td>wasreb.go.ke</td></tr>
+            <tr><td>WRA</td><td>Water resources regulation</td><td>wra.go.ke</td></tr>
+            <tr><td>KEBS</td><td>Water quality standards</td><td>kebs.org</td></tr>
+            <tr><td>Transitions Lab</td><td>Energy and water systems research</td><td><a href="https://transitionslab.org" target="_blank" rel="noopener noreferrer">transitionslab.org</a></td></tr>
+          </tbody>
+        </table>
+        <p class="guide-footer-note">This guide was produced by <a href="/">MiMaji Foundation</a>. Data sources: WHO/UNICEF JMP, NCWSC, WRA, KEBS, MiMaji field research. Last updated December 2026.</p>
+      </section>
+
+    </div>
+  </article>
+
+  <section class="cta-section no-print">
+    <div class="section-title">Found this useful?</div>
+    <p>Support MiMaji Foundation's work bringing water transparency to every household in East Africa.</p>
+    <div class="cta-buttons">
+      <a href="/take-action/" class="btn btn-white">Support Our Work &rarr;</a>
+      <a href="/tools/" class="btn btn-outline">Explore Tools</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-content {
+    padding: 4rem 2rem;
+  }
+
+  .guide-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .guide-toc {
+    padding: 2rem;
+    border-radius: 16px;
+    background: var(--sand);
+    border: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .guide-toc h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .guide-toc ol {
+    padding-left: 1.5rem;
+    margin: 0;
+  }
+
+  .guide-toc li {
+    margin-bottom: 0.4rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .guide-toc a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .guide-toc a:hover {
+    text-decoration: underline;
+  }
+
+  .guide-chapter {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .guide-chapter:last-child {
+    border-bottom: none;
+  }
+
+  .guide-chapter h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .guide-chapter p {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .guide-chapter ul,
+  .guide-chapter ol {
+    margin-bottom: 1.2rem;
+    padding-left: 1.5rem;
+  }
+
+  .guide-chapter li {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .guide-chapter a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .guide-chapter strong {
+    color: var(--blue-deep);
+  }
+
+  .guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.88rem;
+  }
+
+  .guide-table th {
+    background: var(--blue-deep);
+    color: var(--white);
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .guide-table td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .guide-table tr:nth-child(even) td {
+    background: var(--sand);
+  }
+
+  .guide-footer-note {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    .guide-table {
+      font-size: 0.78rem;
+    }
+
+    .guide-table th,
+    .guide-table td {
+      padding: 0.5rem 0.6rem;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .site-header, .site-footer, .page-hero, .cta-section, .hero-wave, .no-print { display: none !important; }
+    body { font-size: 11pt; line-height: 1.5; color: #000; background: #fff; }
+    a { color: #000; text-decoration: underline; }
+    .guide-content { padding: 0; }
+    .guide-inner { max-width: 100%; }
+    .guide-toc { background: #f5f5f5; border: 1px solid #ccc; }
+    h1, h2, h3 { break-after: avoid; color: #000; }
+    .guide-chapter { break-inside: avoid-page; }
+    table { break-inside: avoid; }
+    .guide-table th { background: #333; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>

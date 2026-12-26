@@ -1,0 +1,344 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Free Guides"
+  description="Download free water guides from MiMaji Foundation. The Complete Guide to Water in Nairobi and the Kenya Water Infrastructure Report 2026."
+  keywords="water guide Kenya, Nairobi water guide, water data report, free water report download, Kenya water infrastructure"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Free Downloads</div>
+    <h1>Water <em>Guides</em></h1>
+    <p>In-depth, data-backed guides on water access in Nairobi and across Kenya. Free to download.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="guides-list fade-in">
+        <div class="guide-preview">
+          <div class="guide-badge">Guide</div>
+          <h3>The Complete Guide to Water in Nairobi (2026)</h3>
+          <p>15 chapters covering water sources, pricing, quality testing, storage, treatment, disease prevention, and your rights under Kenyan law. Practical, household-level advice backed by real data.</p>
+          <div class="guide-meta">
+            <span>~25 pages</span>
+            <span>2,500+ words</span>
+            <span>15 sections</span>
+          </div>
+        </div>
+        <div class="guide-preview">
+          <div class="guide-badge report">Report</div>
+          <h3>Kenya Water Infrastructure Report 2026</h3>
+          <p>Analysis of 21,310 water points across Kenya. County-by-county breakdown, functional status, source type distribution, installation trends, and infrastructure recommendations.</p>
+          <div class="guide-meta">
+            <span>~20 pages</span>
+            <span>Data-driven</span>
+            <span>10 sections</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-signup fade-in" id="guide-gate">
+        <h3>Get free access</h3>
+        <p>Enter your email to unlock both guides. We will also notify you when new data is published.</p>
+        <form action="https://formspree.io/f/xkokwopk" method="POST" id="guide-form" class="signup-form">
+          <input type="hidden" name="_subject" value="Guide Download Request" />
+          <div class="form-row">
+            <div class="form-field">
+              <label for="g-name">Name</label>
+              <input type="text" id="g-name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-field">
+              <label for="g-email">Email</label>
+              <input type="email" id="g-email" name="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="g-org">Organization <span class="optional">(optional)</span></label>
+              <input type="text" id="g-org" name="organization" placeholder="Your organization" />
+            </div>
+            <div class="form-field">
+              <label for="g-guide">Which guide?</label>
+              <select id="g-guide" name="guide" required>
+                <option value="" disabled selected>Select a guide</option>
+                <option value="nairobi-water-guide">Nairobi Water Guide</option>
+                <option value="kenya-data-report">Kenya Water Data Report</option>
+                <option value="both">Both guides</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Get Free Access &rarr;</button>
+        </form>
+      </div>
+
+      <div class="guide-links fade-in" id="guide-links" style="display:none;">
+        <div class="unlocked-banner">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Your guides are unlocked</span>
+        </div>
+        <div class="guide-cards">
+          <a href="/guides/nairobi-water-guide/" class="guide-card">
+            <div class="guide-badge">Guide</div>
+            <h4>The Complete Guide to Water in Nairobi (2026)</h4>
+            <span class="guide-action">Read now &rarr;</span>
+          </a>
+          <a href="/guides/kenya-water-data-report/" class="guide-card">
+            <div class="guide-badge report">Report</div>
+            <h4>Kenya Water Infrastructure Report 2026</h4>
+            <span class="guide-action">Read now &rarr;</span>
+          </a>
+        </div>
+        <p class="print-tip">Tip: open a guide, then press <kbd>Ctrl+P</kbd> (or <kbd>Cmd+P</kbd> on Mac) to save as PDF.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">Want custom data for your project?</div>
+    <p>We provide water data, analysis, and advisory for organizations working in East Africa.</p>
+    <div class="cta-buttons">
+      <a href="/contact/" class="btn btn-white">Contact Us &rarr;</a>
+      <a href="/data/" class="btn btn-outline">View All Data</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guides-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .guide-preview {
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .guide-badge {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: var(--blue-light);
+    color: var(--blue);
+    margin-bottom: 1rem;
+  }
+
+  .guide-badge.report {
+    background: rgba(26, 158, 143, 0.1);
+    color: var(--teal);
+  }
+
+  .guide-preview h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.6rem;
+  }
+
+  .guide-preview p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .guide-meta {
+    display: flex;
+    gap: 1.2rem;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+
+  .guide-signup {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    border-radius: 16px;
+    background: var(--sand);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .guide-signup h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .guide-signup > p {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .signup-form {
+    text-align: left;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--blue-deep);
+    margin-bottom: 0.3rem;
+  }
+
+  .optional {
+    font-weight: 400;
+    color: var(--text-light);
+  }
+
+  .form-field input,
+  .form-field select {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--white);
+  }
+
+  .form-field input:focus,
+  .form-field select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  .signup-form .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+
+  .guide-links {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .unlocked-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem;
+    background: rgba(26, 158, 143, 0.08);
+    border: 1px solid rgba(26, 158, 143, 0.2);
+    border-radius: 10px;
+    color: var(--teal);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  .guide-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .guide-card {
+    padding: 1.8rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(10, 94, 181, 0.1);
+    border-color: var(--blue);
+  }
+
+  .guide-card h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.8rem;
+    flex-grow: 1;
+  }
+
+  .guide-action {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  .print-tip {
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  .print-tip kbd {
+    padding: 0.15rem 0.4rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-family: monospace;
+  }
+
+  @media (max-width: 768px) {
+    .guides-list,
+    .guide-cards,
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('guide-form');
+    var gate = document.getElementById('guide-gate');
+    var links = document.getElementById('guide-links');
+
+    if (form) {
+      form.addEventListener('submit', function () {
+        setTimeout(function () {
+          gate.style.display = 'none';
+          links.style.display = 'block';
+          try { localStorage.setItem('mimaji-guides-unlocked', '1'); } catch (e) {}
+        }, 1000);
+      });
+    }
+
+    try {
+      if (localStorage.getItem('mimaji-guides-unlocked') === '1') {
+        if (gate) gate.style.display = 'none';
+        if (links) links.style.display = 'block';
+      }
+    } catch (e) {}
+  })();
+</script>
