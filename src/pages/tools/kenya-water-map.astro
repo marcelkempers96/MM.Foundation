@@ -1,0 +1,473 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Kenya Water Point Map"
+  description="Interactive map of 21,000+ water points across Kenya. Filter by status, water source type, and county. Data from the Water Point Data Exchange (WPDx)."
+  keywords="Kenya water points map, water infrastructure Kenya, WPDx Kenya, borehole map Kenya, water well locations Kenya, functional water points"
+>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <section class="page-hero tool-hero">
+    <div class="hero-badge">Tool</div>
+    <h1>Kenya Water Point <em>Map</em></h1>
+    <p>21,000+ water points across Kenya. Filter by status, source, and county.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section class="tool-section">
+    <div class="tool-layout">
+      <!-- Sidebar -->
+      <aside class="tool-sidebar" id="sidebar">
+        <div class="sidebar-block">
+          <h3>Water Points</h3>
+          <div class="stat-row">
+            <span class="stat-big" id="total-count">Loading...</span>
+            <span class="stat-label">total points</span>
+          </div>
+          <div class="stat-bars" id="stat-bars"></div>
+        </div>
+
+        <div class="sidebar-block">
+          <h3>Filter by Status</h3>
+          <label class="filter-check"><input type="checkbox" data-filter="status" value="functional" checked /> <span class="dot" style="background:#1a9641"></span> Functional</label>
+          <label class="filter-check"><input type="checkbox" data-filter="status" value="non-functional" checked /> <span class="dot" style="background:#d7191c"></span> Non-functional</label>
+          <label class="filter-check"><input type="checkbox" data-filter="status" value="unknown" checked /> <span class="dot" style="background:#6b7280"></span> Unknown</label>
+        </div>
+
+        <div class="sidebar-block">
+          <h3>Filter by Source</h3>
+          <label class="filter-check"><input type="checkbox" data-filter="source" value="spring" checked /> Spring</label>
+          <label class="filter-check"><input type="checkbox" data-filter="source" value="well" checked /> Dug Well</label>
+          <label class="filter-check"><input type="checkbox" data-filter="source" value="borehole" checked /> Borehole</label>
+          <label class="filter-check"><input type="checkbox" data-filter="source" value="rain" checked /> Rain Water</label>
+          <label class="filter-check"><input type="checkbox" data-filter="source" value="other" checked /> Other</label>
+        </div>
+
+        <div class="sidebar-block">
+          <h3>Filter by County</h3>
+          <select id="county-filter" class="county-select">
+            <option value="">All Counties</option>
+          </select>
+        </div>
+
+        <div class="sidebar-block sidebar-meta">
+          <p>Data: <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">Water Point Data Exchange (WPDx)</a></p>
+          <p>Boundaries: <a href="https://data.humdata.org/dataset/cod-ab-ken" target="_blank" rel="noopener noreferrer">HDX / OCHA</a></p>
+        </div>
+      </aside>
+
+      <!-- Map -->
+      <div class="tool-map-wrap">
+        <div id="kenya-map" class="tool-map-canvas"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">This Data Powers Our Work</div>
+    <p>MiMaji Foundation uses water point data to identify gaps, plan programmes, and advocate for better infrastructure.</p>
+    <div class="cta-buttons">
+      <a href="/take-action/" class="btn btn-white">Support MiMaji Foundation &rarr;</a>
+      <a href="/majimap/" class="btn btn-outline">Explore MajiMap Nairobi</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tool-hero {
+    padding-bottom: 3rem;
+  }
+
+  .tool-section {
+    padding: 0 1rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .tool-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    min-height: 600px;
+  }
+
+  .tool-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .sidebar-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+  }
+
+  .sidebar-block h3 {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.8rem;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .stat-big {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--blue);
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  .stat-bars .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  .stat-bars .bar-row .bar-fill {
+    height: 6px;
+    border-radius: 3px;
+    flex-grow: 1;
+  }
+
+  .stat-bars .bar-row .bar-label {
+    min-width: 90px;
+  }
+
+  .stat-bars .bar-row .bar-count {
+    min-width: 50px;
+    text-align: right;
+    font-weight: 600;
+    color: var(--blue-deep);
+  }
+
+  .filter-check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    cursor: pointer;
+  }
+
+  .filter-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--blue);
+  }
+
+  .filter-check .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+  }
+
+  .county-select {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+  }
+
+  .county-select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  .sidebar-meta {
+    background: var(--sand);
+    border: none;
+  }
+
+  .sidebar-meta p {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .sidebar-meta a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .tool-map-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(10, 94, 181, 0.1);
+  }
+
+  .tool-map-canvas {
+    width: 100%;
+    height: 650px;
+    background: #eaf2fb;
+  }
+
+  @media (max-width: 900px) {
+    .tool-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .tool-sidebar {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .sidebar-block {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .tool-map-canvas {
+      height: 450px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .sidebar-block {
+      min-width: 100%;
+    }
+  }
+</style>
+
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script is:inline>
+(function () {
+  function init() {
+    if (typeof L === 'undefined') return setTimeout(init, 80);
+    var el = document.getElementById('kenya-map');
+    if (!el || el.dataset.inited === '1') return;
+    el.dataset.inited = '1';
+
+    var map = L.map('kenya-map', {
+      preferCanvas: true,
+      scrollWheelZoom: true,
+    }).setView([-0.5, 37.5], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    // Boundaries
+    fetch('/ken_admin1.geojson')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (gj) {
+        if (gj) L.geoJSON(gj, { style: { color: '#0a5eb5', weight: 1, fillOpacity: 0.02 } }).addTo(map);
+      })
+      .catch(function () {});
+
+    // CSV parser
+    function parseCSV(text) {
+      var rows = [], row = [], field = '', inQ = false;
+      for (var i = 0; i < text.length; i++) {
+        var c = text.charCodeAt(i);
+        if (inQ) {
+          if (c === 34) { if (text.charCodeAt(i+1) === 34) { field += '"'; i++; } else inQ = false; }
+          else field += text[i];
+        } else {
+          if (c === 34) inQ = true;
+          else if (c === 44) { row.push(field); field = ''; }
+          else if (c === 10 || c === 13) {
+            if (c === 13 && text.charCodeAt(i+1) === 10) i++;
+            row.push(field); field = '';
+            if (row.length > 1 || row[0] !== '') rows.push(row);
+            row = [];
+          } else field += text[i];
+        }
+      }
+      if (field !== '' || row.length) { row.push(field); rows.push(row); }
+      if (!rows.length) return [];
+      var headers = rows.shift().map(function (h) { return h.trim(); });
+      return rows.map(function (r) {
+        var obj = {};
+        for (var j = 0; j < headers.length; j++) obj[headers[j]] = (r[j] || '').trim();
+        return obj;
+      });
+    }
+
+    function pick(rec, keys) {
+      for (var i = 0; i < keys.length; i++) {
+        var v = rec[keys[i]];
+        if (v && v !== '') return v;
+        for (var k in rec) if (k.toLowerCase() === keys[i].toLowerCase() && rec[k]) return rec[k];
+      }
+      return '';
+    }
+
+    function classifyStatus(s) {
+      s = (s || '').toLowerCase();
+      if (s.indexOf('yes') === 0 || s.indexOf('functional') !== -1) return 'functional';
+      if (s.indexOf('no') === 0 || s.indexOf('non') !== -1 || s.indexOf('abandoned') !== -1) return 'non-functional';
+      return 'unknown';
+    }
+
+    function statusColor(cls) {
+      if (cls === 'functional') return '#1a9641';
+      if (cls === 'non-functional') return '#d7191c';
+      return '#6b7280';
+    }
+
+    function classifySource(s) {
+      s = (s || '').toLowerCase();
+      if (s.indexOf('spring') !== -1) return 'spring';
+      if (s.indexOf('well') !== -1 || s.indexOf('dug') !== -1) return 'well';
+      if (s.indexOf('borehole') !== -1 || s.indexOf('tube') !== -1) return 'borehole';
+      if (s.indexOf('rain') !== -1) return 'rain';
+      return 'other';
+    }
+
+    var allPoints = [];
+    var markerLayer = L.layerGroup().addTo(map);
+    var countySelect = document.getElementById('county-filter');
+    var totalEl = document.getElementById('total-count');
+    var barsEl = document.getElementById('stat-bars');
+
+    function updateStats(pts) {
+      totalEl.textContent = pts.length.toLocaleString();
+      var func = 0, nonfunc = 0, unk = 0;
+      for (var i = 0; i < pts.length; i++) {
+        if (pts[i].statusClass === 'functional') func++;
+        else if (pts[i].statusClass === 'non-functional') nonfunc++;
+        else unk++;
+      }
+      var total = pts.length || 1;
+      barsEl.innerHTML =
+        '<div class="bar-row"><span class="bar-label">Functional</span><div class="bar-fill" style="background:#1a9641;width:' + (func/total*100) + '%"></div><span class="bar-count">' + func.toLocaleString() + '</span></div>' +
+        '<div class="bar-row"><span class="bar-label">Non-functional</span><div class="bar-fill" style="background:#d7191c;width:' + (nonfunc/total*100) + '%"></div><span class="bar-count">' + nonfunc.toLocaleString() + '</span></div>' +
+        '<div class="bar-row"><span class="bar-label">Unknown</span><div class="bar-fill" style="background:#6b7280;width:' + (unk/total*100) + '%"></div><span class="bar-count">' + unk.toLocaleString() + '</span></div>';
+    }
+
+    function getFilters() {
+      var statusChecks = document.querySelectorAll('input[data-filter="status"]');
+      var sourceChecks = document.querySelectorAll('input[data-filter="source"]');
+      var statuses = [];
+      var sources = [];
+      statusChecks.forEach(function (cb) { if (cb.checked) statuses.push(cb.value); });
+      sourceChecks.forEach(function (cb) { if (cb.checked) sources.push(cb.value); });
+      var county = countySelect.value;
+      return { statuses: statuses, sources: sources, county: county };
+    }
+
+    function applyFilters() {
+      var f = getFilters();
+      markerLayer.clearLayers();
+      var filtered = [];
+      for (var i = 0; i < allPoints.length; i++) {
+        var pt = allPoints[i];
+        if (f.statuses.indexOf(pt.statusClass) === -1) continue;
+        if (f.sources.indexOf(pt.sourceClass) === -1) continue;
+        if (f.county && pt.county !== f.county) continue;
+        filtered.push(pt);
+        L.circleMarker([pt.lat, pt.lng], {
+          radius: 5,
+          fillColor: statusColor(pt.statusClass),
+          color: '#fff',
+          weight: 1,
+          fillOpacity: 0.8,
+        }).bindPopup(
+          '<strong>' + pt.name + '</strong>' +
+          (pt.county ? '<br/><em style="color:#6b7280">' + pt.county + '</em>' : '') +
+          (pt.source ? '<br/>Source: ' + pt.source : '') +
+          (pt.tech ? '<br/>Tech: ' + pt.tech : '') +
+          '<br/>Status: ' + pt.statusClass +
+          (pt.year ? '<br/>Installed: ' + pt.year : '') +
+          (pt.mgmt ? '<br/>Management: ' + pt.mgmt : '')
+        ).addTo(markerLayer);
+      }
+      updateStats(filtered);
+    }
+
+    // Bind filter events
+    document.querySelectorAll('input[data-filter]').forEach(function (cb) {
+      cb.addEventListener('change', applyFilters);
+    });
+    countySelect.addEventListener('change', applyFilters);
+
+    // Load CSV
+    fetch('/Kenya_Data_20260412.csv')
+      .then(function (r) { return r.text(); })
+      .then(function (csv) {
+        var records = parseCSV(csv);
+        var counties = {};
+
+        for (var i = 0; i < records.length; i++) {
+          var rec = records[i];
+          var lat = parseFloat(pick(rec, ['#lat_deg', 'lat_deg', 'latitude']));
+          var lng = parseFloat(pick(rec, ['#lon_deg', 'lon_deg', 'longitude']));
+          if (!isFinite(lat) || !isFinite(lng)) continue;
+
+          var statusRaw = pick(rec, ['#status_id', 'status_id', '#status']);
+          var sourceRaw = pick(rec, ['#water_source', 'water_source']);
+          var county = pick(rec, ['#adm1', 'adm1']).replace(/^"|"$/g, '');
+          var adm2 = pick(rec, ['#adm2', 'adm2']);
+          var name = pick(rec, ['water_point_name', '#water_point_name', '#activity_id']) || 'Water point';
+          var tech = pick(rec, ['#water_tech', 'water_tech']);
+          var year = pick(rec, ['#install_year', 'install_year']);
+          var mgmt = pick(rec, ['#management', 'management']);
+
+          if (county) counties[county] = (counties[county] || 0) + 1;
+
+          allPoints.push({
+            lat: lat,
+            lng: lng,
+            name: name,
+            county: county,
+            adm2: adm2,
+            source: sourceRaw,
+            sourceClass: classifySource(sourceRaw),
+            statusClass: classifyStatus(statusRaw),
+            tech: tech,
+            year: year,
+            mgmt: mgmt,
+          });
+        }
+
+        // Populate county dropdown
+        var sortedCounties = Object.keys(counties).sort();
+        for (var c = 0; c < sortedCounties.length; c++) {
+          var opt = document.createElement('option');
+          opt.value = sortedCounties[c];
+          opt.textContent = sortedCounties[c] + ' (' + counties[sortedCounties[c]] + ')';
+          countySelect.appendChild(opt);
+        }
+
+        applyFilters();
+      })
+      .catch(function () {
+        totalEl.textContent = 'Error loading data';
+      });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>

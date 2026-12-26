@@ -29,8 +29,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         itself &mdash; nothing is hand-curated.
       </p>
 
+      <div class="majimap-search">
+        <input type="text" id="majimap-search-input" placeholder="Search an estate (e.g. Kibera, Karen, Umoja)" aria-label="Search Nairobi estate" />
+        <button id="majimap-search-btn" type="button">Search</button>
+        <button id="majimap-locate-btn" type="button" title="Find my location">My Location</button>
+      </div>
+
       <div class="majimap-wrap fade-in">
         <div id="majimap" class="majimap-canvas" role="region" aria-label="Interactive map of Nairobi water infrastructure"></div>
+      </div>
+
+      <div class="majimap-stats-bar">
+        <div class="stat-chip">
+          <strong id="majimap-total-points">&mdash;</strong>
+          <span>water points mapped</span>
+        </div>
+        <div class="stat-chip" id="nearest-chip" style="display:none">
+          <strong id="majimap-nearest">&mdash;</strong>
+          <span>to nearest water point</span>
+        </div>
+        <div class="stat-chip stat-cta">
+          <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">Order verified water on MiMaji &rarr;</a>
+        </div>
       </div>
 
       <div class="majimap-legend-bar">
@@ -510,6 +530,111 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     line-height: 1.75;
   }
 
+  .majimap-search {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+  }
+
+  .majimap-search input {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .majimap-search input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  .majimap-search button {
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--blue);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .majimap-search button:hover {
+    background: var(--blue-deep);
+  }
+
+  #majimap-locate-btn {
+    background: var(--teal);
+  }
+
+  #majimap-locate-btn:hover {
+    background: #158a7d;
+  }
+
+  .majimap-stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  .stat-chip strong {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--blue);
+  }
+
+  .stat-cta a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+
+  .stat-cta a:hover {
+    text-decoration: underline;
+  }
+
+  @keyframes locatePulse {
+    0% { box-shadow: 0 0 0 0 rgba(10, 94, 181, 0.5); }
+    100% { box-shadow: 0 0 0 20px rgba(10, 94, 181, 0); }
+  }
+
+  :global(.locate-marker) {
+    background: var(--blue) !important;
+    border: 3px solid white !important;
+    border-radius: 50% !important;
+    animation: locatePulse 1.5s infinite;
+  }
+
+  @media (max-width: 600px) {
+    .majimap-search {
+      flex-wrap: wrap;
+    }
+    .majimap-search input {
+      min-width: 100%;
+    }
+    .majimap-stats-bar {
+      gap: 1rem;
+    }
+  }
+
   .majimap-wrap {
     position: relative;
     border-radius: 20px;
@@ -797,6 +922,116 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         { collapsed: true, position: 'topright' }
       ).addTo(map);
 
+      // ===== SEARCH, GEOLOCATION & NEAREST =====
+      var allWaterCoords = []; // populated by OSM + WPDx loaders
+      var locateMarker = null;
+      var userLatLng = null;
+
+      var estates = {
+        'kibera': [-1.3133, 36.7876], 'mathare': [-1.2583, 36.8578],
+        'kawangware': [-1.2800, 36.7500], 'eastleigh': [-1.2700, 36.8500],
+        'umoja': [-1.2800, 36.9000], 'dandora': [-1.2500, 36.9000],
+        'kilimani': [-1.2900, 36.7800], 'karen': [-1.3200, 36.7100],
+        'westlands': [-1.2650, 36.8050], 'lavington': [-1.2800, 36.7700],
+        'runda': [-1.2200, 36.8100], 'kileleshwa': [-1.2750, 36.7850],
+        'parklands': [-1.2600, 36.8100], 'south b': [-1.3100, 36.8400],
+        'south c': [-1.3200, 36.8300], 'langata': [-1.3500, 36.7500],
+        'embakasi': [-1.3200, 36.9100], 'ruiru': [-1.1500, 36.9600],
+        'kasarani': [-1.2200, 36.8900], 'dagoretti': [-1.2800, 36.7300],
+        'nairobi cbd': [-1.2864, 36.8172], 'pipeline': [-1.3100, 36.8800],
+        'kayole': [-1.2700, 36.9100], 'githurai': [-1.2100, 36.9100],
+        'huruma': [-1.2600, 36.8600], 'ngara': [-1.2750, 36.8250],
+        'pangani': [-1.2700, 36.8350], 'zimmerman': [-1.2100, 36.8900],
+        'roysambu': [-1.2200, 36.8700], 'kahawa': [-1.1900, 36.9200],
+      };
+
+      var searchInput = document.getElementById('majimap-search-input');
+      var searchBtn = document.getElementById('majimap-search-btn');
+      var locateBtn = document.getElementById('majimap-locate-btn');
+
+      function doSearch() {
+        var q = (searchInput.value || '').trim().toLowerCase();
+        if (!q) return;
+        if (estates[q]) {
+          map.setView(estates[q], 15);
+          return;
+        }
+        // fuzzy match
+        for (var key in estates) {
+          if (key.indexOf(q) !== -1 || q.indexOf(key) !== -1) {
+            map.setView(estates[key], 15);
+            searchInput.value = key.charAt(0).toUpperCase() + key.slice(1);
+            return;
+          }
+        }
+        setStatus('Estate "' + q + '" not found. Try another name.');
+      }
+
+      if (searchBtn) searchBtn.addEventListener('click', doSearch);
+      if (searchInput) searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') doSearch();
+      });
+
+      function haversineKm(lat1, lon1, lat2, lon2) {
+        var R = 6371;
+        var dLat = (lat2 - lat1) * Math.PI / 180;
+        var dLon = (lon2 - lon1) * Math.PI / 180;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function updateNearest() {
+        if (!userLatLng || allWaterCoords.length === 0) return;
+        var minDist = Infinity;
+        for (var i = 0; i < allWaterCoords.length; i++) {
+          var d = haversineKm(userLatLng[0], userLatLng[1], allWaterCoords[i][0], allWaterCoords[i][1]);
+          if (d < minDist) minDist = d;
+        }
+        var nearestEl = document.getElementById('majimap-nearest');
+        var nearestChip = document.getElementById('nearest-chip');
+        if (nearestEl && nearestChip) {
+          nearestChip.style.display = 'flex';
+          if (minDist < 1) {
+            nearestEl.textContent = Math.round(minDist * 1000) + 'm';
+          } else {
+            nearestEl.textContent = minDist.toFixed(1) + 'km';
+          }
+        }
+      }
+
+      function updateTotalPoints() {
+        var totalEl = document.getElementById('majimap-total-points');
+        if (totalEl) totalEl.textContent = String(allWaterCoords.length);
+      }
+
+      if (locateBtn) locateBtn.addEventListener('click', function () {
+        if (!navigator.geolocation) {
+          setStatus('Geolocation not available on this device.');
+          return;
+        }
+        locateBtn.textContent = 'Locating...';
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          userLatLng = [pos.coords.latitude, pos.coords.longitude];
+          map.setView(userLatLng, 15);
+          if (locateMarker) map.removeLayer(locateMarker);
+          locateMarker = L.marker(userLatLng, {
+            icon: L.divIcon({
+              className: 'locate-marker',
+              iconSize: [16, 16],
+              iconAnchor: [8, 8],
+            }),
+            zIndexOffset: 1000,
+          }).addTo(map).bindPopup('You are here').openPopup();
+          locateBtn.textContent = 'My Location';
+          updateNearest();
+        }, function () {
+          setStatus('Could not get your location. Check permissions.');
+          locateBtn.textContent = 'My Location';
+        }, { enableHighAccuracy: true, timeout: 10000 });
+      });
+
       function fetchJSON(url) {
         return fetch(url).then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1003,6 +1238,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           },
         }).addTo(osmWaterLayer);
         if (countEl) countEl.textContent = String(gj.features.length);
+        // Track coords for nearest-water calculation
+        for (var fi = 0; fi < gj.features.length; fi++) {
+          var coords = gj.features[fi].geometry.coordinates;
+          allWaterCoords.push([coords[1], coords[0]]);
+        }
+        updateTotalPoints();
+        updateNearest();
         setStatus('Water points loaded &middot; cached for 7 days');
       }).catch(function () {
         setStatus('Could not load water points. Try again later.');
@@ -1120,11 +1362,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             (pay ? 'Pay: ' + pay : '');
           marker.bindPopup(html);
           marker.addTo(wpdxLayer);
+          allWaterCoords.push([lat, lng]);
           added++;
         }
 
         var wpdxCountEl = document.getElementById('majimap-wpdx-count');
         if (wpdxCountEl) wpdxCountEl.textContent = String(added);
+        updateTotalPoints();
+        updateNearest();
       }).catch(function () {
         var wpdxCountEl = document.getElementById('majimap-wpdx-count');
         if (wpdxCountEl) wpdxCountEl.textContent = '0';

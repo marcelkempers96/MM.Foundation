@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const tools = [
+  {
+    href: '/tools/kenya-water-map/',
+    title: 'Kenya Water Point Map',
+    desc: '21,000+ water points across Kenya. Filter by status, source type, and county.',
+    tag: 'Map',
+  },
+  {
+    href: '/majimap/',
+    title: 'MajiMap Nairobi',
+    desc: 'Live water quality, pricing, and access data for Nairobi estates.',
+    tag: 'Map',
+  },
+  {
+    href: '/data/nairobi-water-prices/',
+    title: 'Nairobi Water Prices',
+    desc: 'Estate-by-estate water pricing data for 2026.',
+    tag: 'Data',
+  },
+  {
+    href: '/data/water-treatment-methods-comparison/',
+    title: 'Treatment Methods Compared',
+    desc: '8 water treatment methods side by side: cost, effectiveness, ease of use.',
+    tag: 'Reference',
+  },
+  {
+    href: '/data/water-crisis-statistics/',
+    title: 'Water Crisis Statistics',
+    desc: 'Key stats sourced from WHO, UNICEF, and the World Bank.',
+    tag: 'Data',
+  },
+  {
+    href: '/data/sdg-6-kenya-tracker/',
+    title: 'SDG 6 Kenya Tracker',
+    desc: 'Kenya\'s progress on clean water and sanitation targets.',
+    tag: 'Tracker',
+  },
+  {
+    href: '/data/glossary/',
+    title: 'Water & WASH Glossary',
+    desc: '30+ terms defined for non-specialists.',
+    tag: 'Reference',
+  },
+  {
+    href: '/know-your-water/',
+    title: 'Know Your Water (QR)',
+    desc: 'Scan the QR code on your MiMaji bottle to verify source and quality.',
+    tag: 'Tool',
+  },
+];
+---
+
+<BaseLayout
+  title="Tools"
+  description="Free water data tools from MiMaji Foundation. Interactive maps, pricing data, treatment comparisons, and water quality verification for Kenya and East Africa."
+  keywords="water tools Kenya, water data tools, interactive water map, water quality tools, MiMaji Foundation tools"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Free Tools</div>
+    <h1>Water <em>Tools</em></h1>
+    <p>Open tools for water data, quality, and access across Kenya and East Africa.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="tools-grid fade-in">
+        {tools.map(tool => (
+          <a href={tool.href} class="tool-card">
+            <span class="tool-tag">{tool.tag}</span>
+            <h3>{tool.title}</h3>
+            <p>{tool.desc}</p>
+            <span class="tool-link">Open &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">Built for Open Access</div>
+    <p>All tools are free to use. Data is open. If you build on it, let us know.</p>
+    <div class="cta-buttons">
+      <a href="/contact/" class="btn btn-white">Get in Touch &rarr;</a>
+      <a href="/take-action/" class="btn btn-outline">Support Our Work</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .tool-card {
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(10, 94, 181, 0.1);
+    border-color: var(--blue);
+  }
+
+  .tool-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+    background: rgba(26, 158, 143, 0.1);
+    margin-bottom: 0.8rem;
+    align-self: flex-start;
+  }
+
+  .tool-card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .tool-card p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+  }
+
+  .tool-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  @media (max-width: 768px) {
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
