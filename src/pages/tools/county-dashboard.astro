@@ -371,7 +371,37 @@ import '../../styles/tool-ux.css';
     font-weight: 600;
   }
 
+  /* Insight cards */
+  .insight-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .insight-card { padding: 1rem 1.2rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; }
+  .insight-card.best { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+  .insight-card.risk { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+  .insight-card.gap { background: #f8fafc; border: 1px solid var(--border); color: #475569; }
+  .insight-card strong { display: block; font-family: var(--serif); font-size: 1.1rem; margin-bottom: 0.2rem; }
+
+  /* Compare */
+  .btn-compare { padding: 0.6rem 1.2rem; font-size: 0.82rem; font-weight: 600; font-family: inherit; color: #fff; background: var(--teal); border: none; border-radius: 50px; cursor: pointer; white-space: nowrap; }
+  .btn-compare:hover { background: #0f766e; }
+  .compare-panel { margin-top: 2rem; padding: 2rem; border-radius: 16px; border: 1px solid var(--border); background: var(--sand); }
+  .compare-chart { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .compare-col { flex: 1; min-width: 150px; }
+  .compare-col h4 { font-family: var(--serif); font-size: 1rem; color: var(--blue-deep); margin-bottom: 0.8rem; text-align: center; }
+  .compare-stack { display: flex; flex-direction: column; gap: 0.3rem; }
+  .compare-seg { border-radius: 4px; text-align: center; font-size: 0.72rem; font-weight: 600; color: #fff; padding: 0.2rem; min-height: 20px; }
+  .compare-seg.func { background: #1a9641; }
+  .compare-seg.broken { background: #d7191c; }
+  .compare-seg.unknown { background: #6b7280; }
+
+  .county-table th:first-child { padding-left: 2.5rem; }
+
+  @media print {
+    .site-header, .site-footer, .page-hero, .hero-wave, .cta-section, .tool-footer, .community-section, .dash-search, .how-to-use, .compare-panel { display: none !important; }
+    .county-table th { background: #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pct-bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
   @media (max-width: 700px) {
+    .insight-cards { grid-template-columns: 1fr; }
     .summary-bar { grid-template-columns: repeat(2, 1fr); }
     .bar-label { width: 120px; font-size: 0.75rem; }
     .detail-panel { padding: 1.2rem; }
@@ -554,7 +584,20 @@ import '../../styles/tool-ux.css';
       };
     }).sort(function(a,b){ return b.total - a.total; });
 
-    var tbody = document.getElementById('county-tbody');
+    // Insight cards
+    var insightCards = document.getElementById('insight-cards');
+    if (tableData.length > 1) {
+      var best = tableData.reduce(function(a,b) { return a.func_pct > b.func_pct ? a : b; });
+      var worst = tableData.reduce(function(a,b) { return (a.broken > b.broken) ? a : b; });
+      var gapCounty = tableData.reduce(function(a,b) { return a.unknown_pct > b.unknown_pct ? a : b; });
+      document.getElementById('insight-best').innerHTML = '<strong>' + best.name + '</strong>Highest functional rate at ' + best.func_pct + '% (' + best.func + ' of ' + best.total + ' points working)';
+      document.getElementById('insight-risk').innerHTML = '<strong>' + worst.name + '</strong>Most non-functional points: ' + worst.broken + ' water points need repair (' + worst.broken_pct + '%)';
+      document.getElementById('insight-gap').innerHTML = '<strong>' + gapCounty.name + '</strong>Largest data gap: ' + gapCounty.unknown_pct + '% of water points have unknown status';
+      insightCards.style.display = 'grid';
+    }
+
+    // Selected counties for comparison
+    var selectedCounties = {};
 
     function renderTable(data) {
       tbody.innerHTML = '';
@@ -565,7 +608,7 @@ import '../../styles/tool-ux.css';
         var funcColor = d.func_pct >= 80 ? 'pct-green' : d.func_pct >= 60 ? 'pct-yellow' : 'pct-red';
 
         tr.innerHTML =
-          '<td><strong>' + d.name + '</strong></td>' +
+          '<td><label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;"><input type="checkbox" class="county-check" data-county="' + d.name + '" style="width:16px;height:16px;accent-color:var(--teal);"/><strong>' + d.name + '</strong></label></td>' +
           '<td>' + d.total.toLocaleString() + '</td>' +
           '<td><span class="pct-cell ' + funcColor + '"><span class="pct-bar-bg"><span class="pct-bar-fill" style="width:'+d.func_pct+'%"></span></span> ' + d.func_pct + '%</span></td>' +
           '<td><span class="pct-cell pct-red"><span class="pct-bar-bg"><span class="pct-bar-fill" style="width:'+d.broken_pct+'%"></span></span> ' + d.broken_pct + '%</span></td>' +
@@ -645,6 +688,52 @@ import '../../styles/tool-ux.css';
       tbody.querySelectorAll('tr').forEach(function(r){ r.classList.remove('active'); });
     });
 
+    // County comparison checkboxes
+    var btnCompare = document.getElementById('btn-compare');
+    tbody.addEventListener('change', function(e) {
+      if (!e.target.classList.contains('county-check')) return;
+      e.stopPropagation();
+      var name = e.target.dataset.county;
+      if (e.target.checked) selectedCounties[name] = true;
+      else delete selectedCounties[name];
+      var count = Object.keys(selectedCounties).length;
+      btnCompare.style.display = count >= 2 ? 'inline-block' : 'none';
+      btnCompare.textContent = 'Compare ' + count + ' counties';
+    });
+
+    btnCompare.addEventListener('click', function() {
+      var names = Object.keys(selectedCounties);
+      var cPanel = document.getElementById('compare-panel');
+      var cChart = document.getElementById('compare-chart');
+      var selected = tableData.filter(function(d) { return names.indexOf(d.name) !== -1; });
+      var maxTotal = Math.max.apply(null, selected.map(function(d) { return d.total; })) || 1;
+
+      cChart.innerHTML = selected.map(function(d) {
+        var fH = Math.max(5, Math.round(d.func / maxTotal * 150));
+        var bH = Math.max(2, Math.round(d.broken / maxTotal * 150));
+        var uH = Math.max(2, Math.round(d.unknown / maxTotal * 150));
+        return '<div class="compare-col">' +
+          '<h4>' + d.name + '</h4>' +
+          '<div class="compare-stack">' +
+            '<div class="compare-seg func" style="height:' + fH + 'px">' + d.func_pct + '% func</div>' +
+            '<div class="compare-seg broken" style="height:' + bH + 'px">' + d.broken_pct + '%</div>' +
+            '<div class="compare-seg unknown" style="height:' + uH + 'px">' + d.unknown_pct + '%</div>' +
+          '</div>' +
+          '<p style="text-align:center;font-size:0.75rem;color:var(--text-light);margin-top:0.3rem">' + d.total + ' points</p>' +
+        '</div>';
+      }).join('');
+
+      cPanel.style.display = 'block';
+      cPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('compare-close').addEventListener('click', function() {
+      document.getElementById('compare-panel').style.display = 'none';
+    });
+
+    // Print report
+    document.getElementById('btn-print-report').addEventListener('click', function() { window.print(); });
+
     // Search filter with debounce
     var searchInput = document.getElementById('county-search');
     if (searchInput) {
@@ -682,8 +771,8 @@ import '../../styles/tool-ux.css';
     if (btnCSV) {
       btnCSV.addEventListener('click', function () {
         var csv = 'County,Total,Functional,Functional %,Non-functional,Non-functional %,Unknown,Unknown %,Top Source\n';
-        counties.forEach(function (d) {
-          csv += [d.name, d.total, d.functional, d.func_pct, d.broken, d.broken_pct, d.unknown, d.unknown_pct, d.topSource].join(',') + '\n';
+        tableData.forEach(function (d) {
+          csv += [d.name, d.total, d.func, d.func_pct, d.broken, d.broken_pct, d.unknown, d.unknown_pct, '"' + d.topSource + '"'].join(',') + '\n';
         });
         var blob = new Blob([csv], { type: 'text/csv' });
         var url = URL.createObjectURL(blob);
@@ -693,15 +782,6 @@ import '../../styles/tool-ux.css';
         a.click();
         URL.revokeObjectURL(url);
       });
-    }
-
-    // Insight sentence
-    var insightEl = document.getElementById('dash-insight');
-    if (insightEl && counties.length > 0) {
-      var worst = counties.reduce(function (a, b) { return a.broken_pct > b.broken_pct ? a : b; });
-      var best = counties.reduce(function (a, b) { return a.func_pct > b.func_pct ? a : b; });
-      insightEl.textContent = best.name + ' has the highest functional rate at ' + best.func_pct + '%. ' + worst.name + ' has the most infrastructure needing repair at ' + worst.broken_pct + '% non-functional.';
-      insightEl.style.display = 'block';
     }
 
   }).catch(function(err) {
