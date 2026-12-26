@@ -3,65 +3,81 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const tools = [
   {
-    href: '/tools/kenya-water-map/',
-    title: 'Kenya Water Point Map',
-    desc: '21,000+ water points across Kenya. Filter by status, source type, and county.',
-    tag: 'Map',
-  },
-  {
     href: '/majimap/',
     title: 'MajiMap Nairobi',
-    desc: 'Live water quality, pricing, and access data for Nairobi estates.',
+    desc: 'Live water infrastructure map for Nairobi with search and GPS location.',
+    bullets: ['3,000+ water points from OpenStreetMap', 'Search by estate name or use GPS', 'Report issues via WhatsApp'],
     tag: 'Map',
+    color: '#0A5EB5',
+  },
+  {
+    href: '/tools/kenya-water-map/',
+    title: 'Kenya Water Point Map',
+    desc: 'All 21,310 water points across Kenya. Filter by county, status, and source.',
+    bullets: ['11 counties with WPDx data', 'Filter functional vs broken infrastructure', 'County boundaries overlay'],
+    tag: 'Map',
+    color: '#0A5EB5',
+  },
+  {
+    href: '/tools/find-water/',
+    title: 'Find Water Near Me',
+    desc: 'Uses your phone GPS to find the closest water points with walking time.',
+    bullets: ['10 nearest points ranked by distance', 'Walking time and distance color-coded', 'Water safety tips included'],
+    tag: 'Finder',
+    color: '#1A9E8F',
+  },
+  {
+    href: '/tools/price-calculator/',
+    title: 'Water Price Calculator',
+    desc: 'See what water really costs in your Nairobi estate and find savings.',
+    bullets: ['15 estates, 6 water sources compared', 'Monthly cost by family size', 'Affordability score vs minimum wage'],
+    tag: 'Calculator',
+    color: '#F4A930',
+  },
+  {
+    href: '/tools/county-dashboard/',
+    title: 'County Water Dashboard',
+    desc: 'County-by-county water infrastructure stats with source breakdowns.',
+    bullets: ['Sortable by functional rate', 'Download data as CSV', 'Click any county for details'],
+    tag: 'Dashboard',
+    color: '#3DA5D9',
+  },
+  {
+    href: '/know-your-water/',
+    title: 'Know Your Water (QR)',
+    desc: 'Scan the QR code on a MiMaji bottle to verify source and quality.',
+    bullets: ['Source, treatment, test results', 'Delivery rider verification', 'No app download needed'],
+    tag: 'Checker',
+    color: '#1A9E8F',
   },
   {
     href: '/data/nairobi-water-prices/',
     title: 'Nairobi Water Prices',
     desc: 'Estate-by-estate water pricing data for 2026.',
+    bullets: ['Price per 20L by estate', 'Vendor vs piped vs delivery', 'The 10x price gap documented'],
     tag: 'Data',
+    color: '#062E5A',
   },
   {
     href: '/data/water-treatment-methods-comparison/',
     title: 'Treatment Methods Compared',
-    desc: '8 water treatment methods side by side: cost, effectiveness, ease of use.',
+    desc: '8 water treatment methods side by side.',
+    bullets: ['Cost, effectiveness, ease of use', 'Boiling, chlorination, filters, UV, SODIS', 'Which works best for Kenya households'],
     tag: 'Reference',
-  },
-  {
-    href: '/data/water-crisis-statistics/',
-    title: 'Water Crisis Statistics',
-    desc: 'Key stats sourced from WHO, UNICEF, and the World Bank.',
-    tag: 'Data',
-  },
-  {
-    href: '/data/sdg-6-kenya-tracker/',
-    title: 'SDG 6 Kenya Tracker',
-    desc: 'Kenya\'s progress on clean water and sanitation targets.',
-    tag: 'Tracker',
-  },
-  {
-    href: '/data/glossary/',
-    title: 'Water & WASH Glossary',
-    desc: '30+ terms defined for non-specialists.',
-    tag: 'Reference',
-  },
-  {
-    href: '/know-your-water/',
-    title: 'Know Your Water (QR)',
-    desc: 'Scan the QR code on your MiMaji bottle to verify source and quality.',
-    tag: 'Tool',
+    color: '#062E5A',
   },
 ];
 ---
 
 <BaseLayout
-  title="Tools"
-  description="Free water data tools from MiMaji Foundation. Interactive maps, pricing data, treatment comparisons, and water quality verification for Kenya and East Africa."
-  keywords="water tools Kenya, water data tools, interactive water map, water quality tools, MiMaji Foundation tools"
+  title="Free Water Tools"
+  description="Free data-driven tools for water access, pricing, and quality in Kenya. Interactive maps, price calculators, dashboards, and water quality checkers. No signup, no cost."
+  keywords="water tools Kenya, water data tools, interactive water map, water quality tools, water price calculator Nairobi, MiMaji Foundation tools, free water tools Africa"
 >
   <section class="page-hero">
-    <div class="hero-badge">Free Tools</div>
-    <h1>Water <em>Tools</em></h1>
-    <p>Open tools for water data, quality, and access across Kenya and East Africa.</p>
+    <div class="hero-badge">100% Free</div>
+    <h1>Free Water <em>Tools</em></h1>
+    <p>Data-driven tools for water access, pricing, and quality in Kenya. No signup, no cost, runs in your browser.</p>
     <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
       <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
     </svg>
@@ -69,22 +85,65 @@ const tools = [
 
   <section>
     <div class="section-inner">
+      <div class="section-label">Interactive Tools</div>
+      <div class="section-title">Pick a Tool</div>
+
       <div class="tools-grid fade-in">
         {tools.map(tool => (
           <a href={tool.href} class="tool-card">
-            <span class="tool-tag">{tool.tag}</span>
+            <span class="tool-tag" style={`background: ${tool.color}15; color: ${tool.color};`}>{tool.tag}</span>
             <h3>{tool.title}</h3>
-            <p>{tool.desc}</p>
-            <span class="tool-link">Open &rarr;</span>
+            <p class="tool-desc">{tool.desc}</p>
+            <ul class="tool-bullets">
+              {tool.bullets.map(b => <li>{b}</li>)}
+            </ul>
+            <span class="tool-open">Open tool &rarr;</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
+  <!-- Guides -->
+  <section class="bg-sand">
+    <div class="section-inner">
+      <div class="section-label">Free Guides</div>
+      <div class="section-title">Want to Go Deeper?</div>
+      <p class="guides-intro">Download our free guides on water in Nairobi and Kenya water infrastructure data. Includes analysis, tables, and practical advice you won't find in the tools alone.</p>
+      <div class="guides-cards fade-in">
+        <a href="/guides/" class="guide-card">
+          <h4>The Complete Guide to Water in Nairobi</h4>
+          <p>15 chapters covering everything from pricing to treatment to your legal rights. Save as PDF.</p>
+          <span class="tool-open">Get free access &rarr;</span>
+        </a>
+        <a href="/guides/" class="guide-card">
+          <h4>Kenya Water Infrastructure Report 2026</h4>
+          <p>21,310 water points analyzed. County breakdowns, failure rates, source types, and recommendations.</p>
+          <span class="tool-open">Get free access &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Pages -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">Reference Data</div>
+      <div class="section-title">Research &amp; Reference</div>
+      <div class="ref-links fade-in">
+        <a href="/data/">All Data Pages</a>
+        <a href="/data/water-crisis-statistics/">Water Crisis Statistics</a>
+        <a href="/data/sdg-6-kenya-tracker/">SDG 6 Kenya Tracker</a>
+        <a href="/data/glossary/">WASH Glossary (30+ terms)</a>
+        <a href="/data/water-organizations-east-africa/">Water Organizations Directory</a>
+        <a href="/data/mimaji-foundation-faq/">FAQ</a>
+      </div>
+    </div>
+  </section>
+
   <section class="cta-section">
     <div class="section-title">Built for Open Access</div>
-    <p>All tools are free to use. Data is open. If you build on it, let us know.</p>
+    <p>All tools are free. All data is open. Built by MiMaji Foundation for everyone working on water access in East Africa.</p>
     <div class="cta-buttons">
       <a href="/contact/" class="btn btn-white">Get in Touch &rarr;</a>
       <a href="/take-action/" class="btn btn-outline">Support Our Work</a>
@@ -123,10 +182,8 @@ const tools = [
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--teal);
-    padding: 0.2rem 0.6rem;
+    padding: 0.25rem 0.7rem;
     border-radius: 50px;
-    background: rgba(26, 158, 143, 0.1);
     margin-bottom: 0.8rem;
     align-self: flex-start;
   }
@@ -135,25 +192,122 @@ const tools = [
     font-family: var(--serif);
     font-size: 1.15rem;
     color: var(--blue-deep);
+    margin-bottom: 0.4rem;
+  }
+
+  .tool-desc {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+  }
+
+  .tool-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    flex-grow: 1;
+  }
+
+  .tool-bullets li {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .tool-bullets li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+
+  .tool-open {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  .guides-intro {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .guides-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .guide-card {
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(10, 94, 181, 0.1);
+    border-color: var(--blue);
+  }
+
+  .guide-card h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--blue-deep);
     margin-bottom: 0.5rem;
   }
 
-  .tool-card p {
-    font-size: 0.88rem;
+  .guide-card p {
+    font-size: 0.85rem;
     color: var(--text-light);
     line-height: 1.6;
     flex-grow: 1;
     margin-bottom: 1rem;
   }
 
-  .tool-link {
-    font-size: 0.85rem;
-    font-weight: 600;
+  .ref-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .ref-links a {
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-size: 0.82rem;
+    font-weight: 500;
     color: var(--blue);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .ref-links a:hover {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
   }
 
   @media (max-width: 768px) {
-    .tools-grid {
+    .tools-grid,
+    .guides-cards {
       grid-template-columns: 1fr;
     }
   }
