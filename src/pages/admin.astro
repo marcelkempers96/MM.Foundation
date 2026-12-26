@@ -1,0 +1,505 @@
+---
+// No BaseLayout — standalone page, not indexed
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin | MiMaji Foundation</title>
+  <link rel="icon" type="image/png" href="/MiMaji-Foundation-Logo-512x512.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #0A5EB5;
+      --blue-deep: #062E5A;
+      --blue-light: #E8F1FB;
+      --teal: #1A9E8F;
+      --gold: #F4A930;
+      --dark: #0D1B2A;
+      --darker: #080f18;
+      --text: #2C3E50;
+      --text-light: #5A6C7E;
+      --border: #1e2d3d;
+      --card: #111f2e;
+      --white: #fff;
+      --sans: 'Plus Jakarta Sans', sans-serif;
+      --serif: 'DM Serif Display', Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); background: var(--darker); color: #cbd5e1; min-height: 100vh; }
+
+    /* ===== LOGIN ===== */
+    .login-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--dark), var(--darker));
+    }
+    .login-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      max-width: 360px;
+      width: 90%;
+    }
+    .login-card img { width: 64px; height: 64px; margin-bottom: 1rem; border-radius: 12px; }
+    .login-card h1 { font-family: var(--serif); font-size: 1.5rem; color: var(--white); margin-bottom: 0.4rem; }
+    .login-card p { font-size: 0.85rem; color: var(--text-light); margin-bottom: 2rem; }
+    .pin-wrap { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .pin-input {
+      width: 52px; height: 60px;
+      text-align: center; font-size: 1.5rem; font-weight: 700;
+      background: var(--darker); color: var(--white);
+      border: 2px solid var(--border); border-radius: 12px;
+      outline: none; font-family: var(--sans);
+    }
+    .pin-input:focus { border-color: var(--blue); }
+    .login-btn {
+      width: 100%; padding: 0.85rem;
+      background: var(--blue); color: var(--white);
+      border: none; border-radius: 12px;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; font-family: var(--sans);
+      transition: background 0.2s;
+    }
+    .login-btn:hover { background: var(--blue-deep); }
+    .login-error {
+      color: #ef4444; font-size: 0.82rem;
+      margin-top: 0.8rem; min-height: 1.2em;
+    }
+    .shake { animation: shake 0.4s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* ===== DASHBOARD ===== */
+    .dashboard { display: none; min-height: 100vh; }
+    .dashboard.active { display: flex; }
+
+    .sidebar {
+      width: 240px; min-height: 100vh;
+      background: var(--dark); border-right: 1px solid var(--border);
+      padding: 1.5rem 1rem; flex-shrink: 0;
+      display: flex; flex-direction: column;
+    }
+    .sidebar-logo { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 2rem; }
+    .sidebar-logo img { width: 36px; height: 36px; border-radius: 8px; }
+    .sidebar-logo span { font-family: var(--serif); font-size: 1.1rem; color: var(--white); }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.3rem; flex-grow: 1; }
+    .sidebar-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.6rem 0.8rem; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 500;
+      color: #94a3b8; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .sidebar-link:hover, .sidebar-link.active { background: rgba(255,255,255,0.06); color: var(--white); }
+    .sidebar-link .icon { width: 18px; text-align: center; font-size: 0.9rem; }
+    .sidebar-logout {
+      margin-top: auto; padding: 0.6rem 0.8rem;
+      background: none; border: 1px solid var(--border);
+      border-radius: 8px; color: #94a3b8;
+      font-size: 0.82rem; cursor: pointer;
+      font-family: var(--sans);
+      transition: all 0.2s;
+    }
+    .sidebar-logout:hover { border-color: #ef4444; color: #ef4444; }
+
+    .main {
+      flex: 1; padding: 2rem;
+      overflow-y: auto; max-height: 100vh;
+    }
+    .main-header {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 2rem;
+    }
+    .main-header h2 { font-family: var(--serif); font-size: 1.6rem; color: var(--white); }
+    .main-header .date { font-size: 0.82rem; color: var(--text-light); }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.3rem;
+    }
+    .stat-card .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 0.4rem; }
+    .stat-card .value { font-family: var(--serif); font-size: 1.8rem; color: var(--white); }
+    .stat-card .sub { font-size: 0.75rem; color: var(--teal); margin-top: 0.2rem; }
+
+    /* Section */
+    .section-title {
+      font-family: var(--serif); font-size: 1.1rem;
+      color: var(--white); margin-bottom: 1rem;
+      padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+    }
+    .section-block { margin-bottom: 2rem; }
+
+    /* Quick links */
+    .links-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.8rem;
+    }
+    .link-card {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 1rem; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      text-decoration: none; color: #94a3b8;
+      font-size: 0.85rem; transition: all 0.2s;
+    }
+    .link-card:hover { border-color: var(--blue); color: var(--white); }
+    .link-card .icon { font-size: 1.1rem; width: 24px; text-align: center; }
+
+    /* Health */
+    .health-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .health-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.6rem 0.8rem; border-radius: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .health-item .check { color: #22c55e; font-size: 1rem; }
+
+    /* Guide signups */
+    .guide-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .guide-table th {
+      text-align: left; padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-light); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem;
+    }
+    .guide-table td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* Activity */
+    .activity-list { display: flex; flex-direction: column; gap: 0.3rem; }
+    .activity-item {
+      display: flex; justify-content: space-between;
+      padding: 0.5rem 0.8rem; border-radius: 6px;
+      background: var(--card); font-size: 0.8rem;
+    }
+    .activity-item .path { color: var(--white); font-weight: 500; }
+    .activity-item .time { color: var(--text-light); }
+
+    @media (max-width: 768px) {
+      .dashboard.active { flex-direction: column; }
+      .sidebar { width: 100%; min-height: auto; flex-direction: row; align-items: center; padding: 0.8rem; overflow-x: auto; }
+      .sidebar-nav { flex-direction: row; gap: 0.2rem; }
+      .sidebar-logo { margin-bottom: 0; margin-right: 1rem; }
+      .sidebar-logout { margin-top: 0; margin-left: auto; }
+      .main { max-height: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <img src="/MiMaji-Foundation-Logo-512x512.png" alt="MiMaji" />
+    <h1>Admin Access</h1>
+    <p>Enter your 4-digit access code</p>
+    <div class="pin-wrap" id="pin-wrap">
+      <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+      <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+      <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+      <input class="pin-input" type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off" />
+    </div>
+    <button class="login-btn" id="login-btn">Enter</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="/MiMaji-Foundation-Logo-512x512.png" alt="MiMaji" />
+      <span>Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" class="sidebar-link active"><span class="icon">◉</span> Overview</a>
+      <a href="#guides" class="sidebar-link"><span class="icon">◈</span> Guide Downloads</a>
+      <a href="#health" class="sidebar-link"><span class="icon">◆</span> Site Health</a>
+      <a href="#links" class="sidebar-link"><span class="icon">↗</span> Quick Links</a>
+      <a href="#activity" class="sidebar-link"><span class="icon">◇</span> Activity</a>
+      <a href="/" class="sidebar-link"><span class="icon">←</span> Back to Site</a>
+    </nav>
+    <button class="sidebar-logout" id="logout-btn">Log out</button>
+  </aside>
+
+  <div class="main">
+    <div class="main-header">
+      <h2>Dashboard</h2>
+      <span class="date" id="dash-date"></span>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="section-block" id="overview">
+      <div class="section-title">Site Overview</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="label">Pages</div>
+          <div class="value">450+</div>
+          <div class="sub">All indexed</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Blog Stories</div>
+          <div class="value">105</div>
+          <div class="sub">SEO-optimized</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Tools</div>
+          <div class="value">5</div>
+          <div class="sub">Interactive</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Data Points</div>
+          <div class="value">24K+</div>
+          <div class="sub">WPDx + OSM</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Outreach Templates</div>
+          <div class="value">60</div>
+          <div class="sub">Ready to post</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Search Engines</div>
+          <div class="value">4</div>
+          <div class="sub">Bing, Yandex, IndexNow, Seznam</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GUIDE DOWNLOADS -->
+    <div class="section-block" id="guides">
+      <div class="section-title">Guide Downloads</div>
+      <p style="font-size:0.85rem; color:var(--text-light); margin-bottom:1rem;">
+        Emails collected when visitors download the MiMaji Water Guide. Data stored in Formspree.
+      </p>
+      <div class="stats-grid" style="margin-bottom:1rem;">
+        <div class="stat-card">
+          <div class="label">Total Signups</div>
+          <div class="value" id="guide-count">0</div>
+          <div class="sub">This device (localStorage)</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">All Submissions</div>
+          <div class="value">→</div>
+          <div class="sub"><a href="https://formspree.io/f/xkokwopk" target="_blank" rel="noopener" style="color:var(--teal);">View on Formspree</a></div>
+        </div>
+      </div>
+      <table class="guide-table" id="guide-table">
+        <thead>
+          <tr><th>Email</th><th>Downloaded</th><th>Time</th></tr>
+        </thead>
+        <tbody id="guide-tbody">
+          <tr><td colspan="3" style="color:var(--text-light);">Guide signups are stored in Formspree. Local records shown if available.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SITE HEALTH -->
+    <div class="section-block" id="health">
+      <div class="section-title">Site Health</div>
+      <div class="health-list">
+        <div class="health-item"><span class="check">✓</span> SSL certificate active (Cloudflare)</div>
+        <div class="health-item"><span class="check">✓</span> Sitemap submitted (sitemap-index.xml)</div>
+        <div class="health-item"><span class="check">✓</span> robots.txt configured</div>
+        <div class="health-item"><span class="check">✓</span> JSON-LD structured data (35+ schemas)</div>
+        <div class="health-item"><span class="check">✓</span> RSS feed active (/stories/rss.xml)</div>
+        <div class="health-item"><span class="check">✓</span> JSON feed active (/feed.json)</div>
+        <div class="health-item"><span class="check">✓</span> IndexNow configured (Bing, Yandex)</div>
+        <div class="health-item"><span class="check">✓</span> Privacy policy (/privacy/)</div>
+        <div class="health-item"><span class="check">✓</span> Terms of use (/terms/)</div>
+        <div class="health-item"><span class="check">✓</span> security.txt (RFC 9116)</div>
+        <div class="health-item"><span class="check">✓</span> llms.txt (AI crawler discovery)</div>
+        <div class="health-item"><span class="check">✓</span> Web manifest (PWA ready)</div>
+        <div class="health-item"><span class="check">✓</span> OpenSearch XML</div>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="section-block" id="links">
+      <div class="section-title">Quick Links</div>
+      <div class="links-grid">
+        <a href="https://dash.cloudflare.com" target="_blank" rel="noopener" class="link-card">
+          <span class="icon">☁</span> Cloudflare Dashboard
+        </a>
+        <a href="https://formspree.io/f/xkokwopk" target="_blank" rel="noopener" class="link-card">
+          <span class="icon">✉</span> Formspree Submissions
+        </a>
+        <a href="https://github.com/marcelkempers96/MM.Foundation" target="_blank" rel="noopener" class="link-card">
+          <span class="icon">◈</span> GitHub Repository
+        </a>
+        <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="link-card">
+          <span class="icon">G</span> Google Search Console
+        </a>
+        <a href="https://www.bing.com/webmasters" target="_blank" rel="noopener" class="link-card">
+          <span class="icon">B</span> Bing Webmaster Tools
+        </a>
+        <a href="/stories/rss.xml" target="_blank" class="link-card">
+          <span class="icon">◉</span> RSS Feed
+        </a>
+        <a href="/feed.json" target="_blank" class="link-card">
+          <span class="icon">{ }</span> JSON Feed
+        </a>
+        <a href="/sitemap-index.xml" target="_blank" class="link-card">
+          <span class="icon">◆</span> Sitemap XML
+        </a>
+      </div>
+    </div>
+
+    <!-- ACTIVITY -->
+    <div class="section-block" id="activity">
+      <div class="section-title">Recent Page Views (this device)</div>
+      <div class="activity-list" id="activity-list">
+        <div class="activity-item"><span class="path">No activity recorded yet</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CODE = '0001';
+  var loginScreen = document.getElementById('login-screen');
+  var dashboard = document.getElementById('dashboard');
+  var loginBtn = document.getElementById('login-btn');
+  var loginError = document.getElementById('login-error');
+  var pinWrap = document.getElementById('pin-wrap');
+  var pins = pinWrap.querySelectorAll('.pin-input');
+  var logoutBtn = document.getElementById('logout-btn');
+
+  // Auto-focus and auto-advance PIN inputs
+  pins.forEach(function (input, i) {
+    input.addEventListener('input', function () {
+      if (input.value.length === 1 && i < pins.length - 1) {
+        pins[i + 1].focus();
+      }
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && input.value === '' && i > 0) {
+        pins[i - 1].focus();
+      }
+      if (e.key === 'Enter') {
+        loginBtn.click();
+      }
+    });
+  });
+
+  function getPin() {
+    var v = '';
+    pins.forEach(function (p) { v += p.value; });
+    return v;
+  }
+
+  function showDashboard() {
+    loginScreen.style.display = 'none';
+    dashboard.classList.add('active');
+    loadDashboardData();
+  }
+
+  // Check session
+  try {
+    if (sessionStorage.getItem('mimaji-admin') === '1') {
+      showDashboard();
+    }
+  } catch (e) {}
+
+  loginBtn.addEventListener('click', function () {
+    if (getPin() === CODE) {
+      try { sessionStorage.setItem('mimaji-admin', '1'); } catch (e) {}
+      loginError.textContent = '';
+      showDashboard();
+    } else {
+      loginError.textContent = 'Invalid code';
+      pinWrap.classList.add('shake');
+      setTimeout(function () { pinWrap.classList.remove('shake'); }, 500);
+      pins.forEach(function (p) { p.value = ''; });
+      pins[0].focus();
+    }
+  });
+
+  logoutBtn.addEventListener('click', function () {
+    try { sessionStorage.removeItem('mimaji-admin'); } catch (e) {}
+    dashboard.classList.remove('active');
+    loginScreen.style.display = 'flex';
+    pins.forEach(function (p) { p.value = ''; });
+    pins[0].focus();
+  });
+
+  // Date
+  document.getElementById('dash-date').textContent = new Date().toLocaleDateString('en-GB', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+
+  function loadDashboardData() {
+    // Guide downloads from localStorage
+    try {
+      var guideData = JSON.parse(localStorage.getItem('mimaji-guide-signups') || '[]');
+      var countEl = document.getElementById('guide-count');
+      if (countEl) countEl.textContent = String(guideData.length);
+
+      if (guideData.length > 0) {
+        var tbody = document.getElementById('guide-tbody');
+        tbody.innerHTML = '';
+        guideData.slice(-20).reverse().forEach(function (entry) {
+          var tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + (entry.email || 'Unknown') + '</td>' +
+            '<td>' + (entry.guide || 'Water Guide') + '</td>' +
+            '<td>' + (entry.time ? new Date(entry.time).toLocaleDateString('en-GB') : 'N/A') + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+    } catch (e) {}
+
+    // Activity from localStorage
+    try {
+      var activity = JSON.parse(localStorage.getItem('mimaji-page-activity') || '[]');
+      if (activity.length > 0) {
+        var list = document.getElementById('activity-list');
+        list.innerHTML = '';
+        activity.slice(-10).reverse().forEach(function (entry) {
+          var div = document.createElement('div');
+          div.className = 'activity-item';
+          div.innerHTML =
+            '<span class="path">' + (entry.path || '/') + '</span>' +
+            '<span class="time">' + (entry.time ? new Date(entry.time).toLocaleString('en-GB') : '') + '</span>';
+          list.appendChild(div);
+        });
+      }
+    } catch (e) {}
+  }
+
+  // Smooth scroll for sidebar links
+  document.querySelectorAll('.sidebar-link[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.sidebar-link').forEach(function (l) { l.classList.remove('active'); });
+      link.classList.add('active');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

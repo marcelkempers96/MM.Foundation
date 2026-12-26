@@ -222,5 +222,19 @@ if (pathSegments.length > 0) {
       }, { threshold: 0.15 });
       document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     </script>
+
+    <!-- Lightweight page activity tracker for admin dashboard -->
+    <script>
+      try {
+        var a = JSON.parse(localStorage.getItem('mimaji-page-activity') || '[]');
+        a.push({ path: location.pathname, time: Date.now() });
+        if (a.length > 50) a = a.slice(-50);
+        localStorage.setItem('mimaji-page-activity', JSON.stringify(a));
+        var pv = JSON.parse(localStorage.getItem('mimaji-pageviews') || '{}');
+        var d = new Date().toISOString().slice(0, 10);
+        pv[d] = (pv[d] || 0) + 1;
+        localStorage.setItem('mimaji-pageviews', JSON.stringify(pv));
+      } catch (e) {}
+    </script>
   </body>
 </html>
