@@ -6,15 +6,15 @@ import '../../styles/tool-ux.css';
 
 <BaseLayout
   title="Find Water Near You"
-  description="Find the nearest water point to your location in Nairobi and across Kenya. Taps, boreholes, kiosks, and springs mapped with real data from OpenStreetMap and WPDx."
-  keywords="find water near me Kenya, nearest water point Nairobi, water kiosk near me, borehole near me Kenya, drinking water location Nairobi"
+  description="Find the nearest water point anywhere in the world. Taps, boreholes, kiosks, and springs mapped with live data from OpenStreetMap."
+  keywords="find water near me, nearest water point, water kiosk near me, borehole near me, drinking water location, find clean water, water source finder"
 >
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
   <section class="page-hero">
     <div class="hero-badge">Tool</div>
     <h1>Find Water <em>Near You</em></h1>
-    <p>Locate the nearest tap, borehole, kiosk, or spring using live data.</p>
+    <p>Locate the nearest tap, borehole, kiosk, or spring anywhere in the world using live OpenStreetMap data.</p>
     <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
       <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
     </svg>
@@ -476,8 +476,113 @@ import '../../styles/tool-ux.css';
     if (el) { el.textContent = msg; show('finder-status'); }
   }
 
-  function loadAllPoints() {
-    var osmPromise = fetch('/data/majimap/osm_water.geojson')
+  function loadAllPoints(userLat, userLon) {
+    // Build Overpass query for water points within ~5km of user position (worldwide)
+    var radius = 5000; // meters
+    var bbox = [
+      (userLat - 0.045).toFixed(4), (userLon - 0.045).toFixed(4),
+      (userLat + 0.045).toFixed(4), (userLon + 0.045).toFixed(4)
+    ].join(',');
+
+    var query = '[out:json][timeout:30];(' +
+      'node["amenity"="drinking_water"](' + bbox + ');' +
+      'node["amenity"="water_point"](' + bbox + ');' +
+      'node["man_made"="water_tap"](' + bbox + ');' +
+      'node["man_made"="water_well"](' + bbox + ');' +
+      'node["man_made"="water_works"](' + bbox + ');' +
+      'node["man_made"="water_tower"](' + bbox + ');' +
+      'node["natural"="spring"](' + bbox + ');' +
+      ');out tags;';
+
+    setStatus('Searching for water points near you...');
+
+    var endpoints = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter',
+    ];
+
+    function tryEndpoint(i) {
+      if (i >= endpoints.length) {
+        // Fallback: try cached Nairobi data
+        return loadCachedPoints();
+      }
+      return fetch(endpoints[i], {
+        method: 'POST',
+        body: 'data=' + encodeURIComponent(query),
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (osm) {
+        var points = [];
+        var els = (osm && osm.elements) || [];
+        for (var j = 0; j < els.length; j++) {
+          var el = els[j];
+          if (el.lat == null || el.lon == null) continue;
+          var p = el.tags || {};
+          points.push({
+            lat: el.lat, lon: el.lon,
+            name: p.name || p['name:en'] || kindFor(p),
+            type: kindFor(p), category: typeCategory(p),
+            color: colorFor(p), props: p,
+          });
+        }
+        if (points.length === 0) {
+          setStatus('No water points found within 5km. Expanding search...');
+          return loadExpandedSearch(userLat, userLon, endpoints, 0);
+        }
+        setStatus(points.length + ' water points found near you');
+        return points;
+      }).catch(function () { return tryEndpoint(i + 1); });
+    }
+
+    return tryEndpoint(0);
+  }
+
+  function loadExpandedSearch(lat, lon, endpoints, idx) {
+    // Wider 15km search
+    var bbox = [
+      (lat - 0.135).toFixed(4), (lon - 0.135).toFixed(4),
+      (lat + 0.135).toFixed(4), (lon + 0.135).toFixed(4)
+    ].join(',');
+    var query = '[out:json][timeout:30];(' +
+      'node["amenity"="drinking_water"](' + bbox + ');' +
+      'node["amenity"="water_point"](' + bbox + ');' +
+      'node["man_made"="water_tap"](' + bbox + ');' +
+      'node["man_made"="water_well"](' + bbox + ');' +
+      'node["natural"="spring"](' + bbox + ');' +
+      ');out tags;';
+
+    if (idx >= endpoints.length) return loadCachedPoints();
+    return fetch(endpoints[idx], {
+      method: 'POST',
+      body: 'data=' + encodeURIComponent(query),
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (osm) {
+      var points = [];
+      var els = (osm && osm.elements) || [];
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el.lat == null || el.lon == null) continue;
+        var p = el.tags || {};
+        points.push({
+          lat: el.lat, lon: el.lon,
+          name: p.name || p['name:en'] || kindFor(p),
+          type: kindFor(p), category: typeCategory(p),
+          color: colorFor(p), props: p,
+        });
+      }
+      setStatus(points.length + ' water points found (15km radius)');
+      return points;
+    }).catch(function () { return loadExpandedSearch(lat, lon, endpoints, idx + 1); });
+  }
+
+  function loadCachedPoints() {
+    // Fallback to cached Nairobi OSM data if Overpass is unavailable
+    return fetch('/data/majimap/osm_water.geojson')
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .catch(function () {
         try {
@@ -485,39 +590,25 @@ import '../../styles/tool-ux.css';
           if (raw) { var obj = JSON.parse(raw); return obj.data || obj; }
         } catch (e) {}
         return { type: 'FeatureCollection', features: [] };
-      });
-
-    return osmPromise.then(function (gj) {
-      var points = [];
-      var feats = gj.features || [];
-      for (var i = 0; i < feats.length; i++) {
-        var f = feats[i];
-        if (!f.geometry || f.geometry.type !== 'Point') continue;
-        var coords = f.geometry.coordinates;
-        var p = f.properties || {};
-        points.push({
-          lat: coords[1], lon: coords[0],
-          name: p.name || p['name:en'] || kindFor(p),
-          type: kindFor(p), category: typeCategory(p),
-          color: colorFor(p), props: p,
-        });
-      }
-
-      // Show data timestamp
-      try {
-        var cacheRaw = localStorage.getItem('majimap:osm_water:v1');
-        if (cacheRaw) {
-          var cacheObj = JSON.parse(cacheRaw);
-          if (cacheObj.t) {
-            var d = new Date(cacheObj.t);
-            var tsEl = document.getElementById('data-timestamp');
-            if (tsEl) tsEl.textContent = 'Data: ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-          }
+      })
+      .then(function (gj) {
+        var points = [];
+        var feats = gj.features || [];
+        for (var i = 0; i < feats.length; i++) {
+          var f = feats[i];
+          if (!f.geometry || f.geometry.type !== 'Point') continue;
+          var coords = f.geometry.coordinates;
+          var p = f.properties || {};
+          points.push({
+            lat: coords[1], lon: coords[0],
+            name: p.name || p['name:en'] || kindFor(p),
+            type: kindFor(p), category: typeCategory(p),
+            color: colorFor(p), props: p,
+          });
         }
-      } catch(e) {}
-
-      return points;
-    });
+        setStatus(points.length + ' points from cached data (Nairobi only)');
+        return points;
+      });
   }
 
   function updateHistogram(points) {
@@ -644,7 +735,7 @@ import '../../styles/tool-ux.css';
     radiusCircles.push(L.circle([lat, lon], { radius: 500, color: '#0A5EB5', weight: 1, dashArray: '6 4', fillColor: '#0A5EB5', fillOpacity: 0.04, className: 'radius-circle' }).addTo(map));
     radiusCircles.push(L.circle([lat, lon], { radius: 1000, color: '#3DA5D9', weight: 1, dashArray: '6 4', fillColor: '#3DA5D9', fillOpacity: 0.02, className: 'radius-circle' }).addTo(map));
 
-    loadAllPoints().then(function (points) {
+    loadAllPoints(lat, lon).then(function (points) {
       allPoints = points;
       renderResults(lat, lon, currentFilter);
 
