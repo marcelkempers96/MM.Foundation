@@ -1,0 +1,434 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
+---
+
+<BaseLayout
+  title="Add a Water Point"
+  description="Submit a tap, borehole, spring, or free refill point to MajiMap. Help others find clean water near them anywhere in the world."
+  keywords="submit water point, add water fountain, free refill point, community water map, report water tap, add borehole to map"
+>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <section class="page-hero">
+    <div class="hero-badge">Community</div>
+    <h1>Add a Water <em>Point</em></h1>
+    <p>Know a tap, borehole, spring, or free refill point that's not on our map? Submit it and help others find clean water.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+
+      <div id="submit-form-wrap">
+        <div class="swp-grid">
+          <!-- Left: form fields -->
+          <div class="swp-fields">
+            <h3>Water Point Details</h3>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="swp-name">Water point name *</label>
+                <input type="text" id="swp-name" placeholder='e.g. "Cafe XYZ Free Refill" or "Borehole behind market"' required />
+              </div>
+            </div>
+
+            <div class="field-row two">
+              <div class="field">
+                <label for="swp-type">Type *</label>
+                <select id="swp-type" required>
+                  <option value="" disabled selected>Select type</option>
+                  <option value="Drinking water tap">Drinking water tap</option>
+                  <option value="Borehole / well">Borehole / well</option>
+                  <option value="Spring">Spring</option>
+                  <option value="Water kiosk">Water kiosk</option>
+                  <option value="Free refill at cafe/restaurant">Free refill at cafe/restaurant</option>
+                  <option value="Public fountain">Public fountain</option>
+                  <option value="Water dispenser">Water dispenser</option>
+                  <option value="Water ATM / vending machine">Water ATM / vending machine</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="swp-free">Is it free?</label>
+                <select id="swp-free">
+                  <option value="Yes">Yes, free</option>
+                  <option value="No">No, paid</option>
+                  <option value="Unknown">Don't know</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="swp-quality">Water quality (your estimate)</label>
+                <select id="swp-quality">
+                  <option value="Good">Good (clear, no smell)</option>
+                  <option value="Fair">Fair (sometimes cloudy)</option>
+                  <option value="Poor">Poor (discolored or smelly)</option>
+                  <option value="Unknown" selected>Unknown</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="swp-notes">Notes (optional)</label>
+                <textarea id="swp-notes" rows="2" placeholder="e.g. Available during business hours only, behind the main building..."></textarea>
+              </div>
+            </div>
+
+            <h3 style="margin-top:1.5rem;">Your info (optional)</h3>
+            <div class="field-row two">
+              <div class="field">
+                <label for="swp-submitter">Your name</label>
+                <input type="text" id="swp-submitter" placeholder="Optional" />
+              </div>
+              <div class="field">
+                <label for="swp-email">Your email</label>
+                <input type="email" id="swp-email" placeholder="For follow-up (optional)" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: map for pin -->
+          <div class="swp-map-side">
+            <h3>Location *</h3>
+            <p class="map-hint">Tap the map to drop a pin, or use the button below.</p>
+            <button id="swp-gps" class="btn-locate" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
+              Use my location
+            </button>
+            <div id="swp-map" class="swp-map-canvas"></div>
+            <div class="coord-row">
+              <div class="field">
+                <label for="swp-lat">Latitude</label>
+                <input type="text" id="swp-lat" placeholder="-1.286" readonly />
+              </div>
+              <div class="field">
+                <label for="swp-lng">Longitude</label>
+                <input type="text" id="swp-lng" placeholder="36.817" readonly />
+              </div>
+            </div>
+            <p class="coord-status" id="swp-coord-status"></p>
+          </div>
+        </div>
+
+        <div class="submit-actions">
+          <button id="swp-submit" class="btn btn-primary" type="button">Submit Water Point</button>
+          <p class="submit-note">Your submission goes to the MiMaji Foundation team via WhatsApp and email. We verify and add points to MajiMap within 48 hours.</p>
+        </div>
+      </div>
+
+      <!-- Thank you -->
+      <div id="submit-thanks" style="display:none;" class="thanks-card">
+        <div class="thanks-icon">&#10003;</div>
+        <h3>Thank you!</h3>
+        <p>We'll verify and add this water point to MajiMap within 48 hours. Every submission helps someone find clean water.</p>
+        <div class="thanks-actions">
+          <button onclick="document.getElementById('submit-thanks').style.display='none';document.getElementById('submit-form-wrap').style.display='';" class="btn btn-outline-dark">Submit Another</button>
+          <a href="/tools/find-water/" class="btn btn-primary">Find Water Near You &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <Comments pageId="submit-water-point" />
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-title">Every Point on the Map Matters</div>
+    <p>Community submissions are how MajiMap grows. Your local knowledge fills gaps that satellites and surveys miss.</p>
+    <div class="cta-buttons">
+      <a href="/tools/find-water/" class="btn btn-white">Find Water Near You &rarr;</a>
+      <a href="/majimap/" class="btn btn-outline">Explore MajiMap</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .swp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .swp-fields h3,
+  .swp-map-side h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .field-row {
+    margin-bottom: 1rem;
+  }
+
+  .field-row.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--blue-deep);
+    margin-bottom: 0.3rem;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: var(--text);
+    box-sizing: border-box;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  .map-hint {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .btn-locate {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid var(--blue);
+    background: var(--white);
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin-bottom: 0.8rem;
+    transition: all 0.2s;
+  }
+
+  .btn-locate:hover {
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .swp-map-canvas {
+    width: 100%;
+    height: 300px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #eaf2fb;
+    margin-bottom: 0.8rem;
+  }
+
+  .coord-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .coord-status {
+    font-size: 0.78rem;
+    color: var(--teal);
+    margin-top: 0.3rem;
+    min-height: 1.2em;
+  }
+
+  .submit-actions {
+    text-align: center;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .submit-note {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 0.8rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .thanks-card {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    background: var(--sand);
+    border: 1px solid var(--border);
+  }
+
+  .thanks-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+
+  .thanks-card h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .thanks-card p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.6;
+  }
+
+  .thanks-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .swp-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .field-row.two {
+      grid-template-columns: 1fr;
+    }
+
+    .swp-map-canvas {
+      height: 250px;
+    }
+  }
+</style>
+
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script is:inline>
+(function () {
+  if (typeof L === 'undefined') return setTimeout(arguments.callee, 100);
+
+  var el = document.getElementById('swp-map');
+  if (!el || el.dataset.inited === '1') return;
+  el.dataset.inited = '1';
+
+  var map = L.map('swp-map', { scrollWheelZoom: false }).setView([0, 20], 2);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors',
+  }).addTo(map);
+
+  var marker = null;
+  var latInput = document.getElementById('swp-lat');
+  var lngInput = document.getElementById('swp-lng');
+  var statusEl = document.getElementById('swp-coord-status');
+
+  function setPin(lat, lng, msg) {
+    if (marker) map.removeLayer(marker);
+    marker = L.marker([lat, lng]).addTo(map);
+    latInput.value = lat.toFixed(6);
+    lngInput.value = lng.toFixed(6);
+    if (msg && statusEl) statusEl.textContent = msg;
+    map.setView([lat, lng], 15);
+  }
+
+  map.on('click', function (e) {
+    setPin(e.latlng.lat, e.latlng.lng, 'Pin dropped. You can drag or tap again to adjust.');
+  });
+
+  // GPS locate
+  document.getElementById('swp-gps').addEventListener('click', function () {
+    if (!navigator.geolocation) { if (statusEl) statusEl.textContent = 'Geolocation not supported.'; return; }
+    if (statusEl) statusEl.textContent = 'Getting your location...';
+    navigator.geolocation.getCurrentPosition(
+      function (pos) { setPin(pos.coords.latitude, pos.coords.longitude, 'Location found. Tap map to adjust if needed.'); },
+      function () { if (statusEl) statusEl.textContent = 'Could not get location. Tap the map instead.'; },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  });
+
+  // Submit
+  document.getElementById('swp-submit').addEventListener('click', function () {
+    var name = document.getElementById('swp-name').value.trim();
+    var type = document.getElementById('swp-type').value;
+    var free = document.getElementById('swp-free').value;
+    var quality = document.getElementById('swp-quality').value;
+    var notes = document.getElementById('swp-notes').value.trim();
+    var submitter = document.getElementById('swp-submitter').value.trim();
+    var email = document.getElementById('swp-email').value.trim();
+    var lat = latInput.value;
+    var lng = lngInput.value;
+
+    if (!name) { alert('Please enter a water point name.'); return; }
+    if (!type) { alert('Please select a water point type.'); return; }
+    if (!lat || !lng) { alert('Please drop a pin on the map or use GPS to set the location.'); return; }
+
+    // Save to localStorage for admin dashboard
+    try {
+      var submissions = JSON.parse(localStorage.getItem('mimaji-water-submissions') || '[]');
+      submissions.push({ name: name, type: type, free: free, quality: quality, lat: lat, lng: lng, notes: notes, submitter: submitter, email: email, time: Date.now() });
+      localStorage.setItem('mimaji-water-submissions', JSON.stringify(submissions));
+    } catch (e) {}
+
+    // Send via Formspree (silent background)
+    var formData = new FormData();
+    formData.append('_subject', 'New Water Point Submission: ' + name);
+    formData.append('name', submitter || 'Anonymous');
+    formData.append('email', email || 'not provided');
+    formData.append('water_point_name', name);
+    formData.append('type', type);
+    formData.append('free', free);
+    formData.append('quality', quality);
+    formData.append('coordinates', lat + ', ' + lng);
+    formData.append('notes', notes || 'None');
+    fetch('https://formspree.io/f/xkokwopk', { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } }).catch(function () {});
+
+    // Open WhatsApp
+    var msg = 'New water point submission:\n' +
+      'Name: ' + name + '\n' +
+      'Type: ' + type + '\n' +
+      'Free: ' + free + '\n' +
+      'Quality: ' + quality + '\n' +
+      'Location: ' + lat + ', ' + lng + '\n' +
+      'Google Maps: https://www.google.com/maps?q=' + lat + ',' + lng + '\n' +
+      (notes ? 'Notes: ' + notes + '\n' : '') +
+      (submitter ? 'Submitted by: ' + submitter + '\n' : '') +
+      (email ? 'Email: ' + email + '\n' : '') +
+      '\nFrom mimaji.org/tools/submit-water-point/';
+
+    window.open('https://wa.me/254758434076?text=' + encodeURIComponent(msg), '_blank');
+
+    // Show thanks
+    document.getElementById('submit-form-wrap').style.display = 'none';
+    document.getElementById('submit-thanks').style.display = '';
+    document.getElementById('submit-thanks').scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+</script>

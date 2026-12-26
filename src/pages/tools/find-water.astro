@@ -5,16 +5,16 @@ import '../../styles/tool-ux.css';
 ---
 
 <BaseLayout
-  title="Find Water Near You"
-  description="Find the nearest water point anywhere in the world. Taps, boreholes, kiosks, and springs mapped with live data from OpenStreetMap."
-  keywords="find water near me, nearest water point, water kiosk near me, borehole near me, drinking water location, find clean water, water source finder"
+  title="Find Water & Free Refill Points Near You"
+  description="Find the nearest tap, borehole, kiosk, spring, or free water refill point anywhere in the world. No app needed. Live data from OpenStreetMap."
+  keywords="find water near me, nearest water point, water kiosk near me, borehole near me, drinking water location, find clean water, water source finder, water refill near me, free refill water, mymizu alternative, refill station near me, water fountain near me, free water refill point"
 >
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
   <section class="page-hero">
     <div class="hero-badge">Tool</div>
-    <h1>Find Water <em>Near You</em></h1>
-    <p>Locate the nearest tap, borehole, kiosk, or spring anywhere in the world using live OpenStreetMap data.</p>
+    <h1>Find Water & Refill Points <em>Near You</em></h1>
+    <p>Locate the nearest tap, borehole, kiosk, spring, or free refill point anywhere in the world. No app needed.</p>
     <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
       <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
     </svg>
@@ -89,6 +89,7 @@ import '../../styles/tool-ux.css';
         <button class="type-btn" data-filter="tap">Taps &amp; Kiosks</button>
         <button class="type-btn" data-filter="well">Boreholes &amp; Wells</button>
         <button class="type-btn" data-filter="spring">Springs</button>
+        <button class="type-btn refill-btn" data-filter="refill">Free Refill Points</button>
       </div>
 
       <!-- Distance histogram -->
@@ -112,8 +113,20 @@ import '../../styles/tool-ux.css';
 
       <!-- Results list -->
       <div id="finder-results" class="finder-results" style="display:none">
+        <div id="refill-banner" class="refill-banner" style="display:none">
+          <strong>Free refill points found!</strong> These cafes, restaurants, and public fountains offer free water refills. Bring your own bottle and skip the plastic.
+        </div>
         <h3 id="results-title">Nearest water points</h3>
         <div id="results-list" class="results-list"></div>
+      </div>
+
+      <!-- Bottles saved counter -->
+      <div id="bottles-saved" class="bottles-saved" style="display:none">
+        <div class="bottles-icon">🍶</div>
+        <div class="bottles-info">
+          <div class="bottles-count"><span id="bottle-count">0</span> plastic bottles saved</div>
+          <p>Every refill counts. Keep going!</p>
+        </div>
       </div>
 
       <!-- Action bar: Print + Copy + Last updated -->
@@ -146,21 +159,8 @@ import '../../styles/tool-ux.css';
       <!-- Report a new water point -->
       <div id="report-section" class="report-section" style="display:none">
         <h4>Know a water point not on the map?</h4>
-        <p>Help us improve coverage. Report it and we'll verify and add it.</p>
-        <div class="report-form">
-          <input type="text" id="report-name" placeholder="Water point name or landmark" class="report-input" />
-          <select id="report-type" class="report-input">
-            <option value="tap">Tap / Kiosk</option>
-            <option value="borehole">Borehole / Well</option>
-            <option value="spring">Spring</option>
-            <option value="vendor">Vendor / Shop</option>
-            <option value="other">Other</option>
-          </select>
-          <textarea id="report-notes" placeholder="Any details (location description, quality, price...)" class="report-input" rows="2"></textarea>
-          <button id="btn-report" class="btn-report" type="button">
-            Report via WhatsApp &rarr;
-          </button>
-        </div>
+        <p>Help us improve coverage. Add it to MajiMap and help others find clean water.</p>
+        <a href="/tools/submit-water-point/" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:0.4rem;">Add a Water Point &rarr;</a>
       </div>
 
       <!-- Water Safety Tips accordion -->
@@ -289,6 +289,77 @@ import '../../styles/tool-ux.css';
   }
   .type-btn:hover { border-color: var(--blue); color: var(--blue); }
   .type-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .type-btn.refill-btn { border-color: #8b5cf6; color: #8b5cf6; }
+  .type-btn.refill-btn:hover { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
+  .type-btn.refill-btn.active { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
+
+  .refill-banner {
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8b5cf620, #8b5cf608);
+    border: 1px solid #8b5cf640;
+    margin-bottom: 1.2rem;
+    font-size: 0.85rem;
+    color: #5b21b6;
+    line-height: 1.5;
+  }
+
+  .refill-banner strong { color: #7c3aed; }
+
+  .bottles-saved {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #16a34a15, #16a34a05);
+    border: 1px solid #16a34a30;
+    margin: 1.5rem auto;
+    max-width: 480px;
+  }
+
+  .bottles-icon { font-size: 2rem; }
+
+  .bottles-count {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: #15803d;
+    font-weight: 700;
+  }
+
+  .bottles-count span {
+    font-size: 1.6rem;
+    color: #16a34a;
+  }
+
+  .bottles-info p {
+    font-size: 0.78rem;
+    color: #5A6C7E;
+    margin: 0.2rem 0 0;
+  }
+
+  .refill-btn-inline {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border-radius: 50px;
+    border: 1px solid #8b5cf640;
+    background: #8b5cf610;
+    color: #7c3aed;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.4rem;
+    transition: background 0.2s;
+  }
+
+  .refill-btn-inline:hover { background: #8b5cf630; }
+
+  .result-hours {
+    font-size: 0.72rem;
+    color: #5A6C7E;
+    margin-top: 0.2rem;
+    font-style: italic;
+  }
 
   /* Distance histogram */
   .dist-histogram {
@@ -448,21 +519,33 @@ import '../../styles/tool-ux.css';
   }
 
   function colorFor(p) {
+    if (p.refill === 'yes') return '#8b5cf6';
+    if ((p.amenity === 'cafe' || p.amenity === 'restaurant' || p.amenity === 'pub' || p.amenity === 'fast_food') && p.drinking_water === 'yes') return '#8b5cf6';
     if (p.amenity === 'drinking_water' || p.amenity === 'water_point') return '#2ca58d';
+    if (p.amenity === 'fountain') return '#3DA5D9';
     if (p.man_made === 'water_tap') return '#2ca58d';
     if (p.man_made === 'water_well') return '#8b5a2b';
     if (p.man_made === 'water_works' || p.man_made === 'water_tower') return '#0a5eb5';
     if (p.natural === 'spring') return '#1a9641';
+    if (p.drinking_water === 'yes') return '#8b5cf6';
     return '#888';
   }
 
   function kindFor(p) {
+    if (p.refill === 'yes') return 'free refill point';
+    if ((p.amenity === 'cafe' || p.amenity === 'restaurant' || p.amenity === 'pub' || p.amenity === 'fast_food') && p.drinking_water === 'yes') {
+      return p.amenity.replace(/_/g, ' ') + ' (free refill)';
+    }
+    if (p.amenity === 'fountain') return 'drinking fountain';
     var raw = p.amenity || p.man_made || p.natural || 'water point';
     return raw.replace(/_/g, ' ');
   }
 
   function typeCategory(p) {
-    if (p.amenity === 'drinking_water' || p.amenity === 'water_point' || p.man_made === 'water_tap') return 'tap';
+    if (p.refill === 'yes') return 'refill';
+    if ((p.amenity === 'cafe' || p.amenity === 'restaurant' || p.amenity === 'pub' || p.amenity === 'fast_food') && p.drinking_water === 'yes') return 'refill';
+    if (p.drinking_water === 'yes' && !p.amenity && !p.man_made && !p.natural) return 'refill';
+    if (p.amenity === 'drinking_water' || p.amenity === 'water_point' || p.man_made === 'water_tap' || p.amenity === 'fountain') return 'tap';
     if (p.man_made === 'water_well' || p.man_made === 'water_works' || p.man_made === 'water_tower') return 'well';
     if (p.natural === 'spring') return 'spring';
     return 'other';
@@ -482,7 +565,6 @@ import '../../styles/tool-ux.css';
     var query = '[out:json][timeout:45];(' +
       'node["amenity"="drinking_water"](around:5000,' + userLat + ',' + userLon + ');' +
       'node["amenity"="water_point"](around:5000,' + userLat + ',' + userLon + ');' +
-      'node["amenity"="fountain"]["drinking_water"="yes"](around:5000,' + userLat + ',' + userLon + ');' +
       'node["amenity"="fountain"]["drinking_water"!="no"](around:5000,' + userLat + ',' + userLon + ');' +
       'node["man_made"="water_tap"](around:5000,' + userLat + ',' + userLon + ');' +
       'node["man_made"="water_well"](around:5000,' + userLat + ',' + userLon + ');' +
@@ -490,7 +572,11 @@ import '../../styles/tool-ux.css';
       'node["man_made"="water_tower"](around:5000,' + userLat + ',' + userLon + ');' +
       'node["natural"="spring"](around:5000,' + userLat + ',' + userLon + ');' +
       'node["drinking_water"="yes"](around:5000,' + userLat + ',' + userLon + ');' +
-      'node["emergency"="fire_hydrant"](around:2000,' + userLat + ',' + userLon + ');' +
+      'node["refill"="yes"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["amenity"="cafe"]["drinking_water"="yes"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["amenity"="restaurant"]["drinking_water"="yes"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["amenity"="pub"]["drinking_water"="yes"](around:5000,' + userLat + ',' + userLon + ');' +
+      'node["amenity"="fast_food"]["drinking_water"="yes"](around:5000,' + userLat + ',' + userLon + ');' +
       ');out body;';
 
     setStatus('Searching OpenStreetMap for water points near you...');
@@ -575,6 +661,10 @@ import '../../styles/tool-ux.css';
       'node["man_made"="water_well"](around:15000,' + lat + ',' + lon + ');' +
       'node["natural"="spring"](around:15000,' + lat + ',' + lon + ');' +
       'node["drinking_water"="yes"](around:15000,' + lat + ',' + lon + ');' +
+      'node["refill"="yes"](around:15000,' + lat + ',' + lon + ');' +
+      'node["amenity"="cafe"]["drinking_water"="yes"](around:15000,' + lat + ',' + lon + ');' +
+      'node["amenity"="restaurant"]["drinking_water"="yes"](around:15000,' + lat + ',' + lon + ');' +
+      'node["amenity"="pub"]["drinking_water"="yes"](around:15000,' + lat + ',' + lon + ');' +
       ');out body;';
 
     if (idx >= endpoints.length) {
@@ -666,6 +756,19 @@ import '../../styles/tool-ux.css';
     hide('finder-status');
     show('finder-results');
 
+    // Show refill banner if any refill points found
+    var hasRefill = filtered.some(function(p) { return p.category === 'refill'; });
+    var refillBanner = document.getElementById('refill-banner');
+    if (refillBanner) refillBanner.style.display = hasRefill ? '' : 'none';
+
+    // Show bottles saved counter
+    var bottlesSaved = document.getElementById('bottles-saved');
+    var bottleCount = parseInt(localStorage.getItem('mimaji-bottles-saved') || '0');
+    if (bottlesSaved && bottleCount > 0) {
+      bottlesSaved.style.display = 'flex';
+      document.getElementById('bottle-count').textContent = bottleCount;
+    }
+
     var titleEl = document.getElementById('results-title');
     if (titleEl) titleEl.textContent = nearest.length + ' nearest water points';
 
@@ -681,35 +784,62 @@ import '../../styles/tool-ux.css';
       var marker = L.circleMarker([pt.lat, pt.lon], {
         radius: 9, fillColor: pt.color, color: '#fff', weight: 2, fillOpacity: 0.9,
       }).addTo(map);
-      marker.bindPopup(
+      var popupHtml =
         '<strong>' + pt.name + '</strong><br/>' +
         '<em>' + pt.type + '</em><br/>' +
-        pt.dist.toFixed(2) + ' km away<br/>' +
-        '<a href="https://www.google.com/maps/dir/?api=1&destination=' + pt.lat + ',' + pt.lon + '" target="_blank" rel="noopener noreferrer" style="color:#0A5EB5;font-weight:600;">Get directions &rarr;</a>'
-      );
+        pt.dist.toFixed(2) + ' km away<br/>';
+      if (pt.props && pt.props.opening_hours) {
+        popupHtml += '<span style="font-size:0.8em;color:#5A6C7E;">Hours: ' + pt.props.opening_hours + '</span><br/>';
+      }
+      popupHtml += '<a href="https://www.google.com/maps/dir/?api=1&destination=' + pt.lat + ',' + pt.lon + '" target="_blank" rel="noopener noreferrer" style="color:#0A5EB5;font-weight:600;">Get directions &rarr;</a>';
+      marker.bindPopup(popupHtml);
       resultMarkers.push(marker);
 
       var distClass = pt.dist < 0.5 ? 'dist-close' : pt.dist < 1 ? 'dist-mid' : 'dist-far';
       var walkMin = Math.round(pt.dist / 4 * 60);
       var walkStr = walkMin < 60 ? walkMin + ' min walk' : Math.floor(walkMin/60) + 'h ' + (walkMin%60) + 'm walk';
+      var isRefill = pt.category === 'refill';
       var item = document.createElement('div');
       item.className = 'result-item';
+      var hoursHtml = (pt.props && pt.props.opening_hours) ? '<div class="result-hours">Hours: ' + pt.props.opening_hours + '</div>' : '';
+      var refillBtnHtml = isRefill ? '<button class="refill-btn-inline" data-idx="' + j + '">I refilled here</button>' : '';
       item.innerHTML =
         '<span class="result-num">' + (j + 1) + '</span>' +
         '<span class="result-dot" style="background:' + pt.color + '"></span>' +
         '<div class="result-info">' +
-          '<div class="result-name">' + pt.name + '</div>' +
+          '<div class="result-name">' + pt.name + (isRefill ? ' <span style="font-size:0.65rem;background:#8b5cf620;color:#7c3aed;padding:0.15rem 0.5rem;border-radius:50px;font-weight:600;vertical-align:middle;">REFILL</span>' : '') + '</div>' +
           '<div class="result-meta">' + pt.type + ' &middot; ' + walkStr + '</div>' +
+          hoursHtml +
           '<div class="result-links">' +
             '<a class="result-link" href="https://www.google.com/maps/dir/?api=1&destination=' + pt.lat + ',' + pt.lon + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Directions</a>' +
           '</div>' +
+          refillBtnHtml +
         '</div>' +
         '<span class="result-dist ' + distClass + '">' + pt.dist.toFixed(1) + ' km</span>';
       (function(m, la, lo) {
-        item.addEventListener('click', function() { map.setView([la, lo], 17); m.openPopup(); });
+        item.addEventListener('click', function(e) {
+          if (e.target.classList.contains('refill-btn-inline')) return;
+          map.setView([la, lo], 17); m.openPopup();
+        });
       })(marker, pt.lat, pt.lon);
       listEl.appendChild(item);
     }
+
+    // Handle "I refilled here" buttons
+    listEl.addEventListener('click', function(e) {
+      if (e.target.classList.contains('refill-btn-inline')) {
+        e.stopPropagation();
+        var count = parseInt(localStorage.getItem('mimaji-bottles-saved') || '0') + 1;
+        localStorage.setItem('mimaji-bottles-saved', String(count));
+        var bs = document.getElementById('bottles-saved');
+        if (bs) { bs.style.display = 'flex'; document.getElementById('bottle-count').textContent = count; }
+        e.target.textContent = 'Saved! (' + count + ' total)';
+        e.target.disabled = true;
+        e.target.style.background = '#16a34a20';
+        e.target.style.color = '#16a34a';
+        e.target.style.borderColor = '#16a34a40';
+      }
+    });
 
     map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
   }

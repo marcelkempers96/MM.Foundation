@@ -4,14 +4,14 @@ import Comments from '../../components/Comments.astro';
 ---
 
 <BaseLayout
-  title="Check Your Water Quality"
-  description="Enter your water test results and get an instant safety assessment based on WHO and Kenya Bureau of Standards (KEBS) guidelines."
-  keywords="water quality check, TDS test results, water safety Kenya, WHO water guidelines, KEBS water standards, water test results meaning"
+  title="Free Water Quality Checker"
+  description="Check if your water is safe to drink. Enter test results or do a visual check. WHO and country-specific standards. Free, instant, no signup."
+  keywords="check water quality, is my water safe, water quality test free, water quality checker online, TDS checker, water safety check, drinking water test, WHO water standards"
 >
   <section class="page-hero">
     <div class="hero-badge">Free Tool</div>
-    <h1>Check Your <em>Water Quality</em></h1>
-    <p>Enter your test results. Get an instant safety assessment based on WHO and KEBS guidelines.</p>
+    <h1>Free Water <em>Quality Checker</em></h1>
+    <p>Check if your water is safe. Enter test results or do a visual check. WHO and country-specific standards.</p>
     <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
       <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
     </svg>
@@ -20,7 +20,42 @@ import Comments from '../../components/Comments.astro';
   <section>
     <div class="section-inner">
       <div class="checker-layout">
-        <!-- INPUT FORM -->
+
+        <!-- MODE TOGGLE -->
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="mode-meter" onclick="switchWQMode('meter')">I have a meter</button>
+          <button class="mode-btn" id="mode-visual" onclick="switchWQMode('visual')">No meter (visual check)</button>
+        </div>
+
+        <!-- COUNTRY SELECTOR -->
+        <div class="form-field" style="margin-bottom:1.5rem;">
+          <label for="wq-country">Your country</label>
+          <select id="wq-country">
+            <option value="WHO">WHO International Standards</option>
+            <option value="KE">Kenya (KEBS KS EAS 12:2014)</option>
+            <option value="NG">Nigeria (SON NIS 554:2015)</option>
+            <option value="IN">India (BIS IS 10500:2012)</option>
+            <option value="US">USA (EPA Standards)</option>
+            <option value="GB">United Kingdom (UK DWI)</option>
+            <option value="ZA">South Africa (SANS 241)</option>
+            <option value="UG">Uganda (UNBS US 201)</option>
+            <option value="TZ">Tanzania (TBS TZS 789)</option>
+            <option value="ET">Ethiopia (ES 261:2001)</option>
+            <option value="GH">Ghana (GS 175-1:2020)</option>
+            <option value="PK">Pakistan (PSQCA PS 2500)</option>
+            <option value="BD">Bangladesh (BDS 1240:2012)</option>
+            <option value="PH">Philippines (PNSDW 2017)</option>
+            <option value="ID">Indonesia (Permenkes 492/2010)</option>
+            <option value="BR">Brazil (Portaria GM/MS 888/2021)</option>
+            <option value="MX">Mexico (NOM-127-SSA1-2021)</option>
+            <option value="EG">Egypt (ES 1589/2005)</option>
+            <option value="DE">Germany (TrinkwV 2023)</option>
+            <option value="AU">Australia (ADWG 2024)</option>
+            <option value="JP">Japan (Water Supply Act)</option>
+          </select>
+        </div>
+
+        <!-- METER MODE FORM (existing) -->
         <div class="checker-form" id="wq-form">
           <h3>Enter your test results</h3>
           <p class="form-hint">Fill in what you have. Leave optional fields blank.</p>
@@ -83,6 +118,76 @@ import Comments from '../../components/Comments.astro';
           </div>
 
           <button class="check-btn" id="wq-submit">Check My Water</button>
+        </div>
+
+        <!-- VISUAL CHECK FORM (no meter needed) -->
+        <div class="checker-form" id="wq-visual-form" style="display:none;">
+          <h3>Visual water check</h3>
+          <p class="form-hint">No meter? Answer these questions about your water.</p>
+
+          <div class="form-field">
+            <label for="vis-clarity">Is your water clear?</label>
+            <select id="vis-clarity">
+              <option value="clear">Yes, completely clear</option>
+              <option value="slight">Slightly cloudy</option>
+              <option value="cloudy">Cloudy / milky</option>
+              <option value="brown">Brown, yellow, or colored</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="vis-smell">Any smell?</label>
+            <select id="vis-smell">
+              <option value="none">No smell</option>
+              <option value="chlorine">Chlorine (like swimming pool)</option>
+              <option value="earthy">Earthy or musty</option>
+              <option value="metallic">Metallic</option>
+              <option value="rotten">Sulfur / rotten eggs</option>
+              <option value="chemical">Chemical or industrial</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="vis-taste">Any taste issues?</label>
+            <select id="vis-taste">
+              <option value="normal">Normal / no issues</option>
+              <option value="salty">Salty</option>
+              <option value="bitter">Bitter</option>
+              <option value="metallic">Metallic</option>
+              <option value="sweet">Unusually sweet</option>
+              <option value="flat">No taste at all (flat)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="vis-sediment">Any sediment when you let it sit?</label>
+            <select id="vis-sediment">
+              <option value="none">None</option>
+              <option value="some">Some particles settle</option>
+              <option value="alot">A lot of sediment</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="vis-source">Water source</label>
+              <select id="vis-source">
+                <option value="piped">Piped / utility</option>
+                <option value="borehole">Borehole / well</option>
+                <option value="vendor">Vendor / kiosk</option>
+                <option value="rain">Rainwater</option>
+                <option value="river">River / stream / pond</option>
+                <option value="bottled">Bottled / refill</option>
+                <option value="tanker">Tanker delivery</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="vis-location">Your location</label>
+              <input type="text" id="vis-location" placeholder="e.g. Lagos, Nigeria" />
+            </div>
+          </div>
+
+          <button class="check-btn" id="vis-submit">Check My Water</button>
         </div>
 
         <!-- RESULTS -->
@@ -249,6 +354,32 @@ import Comments from '../../components/Comments.astro';
 
 <style>
   .checker-layout { max-width: 700px; margin: 0 auto 3rem; }
+
+  /* Mode toggle */
+  .mode-toggle {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .mode-btn {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: var(--white);
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-btn.active {
+    background: var(--blue);
+    color: #fff;
+  }
+
   .checker-form h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--blue-deep); margin-bottom: 0.3rem; }
   .form-hint { font-size: 0.85rem; color: var(--text-light); margin-bottom: 1.5rem; }
   .form-field { margin-bottom: 1.2rem; }
@@ -365,6 +496,40 @@ import Comments from '../../components/Comments.astro';
 </style>
 
 <script is:inline>
+// Mode switching
+function switchWQMode(mode) {
+  document.getElementById('mode-meter').classList.toggle('active', mode === 'meter');
+  document.getElementById('mode-visual').classList.toggle('active', mode === 'visual');
+  document.getElementById('wq-form').style.display = mode === 'meter' ? '' : 'none';
+  document.getElementById('wq-visual-form').style.display = mode === 'visual' ? '' : 'none';
+  document.getElementById('wq-results').style.display = 'none';
+}
+
+// Country-specific TDS limits (max acceptable mg/L)
+var countryStandards = {
+  WHO: { tds: 600, ph: [6.5, 8.5], turb: 5, name: 'WHO Guidelines' },
+  KE: { tds: 1500, ph: [6.5, 8.5], turb: 5, name: 'Kenya KEBS' },
+  NG: { tds: 500, ph: [6.5, 8.5], turb: 5, name: 'Nigeria SON' },
+  IN: { tds: 500, ph: [6.5, 8.5], turb: 5, name: 'India BIS' },
+  US: { tds: 500, ph: [6.5, 8.5], turb: 4, name: 'US EPA' },
+  GB: { tds: 1000, ph: [6.5, 9.5], turb: 4, name: 'UK DWI' },
+  ZA: { tds: 1200, ph: [5.0, 9.7], turb: 5, name: 'South Africa SANS' },
+  UG: { tds: 1500, ph: [6.5, 8.5], turb: 5, name: 'Uganda UNBS' },
+  TZ: { tds: 1000, ph: [6.5, 8.5], turb: 5, name: 'Tanzania TBS' },
+  ET: { tds: 1000, ph: [6.5, 8.5], turb: 5, name: 'Ethiopia ES' },
+  GH: { tds: 1000, ph: [6.5, 8.5], turb: 5, name: 'Ghana GS' },
+  PK: { tds: 1000, ph: [6.5, 8.5], turb: 5, name: 'Pakistan PSQCA' },
+  BD: { tds: 1000, ph: [6.5, 8.5], turb: 10, name: 'Bangladesh BDS' },
+  PH: { tds: 500, ph: [6.5, 8.5], turb: 5, name: 'Philippines PNSDW' },
+  ID: { tds: 500, ph: [6.5, 8.5], turb: 5, name: 'Indonesia Permenkes' },
+  BR: { tds: 1000, ph: [6.0, 9.5], turb: 5, name: 'Brazil GM/MS' },
+  MX: { tds: 1000, ph: [6.5, 8.5], turb: 5, name: 'Mexico NOM' },
+  EG: { tds: 1000, ph: [6.5, 8.5], turb: 5, name: 'Egypt ES' },
+  DE: { tds: 600, ph: [6.5, 9.5], turb: 1, name: 'Germany TrinkwV' },
+  AU: { tds: 600, ph: [6.5, 8.5], turb: 5, name: 'Australia ADWG' },
+  JP: { tds: 500, ph: [5.8, 8.6], turb: 2, name: 'Japan WSA' },
+};
+
 (function() {
   var form = document.getElementById('wq-form');
   var results = document.getElementById('wq-results');
