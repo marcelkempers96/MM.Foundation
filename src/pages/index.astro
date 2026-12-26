@@ -7,6 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="MiMaji Foundation works to bring clean, safe, transparent water to every household in Nairobi and across East Africa. Water quality testing, community education, and the MajiMap data platform."
   keywords="clean water Kenya, water NGO Nairobi, MiMaji Foundation, water access East Africa, water transparency"
 >
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <!-- HERO -->
   <section class="hero">
     <div class="hero-content">
@@ -171,6 +172,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p>Scaling proven programmes across East Africa.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAJIMAP PREVIEW -->
+  <section id="majimap-preview">
+    <div class="section-inner">
+      <div class="section-label">MajiMap</div>
+      <div class="section-title">Water Data, Live from Nairobi</div>
+      <div class="majimap-home-wrap fade-in">
+        <div id="majimap-home" class="majimap-home-canvas"></div>
+      </div>
+      <div class="majimap-home-bar">
+        <span class="mh-stat"><strong id="mh-count">...</strong> water points mapped</span>
+        <a href="/majimap/" class="btn btn-outline-dark">Explore Full MajiMap &rarr;</a>
       </div>
     </div>
   </section>
@@ -420,4 +436,134 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       grid-template-columns: 1fr;
     }
   }
+
+  /* MajiMap homepage preview */
+  .majimap-home-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(10, 94, 181, 0.12);
+    border: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .majimap-home-canvas {
+    width: 100%;
+    height: 400px;
+    background: #eaf2fb;
+  }
+
+  .majimap-home-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .mh-stat {
+    font-size: 0.88rem;
+    color: var(--text-light);
+  }
+
+  .mh-stat strong {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--blue);
+  }
+
+  @media (max-width: 700px) {
+    .majimap-home-canvas {
+      height: 300px;
+    }
+
+    .majimap-home-bar {
+      justify-content: center;
+      text-align: center;
+    }
+  }
 </style>
+
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script is:inline>
+(function () {
+  function initHomeMap() {
+    if (typeof L === 'undefined') return setTimeout(initHomeMap, 100);
+    var el = document.getElementById('majimap-home');
+    if (!el || el.dataset.inited === '1') return;
+    el.dataset.inited = '1';
+
+    var map = L.map('majimap-home', {
+      scrollWheelZoom: false,
+      zoomControl: false,
+      attributionControl: false,
+      preferCanvas: true,
+    }).setView([-1.286, 36.817], 11);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 16,
+    }).addTo(map);
+
+    // Load cached OSM data or static export only (no live Overpass on homepage)
+    function loadData() {
+      return fetch('/data/majimap/osm_water.geojson')
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .catch(function () {
+          try {
+            var raw = localStorage.getItem('majimap:osm_water:v1');
+            if (raw) { var obj = JSON.parse(raw); return obj.data || obj; }
+          } catch (e) {}
+          return { type: 'FeatureCollection', features: [] };
+        });
+    }
+
+    loadData().then(function (gj) {
+      function colorFor(p) {
+        if (p.amenity === 'drinking_water' || p.amenity === 'water_point') return '#2ca58d';
+        if (p.man_made === 'water_tap') return '#2ca58d';
+        if (p.man_made === 'water_well') return '#8b5a2b';
+        if (p.man_made === 'water_works') return '#0a5eb5';
+        if (p.man_made === 'water_tower') return '#0a5eb5';
+        if (p.natural === 'spring') return '#1a9641';
+        return '#888';
+      }
+
+      L.geoJSON(gj, {
+        pointToLayer: function (f, latlng) {
+          return L.circleMarker(latlng, {
+            radius: 5,
+            fillColor: colorFor(f.properties || {}),
+            color: '#fff',
+            weight: 1,
+            fillOpacity: 0.8,
+          });
+        },
+      }).addTo(map);
+
+      var countEl = document.getElementById('mh-count');
+      if (countEl) countEl.textContent = String(gj.features.length);
+    });
+
+    // Load boundaries
+    fetch('/data/majimap/ken_admin2.geojson')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .catch(function () { return fetch('/data/majimap/ken_admin1.geojson').then(function (r) { return r.json(); }); })
+      .then(function (gj) {
+        if (!gj || !gj.features) return;
+        var filtered = gj.features.filter(function (f) {
+          var p = f.properties || {};
+          var vals = [p.ADM1_EN, p.adm1_en, p.ADM1_NAME, p.NAME_1, p.COUNTY, p.county, p.ADM2_EN, p.adm2_en, p.name, p.NAME];
+          for (var i = 0; i < vals.length; i++) if (vals[i] && String(vals[i]).toLowerCase().indexOf('nairobi') !== -1) return true;
+          return false;
+        });
+        var fc = { type: 'FeatureCollection', features: filtered.length ? filtered : gj.features };
+        var layer = L.geoJSON(fc, { style: { color: '#0a5eb5', weight: 1.2, fillOpacity: 0.03 } }).addTo(map);
+        try { var b = layer.getBounds(); if (b.isValid()) map.fitBounds(b, { padding: [10, 10] }); } catch (e) {}
+      })
+      .catch(function () {});
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHomeMap);
+  else initHomeMap();
+})();
+</script>

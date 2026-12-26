@@ -31,18 +31,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <div class="majimap-wrap fade-in">
         <div id="majimap" class="majimap-canvas" role="region" aria-label="Interactive map of Nairobi water infrastructure"></div>
-        <div class="majimap-legend" aria-hidden="true">
-          <div class="legend-title">OSM water features</div>
-          <div class="legend-row"><span class="dot" style="background:#2ca58d"></span> Drinking water / tap / kiosk</div>
-          <div class="legend-row"><span class="dot" style="background:#8b5a2b"></span> Well / borehole</div>
-          <div class="legend-row"><span class="dot" style="background:#0a5eb5"></span> Water works / tower</div>
-          <div class="legend-row"><span class="dot" style="background:#1a9641"></span> Spring</div>
-          <div class="legend-divider"></div>
-          <div class="legend-title">WPDx status</div>
-          <div class="legend-row"><span class="dot" style="background:#1a9641"></span> Functional</div>
-          <div class="legend-row"><span class="dot" style="background:#fdae61"></span> Needs repair</div>
-          <div class="legend-row"><span class="dot" style="background:#d7191c"></span> Non&#8209;functional</div>
-          <div class="legend-row"><span class="dot" style="background:#6b7280"></span> Unknown</div>
+      </div>
+
+      <div class="majimap-legend-bar">
+        <div class="legend-group">
+          <div class="legend-group-title">OSM water features</div>
+          <div class="legend-items">
+            <span class="legend-chip"><span class="dot" style="background:#2ca58d"></span> Tap / kiosk</span>
+            <span class="legend-chip"><span class="dot" style="background:#8b5a2b"></span> Well / borehole</span>
+            <span class="legend-chip"><span class="dot" style="background:#0a5eb5"></span> Water works</span>
+            <span class="legend-chip"><span class="dot" style="background:#1a9641"></span> Spring</span>
+          </div>
+        </div>
+        <div class="legend-group">
+          <div class="legend-group-title">WPDx status</div>
+          <div class="legend-items">
+            <span class="legend-chip"><span class="dot" style="background:#1a9641"></span> Functional</span>
+            <span class="legend-chip"><span class="dot" style="background:#fdae61"></span> Needs repair</span>
+            <span class="legend-chip"><span class="dot" style="background:#d7191c"></span> Non-functional</span>
+            <span class="legend-chip"><span class="dot" style="background:#6b7280"></span> Unknown</span>
+          </div>
         </div>
       </div>
 
@@ -516,57 +524,47 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     background: #eaf2fb;
   }
 
-  .majimap-legend {
-    position: absolute;
-    bottom: 1rem;
-    left: 1rem;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(6px);
+  .majimap-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 1.2rem;
+    padding: 1rem 1.5rem;
+    background: var(--sand);
     border-radius: 12px;
-    padding: 0.9rem 1.1rem;
-    font-size: 0.78rem;
-    color: var(--text);
-    box-shadow: 0 6px 20px rgba(10, 94, 181, 0.12);
     border: 1px solid var(--border);
-    z-index: 500;
-    max-width: 220px;
   }
 
-  .majimap-legend .legend-title {
+  .legend-group-title {
     font-family: var(--serif);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--blue-deep);
     margin-bottom: 0.4rem;
   }
 
-  .majimap-legend .legend-row {
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+  }
+
+  .legend-chip {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.15rem 0;
+    gap: 0.4rem;
+    font-size: 0.78rem;
     color: var(--text-light);
   }
 
-  .majimap-legend .dot {
-    width: 12px;
-    height: 12px;
+  .legend-chip .dot {
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     flex-shrink: 0;
     border: 2px solid #fff;
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
-  }
-
-  .majimap-legend .dot.ring {
-    width: 14px;
-    height: 14px;
-  }
-
-  .majimap-legend .legend-divider {
-    height: 1px;
-    background: var(--border);
-    margin: 0.6rem 0;
   }
 
   .majimap-meta {
@@ -745,26 +743,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin-right: 6px !important;
   }
 
-  /* Water droplet marker */
-  :global(.water-droplet-marker) {
-    background: transparent !important;
-    border: none !important;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
-  }
-
-  :global(.water-droplet-marker svg) {
-    display: block;
-  }
-
   @media (max-width: 700px) {
     .majimap-canvas {
-      height: 480px;
+      height: 400px;
     }
 
-    .majimap-legend {
-      font-size: 0.72rem;
-      padding: 0.7rem 0.85rem;
-      max-width: 180px;
+    .majimap-legend-bar {
+      flex-direction: column;
+      gap: 1rem;
     }
   }
 </style>
@@ -788,6 +774,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       var map = L.map('majimap', {
         scrollWheelZoom: false,
         zoomControl: true,
+        preferCanvas: true,
       }).setView([-1.286, 36.817], 11);
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -807,7 +794,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           'Water points (OSM, live)': osmWaterLayer,
           'Water points (WPDx, Kenya)': wpdxLayer,
         },
-        { collapsed: false, position: 'topright' }
+        { collapsed: true, position: 'topright' }
       ).addTo(map);
 
       function fetchJSON(url) {
@@ -993,9 +980,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       loadOverpass().then(function (gj) {
         L.geoJSON(gj, {
           pointToLayer: function (f, latlng) {
-            return L.marker(latlng, {
-              icon: dropletIcon(colorFor(f.properties || {}), 26),
-              keyboard: false,
+            return L.circleMarker(latlng, {
+              radius: 7,
+              fillColor: colorFor(f.properties || {}),
+              color: '#fff',
+              weight: 1.5,
+              fillOpacity: 0.85,
             });
           },
           onEachFeature: function (f, l) {
@@ -1111,9 +1101,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           var mgmt = pickKey(rec, ['management', '#management']);
           var adm2 = pickKey(rec, ['adm2', '#adm2']);
 
-          var marker = L.marker([lat, lng], {
-            icon: dropletIcon(wpdxStatusColor(status), 28),
-            keyboard: false,
+          var marker = L.circleMarker([lat, lng], {
+            radius: 8,
+            fillColor: wpdxStatusColor(status),
+            color: '#fff',
+            weight: 1.5,
+            fillOpacity: 0.85,
           });
 
           var html =
