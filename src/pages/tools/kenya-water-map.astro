@@ -963,48 +963,28 @@ import '../../styles/tool-ux.css';
     var progressEl = document.getElementById('map-progress');
 
     function loadData() {
-      loadPrompt.style.display = 'none';
-      loadingEl.style.display = 'flex';
-      progressEl.textContent = 'Downloading water point data...';
+      if (loadPrompt) loadPrompt.style.display = 'none';
+      if (loadingEl) loadingEl.style.display = 'flex';
+      if (progressEl) progressEl.textContent = 'Loading water points...';
 
-      fetch('/Kenya_Data_20260412.csv')
-        .then(function (r) { return r.text(); })
-        .then(function (csv) {
-          progressEl.textContent = 'Parsing 21,000+ records...';
-          // Use setTimeout to let the UI update before heavy parsing
+      fetch('/kenya-water-points.json')
+        .then(function (r) { return r.json(); })
+        .then(function (points) {
+          if (progressEl) progressEl.textContent = 'Processing ' + points.length + ' points...';
           setTimeout(function() {
-            var records = parseCSV(csv);
             var counties = {};
-
-            progressEl.textContent = 'Processing water points...';
-
-            for (var i = 0; i < records.length; i++) {
-              var rec = records[i];
-              var lat = parseFloat(pick(rec, ['#lat_deg', 'lat_deg', 'latitude']));
-              var lng = parseFloat(pick(rec, ['#lon_deg', 'lon_deg', 'longitude']));
-              if (!isFinite(lat) || !isFinite(lng)) continue;
-
-              var statusRaw = pick(rec, ['#status_id', 'status_id', '#status']);
-              var sourceRaw = pick(rec, ['#water_source', 'water_source']);
-              var county = pick(rec, ['#adm1', 'adm1']).replace(/^"|"$/g, '');
-              var adm2 = pick(rec, ['#adm2', 'adm2']);
-              var name = pick(rec, ['water_point_name', '#water_point_name', '#activity_id']) || 'Water point';
-              var tech = pick(rec, ['#water_tech', 'water_tech']);
-              var year = pick(rec, ['#install_year', 'install_year']);
-              var mgmt = pick(rec, ['#management', 'management']);
-
-              if (county) counties[county] = (counties[county] || 0) + 1;
-
+            for (var i = 0; i < points.length; i++) {
+              var p = points[i];
+              if (!isFinite(p.a) || !isFinite(p.o)) continue;
+              if (p.c) counties[p.c] = (counties[p.c] || 0) + 1;
               allPoints.push({
-                lat: lat, lng: lng, name: name, county: county, adm2: adm2,
-                source: sourceRaw, sourceClass: classifySource(sourceRaw),
-                statusClass: classifyStatus(statusRaw),
-                tech: tech, year: year, mgmt: mgmt,
-                pay: pick(rec, ['#pay', 'pay']),
+                lat: p.a, lng: p.o, name: p.n, county: p.c, adm2: p.d,
+                source: p.s, sourceClass: classifySource(p.s),
+                statusClass: classifyStatus(p.x),
+                tech: p.t, year: p.y, mgmt: p.m, pay: p.p,
               });
             }
 
-            // Populate county dropdown
             var sortedCounties = Object.keys(counties).sort();
             for (var c = 0; c < sortedCounties.length; c++) {
               var opt = document.createElement('option');
@@ -1013,20 +993,64 @@ import '../../styles/tool-ux.css';
               countySelect.appendChild(opt);
             }
 
-            // Apply hash state if any, then render
             applyHash();
-            progressEl.textContent = 'Plotting ' + allPoints.length + ' water points...';
-            loadingEl.style.display = 'none';
+            if (progressEl) progressEl.textContent = 'Plotting ' + allPoints.length + ' water points...';
+            if (loadingEl) loadingEl.style.display = 'none';
             applyFilters();
-          }, 50);
+          }, 20);
         })
         .catch(function () {
-          loadingEl.style.display = 'none';
-          totalEl.textContent = 'Error loading data';
+          // Fallback to CSV if JSON not available
+          fetch('/Kenya_Data_20260412.csv')
+            .then(function (r) { return r.text(); })
+            .then(function (csv) {
+              if (progressEl) progressEl.textContent = 'Parsing CSV (slower fallback)...';
+              setTimeout(function() {
+                var records = parseCSV(csv);
+                var counties = {};
+                for (var i = 0; i < records.length; i++) {
+                  var rec = records[i];
+                  var lat = parseFloat(pick(rec, ['#lat_deg', 'lat_deg', 'latitude']));
+                  var lng = parseFloat(pick(rec, ['#lon_deg', 'lon_deg', 'longitude']));
+                  if (!isFinite(lat) || !isFinite(lng)) continue;
+                  var statusRaw = pick(rec, ['#status_id', 'status_id', '#status']);
+                  var sourceRaw = pick(rec, ['#water_source', 'water_source']);
+                  var county = pick(rec, ['#adm1', 'adm1']).replace(/^"|"$/g, '');
+                  var adm2 = pick(rec, ['#adm2', 'adm2']);
+                  var name = pick(rec, ['water_point_name', '#water_point_name', '#activity_id']) || 'Water point';
+                  var tech = pick(rec, ['#water_tech', 'water_tech']);
+                  var year = pick(rec, ['#install_year', 'install_year']);
+                  var mgmt = pick(rec, ['#management', 'management']);
+                  if (county) counties[county] = (counties[county] || 0) + 1;
+                  allPoints.push({
+                    lat: lat, lng: lng, name: name, county: county, adm2: adm2,
+                    source: sourceRaw, sourceClass: classifySource(sourceRaw),
+                    statusClass: classifyStatus(statusRaw),
+                    tech: tech, year: year, mgmt: mgmt,
+                    pay: pick(rec, ['#pay', 'pay']),
+                  });
+                }
+                var sortedCounties = Object.keys(counties).sort();
+                for (var c = 0; c < sortedCounties.length; c++) {
+                  var opt = document.createElement('option');
+                  opt.value = sortedCounties[c];
+                  opt.textContent = sortedCounties[c] + ' (' + counties[sortedCounties[c]] + ')';
+                  countySelect.appendChild(opt);
+                }
+                applyHash();
+                if (loadingEl) loadingEl.style.display = 'none';
+                applyFilters();
+              }, 50);
+            })
+            .catch(function () {
+              if (loadingEl) loadingEl.style.display = 'none';
+              totalEl.textContent = 'Error loading data';
+            });
         });
     }
 
-    document.addEventListener('load-water-data', loadData);
+    // Auto-load data immediately (JSON is fast enough)
+    loadData();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

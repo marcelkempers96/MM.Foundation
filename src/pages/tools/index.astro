@@ -114,14 +114,14 @@ const tools = [
 
       <div class="tools-grid fade-in">
         {tools.map(tool => (
-          <a href={tool.href} class="tool-card">
-            <span class="tool-tag" style={`background: ${tool.color}15; color: ${tool.color};`}>{tool.tag}</span>
+          <a href={tool.href} class="tool-card" style={`border-left: 4px solid ${tool.color}; background: linear-gradient(135deg, ${tool.color}08 0%, var(--white) 100%);`}>
+            <span class="tool-tag" style={`background: ${tool.color}18; color: ${tool.color};`}>{tool.tag}</span>
             <h3>{tool.title}</h3>
             <p class="tool-desc">{tool.desc}</p>
             <ul class="tool-bullets">
-              {tool.bullets.map(b => <li>{b}</li>)}
+              {tool.bullets.map(b => <li style={`--check-color: ${tool.color};`}>{b}</li>)}
             </ul>
-            <span class="tool-open">Open tool &rarr;</span>
+            <span class="tool-open" style={`color: ${tool.color};`}>Open tool &rarr;</span>
           </a>
         ))}
       </div>
@@ -196,8 +196,7 @@ const tools = [
 
   .tool-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(10, 94, 181, 0.1);
-    border-color: var(--blue);
+    box-shadow: 0 12px 40px rgba(10, 94, 181, 0.12);
   }
 
   .tool-tag {
@@ -246,7 +245,7 @@ const tools = [
     content: '✓';
     position: absolute;
     left: 0;
-    color: var(--teal);
+    color: var(--check-color, var(--teal));
     font-weight: 700;
     font-size: 0.75rem;
   }
