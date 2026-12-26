@@ -35,6 +35,19 @@ import '../../styles/tool-ux.css';
       </div>
       <div class="calc-container fade-in">
 
+        <!-- Mode toggles -->
+        <div class="mode-toggles">
+          <label class="toggle-pill">
+            <input type="radio" name="calc-mode" value="household" checked /> Household
+          </label>
+          <label class="toggle-pill">
+            <input type="radio" name="calc-mode" value="business" /> Business
+          </label>
+          <label class="toggle-pill compare-toggle">
+            <input type="checkbox" id="compare-mode" /> Compare estates
+          </label>
+        </div>
+
         <div class="calc-inputs">
           <div class="calc-field">
             <label for="estate-select">Your Estate</label>
@@ -63,6 +76,22 @@ import '../../styles/tool-ux.css';
               </optgroup>
             </select>
           </div>
+          <!-- Compare estate B (hidden by default) -->
+          <div class="calc-field compare-field" id="compare-estate-wrap" style="display:none">
+            <label for="estate-select-b">Compare with</label>
+            <select id="estate-select-b">
+              <option value="">Select estate</option>
+              <optgroup label="Informal / Low-income">
+                <option value="kibera">Kibera</option><option value="mathare">Mathare</option><option value="kawangware">Kawangware</option><option value="dandora">Dandora</option><option value="pipeline">Pipeline</option><option value="kayole">Kayole</option>
+              </optgroup>
+              <optgroup label="Middle-income">
+                <option value="eastleigh">Eastleigh</option><option value="umoja">Umoja</option><option value="kileleshwa">Kileleshwa</option>
+              </optgroup>
+              <optgroup label="Upper-income">
+                <option value="kilimani">Kilimani</option><option value="westlands">Westlands</option><option value="lavington">Lavington</option><option value="karen">Karen</option><option value="runda">Runda</option><option value="muthaiga">Muthaiga</option>
+              </optgroup>
+            </select>
+          </div>
           <div class="calc-field">
             <label for="source-select">Water Source</label>
             <select id="source-select">
@@ -75,10 +104,20 @@ import '../../styles/tool-ux.css';
               <option value="mimaji">MiMaji platform delivery</option>
             </select>
           </div>
-          <div class="calc-field">
+          <div class="calc-field" id="household-controls">
             <label for="family-size">Family Size: <span id="family-label">4</span> people</label>
             <input type="range" id="family-size" min="1" max="8" value="4" class="family-slider" />
             <div class="slider-labels"><span>1</span><span>8</span></div>
+          </div>
+          <!-- Business mode controls (hidden by default) -->
+          <div class="calc-field" id="business-controls" style="display:none">
+            <label for="daily-litres">Daily need: <span id="litres-label">500</span> litres</label>
+            <input type="range" id="daily-litres" min="100" max="10000" value="500" step="100" class="family-slider" />
+            <div class="slider-labels"><span>100L</span><span>10,000L</span></div>
+          </div>
+          <div class="calc-field">
+            <label for="income-input">Monthly income (optional, KES)</label>
+            <input type="number" id="income-input" placeholder="e.g. 30000" min="0" step="1000" class="income-field" />
           </div>
         </div>
 
@@ -126,13 +165,46 @@ import '../../styles/tool-ux.css';
             </div>
           </div>
 
+          <!-- Historical context -->
+          <div class="history-note" id="history-note" style="display:none">
+            <span class="history-icon">&#x1F4C8;</span>
+            <p id="history-text"></p>
+          </div>
+
+          <!-- Annual projection chart -->
+          <div class="annual-section" id="annual-section" style="display:none">
+            <h4>Estimated 12-month spending</h4>
+            <p class="annual-sub">Rainy months (Mar-May, Oct-Nov) show ~15% reduction from rainwater supplementation.</p>
+            <div class="annual-chart" id="annual-chart"></div>
+            <div class="annual-total" id="annual-total"></div>
+          </div>
+
+          <!-- Compare summary (shows when compare mode is on) -->
+          <div class="compare-summary" id="compare-summary" style="display:none">
+            <h4>Estate Comparison</h4>
+            <div id="compare-result"></div>
+          </div>
+
+          <!-- Business mode table -->
+          <div class="business-table-wrap" id="business-table-wrap" style="display:none">
+            <h4>Commercial cost comparison</h4>
+            <table class="business-table" id="business-table">
+              <thead><tr><th>Source</th><th>Price/20L</th><th>Daily cost</th><th>Monthly cost</th></tr></thead>
+              <tbody id="business-tbody"></tbody>
+            </table>
+          </div>
+
           <div class="comparison-section">
             <h3>Price comparison for <span id="comp-estate">your estate</span></h3>
             <div id="comparison-bars" class="comparison-bars"></div>
           </div>
 
           <div class="calc-cta">
-            <button id="btn-share-price" class="btn-share-price" type="button">Share this result</button>
+            <div class="cta-buttons-row">
+              <button id="btn-share-price" class="btn-share-price" type="button">Share result</button>
+              <button id="btn-report" class="btn-share-price" type="button">Copy report</button>
+              <button id="btn-print" class="btn-share-price" type="button">Print / Save PDF</button>
+            </div>
             <span id="share-price-confirm" class="share-confirm" style="display:none">Copied!</span>
             <div style="margin-top: 1rem">
               <p>Looking for quality-tested water at fair prices?</p>
@@ -184,6 +256,250 @@ import '../../styles/tool-ux.css';
 </BaseLayout>
 
 <style>
+  /* Mode toggles */
+  .mode-toggles {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .toggle-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-light);
+    background: var(--white);
+  }
+
+  .toggle-pill:has(input:checked) {
+    background: var(--blue-light);
+    border-color: var(--blue);
+    color: var(--blue-deep);
+    font-weight: 600;
+  }
+
+  .toggle-pill input { width: 14px; height: 14px; accent-color: var(--blue); }
+
+  .income-field {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .income-field:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  /* History note */
+  .history-note {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    background: rgba(244, 169, 48, 0.08);
+    border: 1px solid rgba(244, 169, 48, 0.2);
+    margin-bottom: 2rem;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .history-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .history-note p { margin: 0; }
+
+  /* Annual chart */
+  .annual-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .annual-section h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.3rem;
+  }
+
+  .annual-sub {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+
+  .annual-chart {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+    align-items: flex-end;
+    height: 120px;
+    padding: 0.5rem 0;
+  }
+
+  :global(.month-bar) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+  }
+
+  :global(.month-fill) {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    transition: height 0.5s;
+    min-height: 2px;
+  }
+
+  :global(.month-label) {
+    font-size: 0.6rem;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  :global(.month-cost) {
+    font-size: 0.58rem;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+
+  .annual-total {
+    text-align: center;
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--blue-deep);
+    font-weight: 600;
+  }
+
+  /* Compare summary */
+  .compare-summary {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .compare-summary h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  :global(.compare-row) {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  :global(.compare-estate) {
+    padding: 1rem;
+    border-radius: 10px;
+    background: var(--sand);
+  }
+
+  :global(.compare-estate-name) {
+    font-weight: 600;
+    color: var(--blue-deep);
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+
+  :global(.compare-estate-price) {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--blue);
+  }
+
+  :global(.compare-vs) {
+    font-weight: 700;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+
+  :global(.compare-verdict) {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Business table */
+  .business-table-wrap {
+    margin-bottom: 2rem;
+  }
+
+  .business-table-wrap h4 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .business-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  .business-table th {
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 2px solid var(--border);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+
+  .business-table td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .business-table tr:hover td { background: rgba(10, 94, 181, 0.03); }
+
+  :global(.best-value) { color: var(--teal) !important; font-weight: 700; }
+
+  /* CTA buttons row */
+  .cta-buttons-row {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+  }
+
+  /* Print styles */
+  @media print {
+    .site-header, .site-footer, .page-hero, .hero-wave, .cta-section,
+    .mode-toggles, .how-to-use, .calc-cta, .tool-footer-wrap,
+    .community-section, .bg-sand, .compare-toggle, .btn-share-price { display: none !important; }
+    .calc-container { max-width: 100%; }
+    .result-card.primary { background: #0A5EB5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 10pt; }
+  }
+
   .calc-container {
     max-width: 800px;
     margin: 0 auto;
@@ -643,6 +959,20 @@ import '../../styles/tool-ux.css';
 
   var MIN_WAGE = 15000;
 
+  // Historical prices (2024 estimates, ~8-15% lower than current)
+  var HISTORY = {
+    kibera: [18, 45], mathare: [13, 35], kawangware: [13, 30], dandora: [9, 26],
+    pipeline: [9, 22], kayole: [9, 26], eastleigh: [9, 26], umoja: [9, 22],
+    kileleshwa: [7, 17], kilimani: [7, 15], westlands: [7, 15],
+    lavington: [5, 13], karen: [4, 10], runda: [4, 10], muthaiga: [4, 10],
+  };
+
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var RAINY = [0,0,1,1,1,0,0,0,0,1,1,0]; // Mar-May, Oct-Nov
+
+  var isBusinessMode = false;
+  var isCompareMode = false;
+
   function avg(range) { return range ? Math.round((range[0] + range[1]) / 2) : null; }
   function fmt(n) { return 'KES ' + n.toLocaleString(); }
 
@@ -698,16 +1028,6 @@ import '../../styles/tool-ux.css';
         gapCard.style.display = 'none';
       }
 
-      // Affordability score
-      var affordPct = Math.round((monthly / MIN_WAGE) * 100);
-      var affordFill = document.getElementById('afford-fill');
-      var affordText = document.getElementById('afford-text');
-      affordFill.style.width = Math.min(affordPct, 100) + '%';
-      affordFill.style.background = affordPct < 5 ? '#1a9641' : affordPct < 10 ? '#f4a930' : '#d7191c';
-      affordText.textContent = affordPct + '% of Kenya minimum wage (KES ' + MIN_WAGE.toLocaleString() + '/month)';
-      if (affordPct > 10) affordText.textContent += '. The UN recommends water costs stay below 3-5%.';
-      document.getElementById('afford-section').style.display = 'block';
-
       // Savings section
       var savingsHtml = '';
       var mimajiAvg = avg(estateData.mimaji);
@@ -740,9 +1060,129 @@ import '../../styles/tool-ux.css';
     }
 
     // Store for sharing
-    window._priceResult = { estate: ESTATE_NAMES[estate], source: LABELS[source], price: range ? avg(range) : null, monthly: range ? Math.round(avg(range) * jerrycansPerDay * 30) : null };
+    window._priceResult = { estate: ESTATE_NAMES[estate], source: LABELS[source], price: range ? avg(range) : null, monthly: range ? Math.round(avg(range) * jerrycansPerDay * 30) : null, familySize: familySize };
 
-    // Comparison bars
+    // Income-adjusted affordability
+    var incomeVal = parseInt(document.getElementById('income-input').value) || 0;
+    if (incomeVal > 0 && range) {
+      var pctIncome = Math.round((monthly / incomeVal) * 100);
+      var affordFill = document.getElementById('afford-fill');
+      var affordText = document.getElementById('afford-text');
+      affordFill.style.width = Math.min(pctIncome * 2, 100) + '%';
+      affordFill.style.background = pctIncome < 5 ? '#1a9641' : pctIncome < 10 ? '#f4a930' : '#d7191c';
+      affordText.textContent = 'You spend ' + pctIncome + '% of your income (KES ' + incomeVal.toLocaleString() + ') on water. The UN recommends below 3-5%.';
+      document.getElementById('afford-section').style.display = 'block';
+    } else if (range) {
+      // Fall back to minimum wage
+      var affordPct = Math.round((monthly / MIN_WAGE) * 100);
+      var affordFill = document.getElementById('afford-fill');
+      var affordText = document.getElementById('afford-text');
+      affordFill.style.width = Math.min(affordPct, 100) + '%';
+      affordFill.style.background = affordPct < 5 ? '#1a9641' : affordPct < 10 ? '#f4a930' : '#d7191c';
+      affordText.textContent = affordPct + '% of Kenya minimum wage (KES ' + MIN_WAGE.toLocaleString() + '). Enter your income above for a personal score.';
+      document.getElementById('afford-section').style.display = 'block';
+    }
+
+    // Historical context
+    var histRange = HISTORY[estate];
+    if (histRange && range) {
+      var oldAvg = avg(histRange);
+      var newAvg = avg(range);
+      var pctChange = Math.round(((newAvg - oldAvg) / oldAvg) * 100);
+      document.getElementById('history-text').textContent =
+        'In 2024, water from vendors in ' + ESTATE_NAMES[estate] + ' cost approximately KES ' + oldAvg +
+        ' per 20L. Today it is KES ' + newAvg + ', a ' + pctChange + '% increase in two years.';
+      document.getElementById('history-note').style.display = 'flex';
+    } else {
+      document.getElementById('history-note').style.display = 'none';
+    }
+
+    // Annual projection chart
+    if (range) {
+      var chartEl = document.getElementById('annual-chart');
+      var totalAnnual = 0;
+      var maxMonth = monthly;
+      var monthCosts = MONTHS.map(function(m, i) {
+        var cost = RAINY[i] ? Math.round(monthly * 0.85) : monthly;
+        totalAnnual += cost;
+        return cost;
+      });
+      var html = '';
+      monthCosts.forEach(function(cost, i) {
+        var pct = Math.round((cost / maxMonth) * 100);
+        var color = RAINY[i] ? 'var(--teal)' : 'var(--blue)';
+        html += '<div class="month-bar">' +
+          '<div class="month-cost">KES ' + (cost/1000).toFixed(1) + 'k</div>' +
+          '<div class="month-fill" style="height:' + pct + '%;background:' + color + '"></div>' +
+          '<div class="month-label">' + MONTHS[i] + '</div></div>';
+      });
+      chartEl.innerHTML = html;
+      document.getElementById('annual-total').textContent = 'Estimated annual total: KES ' + totalAnnual.toLocaleString();
+      document.getElementById('annual-section').style.display = 'block';
+    } else {
+      document.getElementById('annual-section').style.display = 'none';
+    }
+
+    // Business mode table
+    if (isBusinessMode && estate) {
+      var dailyL = parseInt(document.getElementById('daily-litres').value) || 500;
+      var jPerDay = dailyL / 20;
+      var tbody = document.getElementById('business-tbody');
+      var sources = ['piped','kiosk','vendor','boda','tanker','mimaji'];
+      var rows = '';
+      var cheapest = Infinity;
+      sources.forEach(function(s) {
+        var r = estateData[s];
+        if (r) {
+          var p = avg(r);
+          var daily = Math.round(p * jPerDay);
+          var mon = daily * 30;
+          if (mon < cheapest) cheapest = mon;
+          rows += '<tr data-mon="' + mon + '"><td>' + LABELS[s] + '</td><td>KES ' + p + '</td><td>KES ' + daily.toLocaleString() + '</td><td>KES ' + mon.toLocaleString() + '</td></tr>';
+        }
+      });
+      tbody.innerHTML = rows;
+      // Highlight cheapest
+      tbody.querySelectorAll('tr').forEach(function(tr) {
+        if (parseInt(tr.dataset.mon) === cheapest) {
+          tr.querySelectorAll('td').forEach(function(td) { td.classList.add('best-value'); });
+        }
+      });
+      document.getElementById('business-table-wrap').style.display = 'block';
+    } else {
+      document.getElementById('business-table-wrap').style.display = 'none';
+    }
+
+    // Compare mode
+    if (isCompareMode && estate) {
+      var estateB = document.getElementById('estate-select-b').value;
+      if (estateB && DATA[estateB] && source) {
+        var rangeB = DATA[estateB][source];
+        var priceA = range ? avg(range) : null;
+        var priceB = rangeB ? avg(rangeB) : null;
+        if (priceA && priceB) {
+          var diff = Math.round(((priceA - priceB) / priceB) * 100);
+          var verdict = diff > 0
+            ? 'Water in ' + ESTATE_NAMES[estate] + ' costs ' + Math.abs(diff) + '% more than ' + ESTATE_NAMES[estateB]
+            : diff < 0
+            ? 'Water in ' + ESTATE_NAMES[estate] + ' costs ' + Math.abs(diff) + '% less than ' + ESTATE_NAMES[estateB]
+            : 'Water costs the same in both estates';
+          document.getElementById('compare-result').innerHTML =
+            '<div class="compare-row">' +
+            '<div class="compare-estate"><div class="compare-estate-name">' + ESTATE_NAMES[estate] + '</div><div class="compare-estate-price">KES ' + priceA + '</div></div>' +
+            '<div class="compare-vs">vs</div>' +
+            '<div class="compare-estate"><div class="compare-estate-name">' + ESTATE_NAMES[estateB] + '</div><div class="compare-estate-price">KES ' + priceB + '</div></div>' +
+            '</div><div class="compare-verdict">' + verdict + ' for ' + LABELS[source] + '.</div>';
+          document.getElementById('compare-summary').style.display = 'block';
+        } else {
+          document.getElementById('compare-summary').style.display = 'none';
+        }
+      } else {
+        document.getElementById('compare-summary').style.display = 'none';
+      }
+    } else {
+      document.getElementById('compare-summary').style.display = 'none';
+    }
     document.getElementById('comp-estate').textContent = ESTATE_NAMES[estate] || estate;
     var barsEl = document.getElementById('comparison-bars');
     var maxPrice = 0;
@@ -776,6 +1216,28 @@ import '../../styles/tool-ux.css';
   document.getElementById('estate-select').addEventListener('change', update);
   document.getElementById('source-select').addEventListener('change', update);
   document.getElementById('family-size').addEventListener('input', update);
+  document.getElementById('income-input').addEventListener('input', update);
+  document.getElementById('estate-select-b').addEventListener('change', update);
+  document.getElementById('daily-litres').addEventListener('input', function() {
+    document.getElementById('litres-label').textContent = this.value;
+    update();
+  });
+
+  // Mode toggles
+  document.querySelectorAll('input[name="calc-mode"]').forEach(function(r) {
+    r.addEventListener('change', function() {
+      isBusinessMode = this.value === 'business';
+      document.getElementById('household-controls').style.display = isBusinessMode ? 'none' : 'block';
+      document.getElementById('business-controls').style.display = isBusinessMode ? 'block' : 'none';
+      update();
+    });
+  });
+
+  document.getElementById('compare-mode').addEventListener('change', function() {
+    isCompareMode = this.checked;
+    document.getElementById('compare-estate-wrap').style.display = isCompareMode ? 'block' : 'none';
+    update();
+  });
 
   // Share button
   var btnSharePrice = document.getElementById('btn-share-price');
@@ -793,6 +1255,55 @@ import '../../styles/tool-ux.css';
           if (conf) { conf.style.display = 'inline'; setTimeout(function(){ conf.style.display = 'none'; }, 2000); }
         });
       }
+    });
+  }
+
+  // Report button
+  var btnReport = document.getElementById('btn-report');
+  if (btnReport) {
+    btnReport.addEventListener('click', function() {
+      var r = window._priceResult;
+      if (!r || !r.price) return;
+      var monthly = r.monthly;
+      var annual = monthly * 12;
+      var affordPct = Math.round((monthly / MIN_WAGE) * 100);
+      var mimajiSaving = '';
+      var estate = document.getElementById('estate-select').value;
+      if (estate && DATA[estate] && DATA[estate].mimaji) {
+        var mimajiMonthly = avg(DATA[estate].mimaji) * (r.familySize * 20 / 20) * 30;
+        if (monthly > mimajiMonthly) {
+          mimajiSaving = '\nPotential annual savings: KES ' + ((monthly - mimajiMonthly) * 12).toLocaleString() + ' by switching to MiMaji delivery';
+        }
+      }
+      var report =
+        'WATER COST REPORT\n' +
+        '=================\n' +
+        'Estate: ' + r.estate + '\n' +
+        'Source: ' + r.source + '\n' +
+        'Family size: ' + r.familySize + '\n' +
+        'Price per 20L: KES ' + r.price + '\n' +
+        'Monthly cost: KES ' + monthly.toLocaleString() + '\n' +
+        'Annual cost: KES ' + annual.toLocaleString() + '\n' +
+        'Affordability: ' + affordPct + '% of minimum wage' +
+        (affordPct > 10 ? ' (critical)' : affordPct > 5 ? ' (high)' : ' (acceptable)') + '\n' +
+        mimajiSaving + '\n\n' +
+        'Generated by MiMaji Foundation\n' +
+        'mimaji.org/tools/price-calculator';
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(report).then(function() {
+          var conf = document.getElementById('share-price-confirm');
+          if (conf) { conf.textContent = 'Report copied!'; conf.style.display = 'inline'; setTimeout(function(){ conf.style.display = 'none'; conf.textContent = 'Copied!'; }, 3000); }
+        });
+      }
+    });
+  }
+
+  // Print button
+  var btnPrint = document.getElementById('btn-print');
+  if (btnPrint) {
+    btnPrint.addEventListener('click', function() {
+      window.print();
     });
   }
 })();

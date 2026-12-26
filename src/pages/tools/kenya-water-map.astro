@@ -73,10 +73,49 @@ import '../../styles/tool-ux.css';
           <p>Data: <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">Water Point Data Exchange (WPDx)</a></p>
           <p>Boundaries: <a href="https://data.humdata.org/dataset/cod-ab-ken" target="_blank" rel="noopener noreferrer">HDX / OCHA</a></p>
         </div>
+
+        <div class="sidebar-block">
+          <h3>View Options</h3>
+          <label class="filter-check"><input type="checkbox" id="heatmap-toggle" /> Density heatmap view</label>
+          <button class="sidebar-btn" id="export-csv-btn" disabled>Export filtered data (CSV)</button>
+        </div>
+
+        <div class="sidebar-block">
+          <button class="sidebar-btn insight-toggle" id="insights-toggle" aria-expanded="false">Data Insights &#9660;</button>
+          <div id="insights-panel" class="insights-panel" style="display:none;">
+            <div class="insight-section">
+              <h4>Status Breakdown</h4>
+              <div class="donut-wrap">
+                <div class="donut" id="donut-chart"></div>
+                <div class="donut-legend" id="donut-legend"></div>
+              </div>
+            </div>
+            <div class="insight-section">
+              <h4>Top Water Sources</h4>
+              <div id="source-bars"></div>
+            </div>
+            <div class="insight-section">
+              <h4>Installation Decade</h4>
+              <div id="decade-bars"></div>
+            </div>
+            <div class="insight-section">
+              <h4>Management Types</h4>
+              <div id="mgmt-bars"></div>
+            </div>
+            <div class="insight-section">
+              <h4>Payment Model</h4>
+              <div id="payment-bars"></div>
+            </div>
+          </div>
+        </div>
       </aside>
 
       <!-- Map -->
       <div class="tool-map-wrap" style="position:relative;">
+        <div class="map-toolbar">
+          <button class="toolbar-btn" id="fullscreen-btn" title="Full screen">&#x26F6; Expand</button>
+          <button class="toolbar-btn" id="exit-fullscreen-btn" title="Exit full screen" style="display:none;">&#x2715; Exit</button>
+        </div>
         <div id="kenya-map" class="tool-map-canvas"></div>
         <div id="map-load-prompt" class="loading-overlay" style="cursor:pointer;" onclick="document.dispatchEvent(new Event('load-water-data'));">
           <div class="load-icon" style="width:56px;height:56px;border-radius:50%;background:#0A5EB5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem;">&#9660;</div>
@@ -307,6 +346,183 @@ import '../../styles/tool-ux.css';
     color: var(--blue);
     font-weight: 600;
   }
+
+  /* Sidebar buttons */
+  .sidebar-btn {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s;
+  }
+
+  .sidebar-btn:hover:not(:disabled) {
+    background: var(--blue-light);
+  }
+
+  .sidebar-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .insight-toggle {
+    border: none;
+    background: var(--blue);
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    margin-top: 0;
+  }
+
+  .insight-toggle:hover {
+    background: var(--blue-deep) !important;
+  }
+
+  /* Insights panel */
+  .insights-panel {
+    margin-top: 1rem;
+  }
+
+  .insight-section {
+    margin-bottom: 1.2rem;
+  }
+
+  .insight-section h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--blue-deep);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .insight-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
+  }
+
+  .insight-bar-label {
+    min-width: 90px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .insight-bar-fill {
+    height: 8px;
+    border-radius: 4px;
+    flex-grow: 1;
+    background: var(--blue);
+    transition: width 0.3s;
+  }
+
+  .insight-bar-count {
+    min-width: 35px;
+    text-align: right;
+    font-weight: 600;
+    color: var(--blue-deep);
+    font-size: 0.72rem;
+  }
+
+  /* Donut chart */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .donut {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .donut-legend {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .donut-legend .dl-row {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .donut-legend .dl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Map toolbar */
+  .map-toolbar {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 500;
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .toolbar-btn {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.95);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--blue-deep);
+    backdrop-filter: blur(4px);
+  }
+
+  .toolbar-btn:hover {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+
+  /* Full-screen mode */
+  .tool-map-wrap.fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .tool-map-wrap.fullscreen .tool-map-canvas {
+    height: 100vh !important;
+  }
+
+  :global(.cluster-tooltip) {
+    background: rgba(6, 46, 90, 0.85) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 2px 8px !important;
+    font-size: 0.72rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+  }
+
+  :global(.cluster-tooltip::before) {
+    display: none !important;
+  }
 </style>
 
 <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -398,9 +614,199 @@ import '../../styles/tool-ux.css';
 
     var allPoints = [];
     var markerLayer = L.layerGroup().addTo(map);
+    var clusterLayer = L.layerGroup();
+    var heatmapMode = false;
+    var filteredPoints = [];
     var countySelect = document.getElementById('county-filter');
     var totalEl = document.getElementById('total-count');
     var barsEl = document.getElementById('stat-bars');
+    var exportBtn = document.getElementById('export-csv-btn');
+    var heatmapToggle = document.getElementById('heatmap-toggle');
+    var insightsToggle = document.getElementById('insights-toggle');
+    var insightsPanel = document.getElementById('insights-panel');
+    var fullscreenBtn = document.getElementById('fullscreen-btn');
+    var exitFullscreenBtn = document.getElementById('exit-fullscreen-btn');
+    var mapWrap = document.querySelector('.tool-map-wrap');
+
+    // Haversine distance
+    function haversine(lat1, lon1, lat2, lon2) {
+      var R = 6371;
+      var dLat = (lat2 - lat1) * Math.PI / 180;
+      var dLon = (lon2 - lon1) * Math.PI / 180;
+      var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) *
+              Math.sin(dLon/2) * Math.sin(dLon/2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    }
+
+    // Count nearby points within 1km
+    function countNearby(pt) {
+      var count = 0;
+      for (var i = 0; i < filteredPoints.length; i++) {
+        var o = filteredPoints[i];
+        if (o === pt) continue;
+        if (haversine(pt.lat, pt.lng, o.lat, o.lng) <= 1) count++;
+      }
+      return count;
+    }
+
+    // Full-screen toggle
+    fullscreenBtn.addEventListener('click', function() {
+      mapWrap.classList.add('fullscreen');
+      fullscreenBtn.style.display = 'none';
+      exitFullscreenBtn.style.display = '';
+      map.invalidateSize();
+    });
+    exitFullscreenBtn.addEventListener('click', function() {
+      mapWrap.classList.remove('fullscreen');
+      fullscreenBtn.style.display = '';
+      exitFullscreenBtn.style.display = 'none';
+      map.invalidateSize();
+    });
+
+    // Insights panel toggle
+    insightsToggle.addEventListener('click', function() {
+      var open = insightsPanel.style.display !== 'none';
+      insightsPanel.style.display = open ? 'none' : 'block';
+      insightsToggle.setAttribute('aria-expanded', !open);
+    });
+
+    // Heatmap toggle
+    heatmapToggle.addEventListener('change', function() {
+      heatmapMode = this.checked;
+      applyFilters();
+    });
+
+    // Export CSV
+    exportBtn.addEventListener('click', function() {
+      if (!filteredPoints.length) return;
+      var csv = 'Name,County,Sub-county,Latitude,Longitude,Source,Status,Install Year\n';
+      for (var i = 0; i < filteredPoints.length; i++) {
+        var pt = filteredPoints[i];
+        csv += '"' + (pt.name||'').replace(/"/g,'""') + '","' + (pt.county||'') + '","' + (pt.adm2||'') + '",' + pt.lat + ',' + pt.lng + ',"' + (pt.source||'') + '","' + pt.statusClass + '","' + (pt.year||'') + '"\n';
+      }
+      var blob = new Blob([csv], {type: 'text/csv'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mimaji-kenya-water-points.csv';
+      a.click();
+    });
+
+    // URL hash state
+    function readHash() {
+      var hash = window.location.hash.slice(1);
+      if (!hash) return {};
+      var params = {};
+      hash.split('&').forEach(function(pair) {
+        var parts = pair.split('=');
+        if (parts.length === 2) params[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1]);
+      });
+      return params;
+    }
+
+    function writeHash() {
+      var f = getFilters();
+      var parts = [];
+      if (f.county) parts.push('county=' + encodeURIComponent(f.county));
+      var allStatuses = ['functional', 'non-functional', 'unknown'];
+      var unchecked = allStatuses.filter(function(s) { return f.statuses.indexOf(s) === -1; });
+      if (unchecked.length) parts.push('hide=' + encodeURIComponent(unchecked.join(',')));
+      if (heatmapMode) parts.push('view=heatmap');
+      window.location.hash = parts.length ? parts.join('&') : '';
+    }
+
+    function applyHash() {
+      var params = readHash();
+      if (params.county) countySelect.value = params.county;
+      if (params.hide) {
+        var hidden = params.hide.split(',');
+        document.querySelectorAll('input[data-filter="status"]').forEach(function(cb) {
+          cb.checked = hidden.indexOf(cb.value) === -1;
+        });
+      }
+      if (params.view === 'heatmap') {
+        heatmapToggle.checked = true;
+        heatmapMode = true;
+      }
+    }
+
+    // Update insights panel
+    function updateInsights(pts) {
+      // Source breakdown
+      var sources = {};
+      var decades = { 'Pre-2000': 0, '2000-2010': 0, '2010-2020': 0, '2020+': 0, 'Unknown': 0 };
+      var mgmts = {};
+      var payments = { 'Free': 0, 'Paid': 0, 'Unknown': 0 };
+      var func = 0, nonfunc = 0, unk = 0;
+
+      for (var i = 0; i < pts.length; i++) {
+        var pt = pts[i];
+        if (pt.statusClass === 'functional') func++;
+        else if (pt.statusClass === 'non-functional') nonfunc++;
+        else unk++;
+
+        var src = pt.source || 'Unknown';
+        sources[src] = (sources[src] || 0) + 1;
+
+        var yr = parseInt(pt.year);
+        if (!yr || isNaN(yr)) decades['Unknown']++;
+        else if (yr < 2000) decades['Pre-2000']++;
+        else if (yr < 2010) decades['2000-2010']++;
+        else if (yr < 2020) decades['2010-2020']++;
+        else decades['2020+']++;
+
+        var m = pt.mgmt || 'Unknown';
+        mgmts[m] = (mgmts[m] || 0) + 1;
+
+        var pay = (pt.pay || '').toLowerCase();
+        if (!pay || pay === '') payments['Unknown']++;
+        else if (pay.indexOf('yes') !== -1 || pay.indexOf('pay') !== -1 || pay.indexOf('fee') !== -1) payments['Paid']++;
+        else payments['Free']++;
+      }
+
+      // Donut chart (CSS conic-gradient)
+      var total = pts.length || 1;
+      var funcPct = (func / total * 100).toFixed(1);
+      var nonfuncPct = (nonfunc / total * 100).toFixed(1);
+      var donut = document.getElementById('donut-chart');
+      donut.style.background = 'conic-gradient(#1a9641 0% ' + funcPct + '%, #d7191c ' + funcPct + '% ' + (parseFloat(funcPct) + parseFloat(nonfuncPct)) + '%, #6b7280 ' + (parseFloat(funcPct) + parseFloat(nonfuncPct)) + '% 100%)';
+
+      var legend = document.getElementById('donut-legend');
+      legend.innerHTML = '<div class="dl-row"><span class="dl-dot" style="background:#1a9641"></span> Functional: ' + func + ' (' + funcPct + '%)</div>' +
+        '<div class="dl-row"><span class="dl-dot" style="background:#d7191c"></span> Broken: ' + nonfunc + ' (' + nonfuncPct + '%)</div>' +
+        '<div class="dl-row"><span class="dl-dot" style="background:#6b7280"></span> Unknown: ' + unk + '</div>';
+
+      // Source bars (top 5)
+      var srcArr = Object.keys(sources).map(function(k) { return { name: k, count: sources[k] }; }).sort(function(a,b) { return b.count - a.count; }).slice(0, 5);
+      var maxSrc = srcArr[0] ? srcArr[0].count : 1;
+      var srcBarsEl = document.getElementById('source-bars');
+      srcBarsEl.innerHTML = srcArr.map(function(s) {
+        return '<div class="insight-bar-row"><span class="insight-bar-label">' + s.name.substring(0,20) + '</span><div class="insight-bar-fill" style="width:' + (s.count/maxSrc*100) + '%;background:#3DA5D9"></div><span class="insight-bar-count">' + s.count + '</span></div>';
+      }).join('');
+
+      // Decade bars
+      var maxDec = Math.max.apply(null, Object.values(decades)) || 1;
+      var decBarsEl = document.getElementById('decade-bars');
+      decBarsEl.innerHTML = Object.keys(decades).map(function(d) {
+        return '<div class="insight-bar-row"><span class="insight-bar-label">' + d + '</span><div class="insight-bar-fill" style="width:' + (decades[d]/maxDec*100) + '%;background:#F4A930"></div><span class="insight-bar-count">' + decades[d] + '</span></div>';
+      }).join('');
+
+      // Management bars (top 5)
+      var mgmtArr = Object.keys(mgmts).map(function(k) { return { name: k, count: mgmts[k] }; }).sort(function(a,b) { return b.count - a.count; }).slice(0, 5);
+      var maxMgmt = mgmtArr[0] ? mgmtArr[0].count : 1;
+      var mgmtBarsEl = document.getElementById('mgmt-bars');
+      mgmtBarsEl.innerHTML = mgmtArr.map(function(s) {
+        return '<div class="insight-bar-row"><span class="insight-bar-label">' + s.name.substring(0,18) + '</span><div class="insight-bar-fill" style="width:' + (s.count/maxMgmt*100) + '%;background:#1A9E8F"></div><span class="insight-bar-count">' + s.count + '</span></div>';
+      }).join('');
+
+      // Payment bars
+      var maxPay = Math.max.apply(null, Object.values(payments)) || 1;
+      var payBarsEl = document.getElementById('payment-bars');
+      payBarsEl.innerHTML = Object.keys(payments).map(function(p) {
+        var color = p === 'Free' ? '#1a9641' : p === 'Paid' ? '#0A5EB5' : '#6b7280';
+        return '<div class="insight-bar-row"><span class="insight-bar-label">' + p + '</span><div class="insight-bar-fill" style="width:' + (payments[p]/maxPay*100) + '%;background:' + color + '"></div><span class="insight-bar-count">' + payments[p] + '</span></div>';
+      }).join('');
+    }
 
     function updateStats(pts) {
       totalEl.textContent = pts.length.toLocaleString();
@@ -431,32 +837,114 @@ import '../../styles/tool-ux.css';
     function applyFilters() {
       var f = getFilters();
       markerLayer.clearLayers();
-      var filtered = [];
+      clusterLayer.clearLayers();
+      map.removeLayer(clusterLayer);
+      filteredPoints = [];
       for (var i = 0; i < allPoints.length; i++) {
         var pt = allPoints[i];
         if (f.statuses.indexOf(pt.statusClass) === -1) continue;
         if (f.sources.indexOf(pt.sourceClass) === -1) continue;
         if (f.county && pt.county !== f.county) continue;
-        filtered.push(pt);
-        L.circleMarker([pt.lat, pt.lng], {
-          radius: 5,
-          fillColor: statusColor(pt.statusClass),
-          color: '#fff',
-          weight: 1,
-          fillOpacity: 0.8,
-        }).bindPopup(
-          '<strong>' + pt.name + '</strong>' +
-          (pt.county ? '<br/><em style="color:#6b7280">' + pt.county + '</em>' : '') +
-          (pt.source ? '<br/>Source: ' + pt.source : '') +
-          (pt.tech ? '<br/>Tech: ' + pt.tech : '') +
-          '<br/>Status: ' + pt.statusClass +
-          (pt.year ? '<br/>Installed: ' + pt.year : '') +
-          (pt.mgmt ? '<br/>Management: ' + pt.mgmt : '') +
-          '<br/><a href="https://wa.me/254758434076?text=Report%20issue%20with%20water%20point%20' + encodeURIComponent(pt.name) + '%20in%20' + encodeURIComponent(pt.county || 'Kenya') + '" target="_blank" rel="noopener noreferrer" style="color:#0A5EB5;font-size:0.8rem;margin-top:4px;display:inline-block;">Report issue via WhatsApp</a>'
-        ).addTo(markerLayer);
+        filteredPoints.push(pt);
       }
-      updateStats(filtered);
+
+      var radius = heatmapMode ? 18 : 5;
+      var opacity = heatmapMode ? 0.12 : 0.8;
+      var weight = heatmapMode ? 0 : 1;
+
+      // Batch render
+      var batchSize = 500;
+      var idx = 0;
+      function plotBatch() {
+        var end = Math.min(idx + batchSize, filteredPoints.length);
+        for (var i = idx; i < end; i++) {
+          var pt = filteredPoints[i];
+          var marker = L.circleMarker([pt.lat, pt.lng], {
+            radius: radius,
+            fillColor: statusColor(pt.statusClass),
+            color: heatmapMode ? statusColor(pt.statusClass) : '#fff',
+            weight: weight,
+            fillOpacity: opacity,
+          });
+          // Lazy popup with nearby count
+          (function(point) {
+            marker.on('click', function() {
+              if (!this.getPopup()) {
+                var nearby = countNearby(point);
+                this.bindPopup(
+                  '<strong>' + point.name + '</strong>' +
+                  (point.county ? '<br/><em style="color:#6b7280">' + point.county + (point.adm2 ? ', ' + point.adm2 : '') + '</em>' : '') +
+                  (point.source ? '<br/>Source: ' + point.source : '') +
+                  (point.tech ? '<br/>Tech: ' + point.tech : '') +
+                  '<br/>Status: <strong style="color:' + statusColor(point.statusClass) + '">' + point.statusClass + '</strong>' +
+                  (point.year ? '<br/>Installed: ' + point.year : '') +
+                  (point.mgmt ? '<br/>Management: ' + point.mgmt : '') +
+                  (point.pay ? '<br/>Payment: ' + point.pay : '') +
+                  '<br/><span style="font-size:0.75rem;color:#1A9E8F;">' + nearby + ' other water points within 1 km</span>' +
+                  '<br/><a href="https://wa.me/254758434076?text=Report%20issue%20with%20' + encodeURIComponent(point.name) + '%20in%20' + encodeURIComponent(point.county || 'Kenya') + '" target="_blank" rel="noopener noreferrer" style="color:#0A5EB5;font-size:0.78rem;margin-top:4px;display:inline-block;">Report issue via WhatsApp</a>'
+                ).openPopup();
+              }
+            });
+          })(pt);
+          marker.addTo(markerLayer);
+        }
+        idx = end;
+        if (idx < filteredPoints.length) {
+          requestAnimationFrame(plotBatch);
+        } else {
+          updateStats(filteredPoints);
+          updateInsights(filteredPoints);
+          exportBtn.disabled = filteredPoints.length === 0;
+          buildClusterSummary();
+          writeHash();
+        }
+      }
+      plotBatch();
+
+      // Show empty state
+      if (filteredPoints.length === 0) {
+        totalEl.textContent = '0';
+        barsEl.innerHTML = '<p style="font-size:0.82rem;color:var(--text-light);">No water points match your filters. Try broadening your selection.</p>';
+      }
     }
+
+    // County-level cluster summary (shown when zoomed out)
+    function buildClusterSummary() {
+      clusterLayer.clearLayers();
+      if (filteredPoints.length === 0) return;
+      var clusters = {};
+      for (var i = 0; i < filteredPoints.length; i++) {
+        var pt = filteredPoints[i];
+        var key = pt.county || 'Unknown';
+        if (!clusters[key]) clusters[key] = { lat: 0, lng: 0, count: 0 };
+        clusters[key].lat += pt.lat;
+        clusters[key].lng += pt.lng;
+        clusters[key].count++;
+      }
+      for (var c in clusters) {
+        var cl = clusters[c];
+        cl.lat /= cl.count;
+        cl.lng /= cl.count;
+        var r = Math.max(15, Math.min(40, Math.sqrt(cl.count) * 2));
+        L.circleMarker([cl.lat, cl.lng], {
+          radius: r, fillColor: '#0A5EB5', color: '#fff', weight: 2, fillOpacity: 0.6
+        }).bindTooltip(c + ' (' + cl.count + ')', { permanent: true, direction: 'center', className: 'cluster-tooltip' }).addTo(clusterLayer);
+      }
+      updateZoomLayers();
+    }
+
+    function updateZoomLayers() {
+      var zoom = map.getZoom();
+      if (zoom < 9) {
+        map.removeLayer(markerLayer);
+        map.addLayer(clusterLayer);
+      } else {
+        map.removeLayer(clusterLayer);
+        map.addLayer(markerLayer);
+      }
+    }
+
+    map.on('zoomend', updateZoomLayers);
 
     // Bind filter events with debounce
     var filterTimer;
@@ -512,6 +1000,7 @@ import '../../styles/tool-ux.css';
                 source: sourceRaw, sourceClass: classifySource(sourceRaw),
                 statusClass: classifyStatus(statusRaw),
                 tech: tech, year: year, mgmt: mgmt,
+                pay: pick(rec, ['#pay', 'pay']),
               });
             }
 
@@ -524,52 +1013,11 @@ import '../../styles/tool-ux.css';
               countySelect.appendChild(opt);
             }
 
-            // Batch-plot markers using requestAnimationFrame to avoid UI freeze
+            // Apply hash state if any, then render
+            applyHash();
             progressEl.textContent = 'Plotting ' + allPoints.length + ' water points...';
-            var filtered = allPoints; // initially show all
-            var batchSize = 500;
-            var plotIdx = 0;
-
-            function plotBatch() {
-              var end = Math.min(plotIdx + batchSize, filtered.length);
-              for (var i = plotIdx; i < end; i++) {
-                var pt = filtered[i];
-                var marker = L.circleMarker([pt.lat, pt.lng], {
-                  radius: 5,
-                  fillColor: statusColor(pt.statusClass),
-                  color: '#fff',
-                  weight: 1,
-                  fillOpacity: 0.8,
-                });
-                // Lazy popup binding: only create popup on click
-                (function(point) {
-                  marker.on('click', function() {
-                    if (!this.getPopup()) {
-                      this.bindPopup(
-                        '<strong>' + point.name + '</strong>' +
-                        (point.county ? '<br/><em style="color:#6b7280">' + point.county + '</em>' : '') +
-                        (point.source ? '<br/>Source: ' + point.source : '') +
-                        (point.tech ? '<br/>Tech: ' + point.tech : '') +
-                        '<br/>Status: ' + point.statusClass +
-                        (point.year ? '<br/>Installed: ' + point.year : '') +
-                        (point.mgmt ? '<br/>Management: ' + point.mgmt : '') +
-                        '<br/><a href="https://wa.me/254758434076?text=Report%20issue%20with%20water%20point%20' + encodeURIComponent(point.name) + '%20in%20' + encodeURIComponent(point.county || 'Kenya') + '" target="_blank" rel="noopener noreferrer" style="color:#0A5EB5;font-size:0.8rem;margin-top:4px;display:inline-block;">Report issue via WhatsApp</a>'
-                      ).openPopup();
-                    }
-                  });
-                })(pt);
-                marker.addTo(markerLayer);
-              }
-              plotIdx = end;
-              if (plotIdx < filtered.length) {
-                progressEl.textContent = 'Plotting... ' + plotIdx + '/' + filtered.length;
-                requestAnimationFrame(plotBatch);
-              } else {
-                loadingEl.style.display = 'none';
-                updateStats(filtered);
-              }
-            }
-            plotBatch();
+            loadingEl.style.display = 'none';
+            applyFilters();
           }, 50);
         })
         .catch(function () {

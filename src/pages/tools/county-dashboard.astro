@@ -53,10 +53,19 @@ import '../../styles/tool-ux.css';
         </div>
       </div>
 
+      <!-- Insight cards -->
+      <div class="insight-cards" id="insight-cards" style="display:none;">
+        <div class="insight-card best" id="insight-best"></div>
+        <div class="insight-card risk" id="insight-risk"></div>
+        <div class="insight-card gap" id="insight-gap"></div>
+      </div>
+
       <!-- Search filter -->
       <div class="dash-search">
         <input type="text" id="county-search" placeholder="Search counties..." class="county-search-input" />
+        <button type="button" id="btn-compare" class="btn-compare" style="display:none;">Compare selected</button>
         <button type="button" id="btn-download-csv" class="btn-download">Download CSV</button>
+        <button type="button" id="btn-print-report" class="btn-download">Print Report</button>
       </div>
 
       <p class="dash-status" id="dash-status">Loading data...</p>
@@ -99,7 +108,16 @@ import '../../styles/tool-ux.css';
         <a id="detail-map-link" href="/majimap/" class="btn btn-outline-dark" style="margin-top:1rem;">View on MajiMap &rarr;</a>
       </div>
 
-      <p class="dash-note">Data from the <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">Water Point Data Exchange (WPDx)</a>. Covers water points reported by implementing partners, not all water infrastructure. <a href="/majimap/">See the full interactive map</a>.</p>
+      <!-- Comparison panel -->
+      <div class="compare-panel" id="compare-panel" style="display:none;">
+        <div class="detail-header">
+          <h3>County Comparison</h3>
+          <button class="detail-close" id="compare-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="compare-chart" id="compare-chart"></div>
+      </div>
+
+      <p class="dash-note">Data from the <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">Water Point Data Exchange (WPDx)</a>. Last updated April 2026. Some water points may have changed status since reporting. <a href="/majimap/">See the full interactive map</a>.</p>
 
       <div class="tool-footer">
         <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a> using data from <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">WPDx</a> and <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>.</p>

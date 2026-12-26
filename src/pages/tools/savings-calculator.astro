@@ -181,6 +181,75 @@ import Comments from '../../components/Comments.astro';
             <div class="savings-unit">KES / year</div>
             <div class="savings-litres" id="sc-total-save-litres">0 litres / year</div>
           </div>
+
+          <!-- Water tank visual meter -->
+          <div class="tank-section">
+            <h3>Your Daily Water Tank</h3>
+            <div class="tank-wrap">
+              <div class="tank">
+                <div class="tank-fill" id="sc-tank-fill" style="height:40%"></div>
+                <div class="tank-level" id="sc-tank-level">80L</div>
+              </div>
+              <div class="tank-labels">
+                <span>200L</span>
+                <span>100L</span>
+                <span>0L</span>
+              </div>
+            </div>
+            <p class="tank-note" id="sc-tank-note">Your daily usage as a share of a 200L tank</p>
+          </div>
+
+          <!-- Impact timeline -->
+          <div class="impact-section" id="sc-impact" style="display:none;">
+            <h3>Your Savings, Visualised</h3>
+            <div class="impact-cards">
+              <div class="impact-card">
+                <div class="impact-num" id="sc-bathtubs">0</div>
+                <div class="impact-label">bathtubs filled per year</div>
+              </div>
+              <div class="impact-card">
+                <div class="impact-num" id="sc-pools">0.0</div>
+                <div class="impact-label">swimming pools per year</div>
+              </div>
+              <div class="impact-card">
+                <div class="impact-num" id="sc-energy">0</div>
+                <div class="impact-label">kWh energy saved</div>
+              </div>
+              <div class="impact-card">
+                <div class="impact-num" id="sc-co2">0</div>
+                <div class="impact-label">kg CO2 avoided</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Before/After comparison -->
+          <div class="ba-section" id="sc-ba" style="display:none;">
+            <h3>Before vs After</h3>
+            <div class="ba-compare" id="sc-ba-bars"></div>
+          </div>
+
+          <!-- 30-Day Challenge -->
+          <div class="challenge-section">
+            <h3>30-Day Water Savings Challenge</h3>
+            <p class="challenge-intro">Adopt these 5 habits over 30 days. Check each one as you start.</p>
+            <div class="challenge-list" id="sc-challenge">
+              <label class="challenge-item"><input type="checkbox" data-habit="leak" /> Fix or report leaking taps this week</label>
+              <label class="challenge-item"><input type="checkbox" data-habit="bucket" /> Switch to bucket bathing for a week</label>
+              <label class="challenge-item"><input type="checkbox" data-habit="basin" /> Wash dishes in a basin, not under running tap</label>
+              <label class="challenge-item"><input type="checkbox" data-habit="rain" /> Set up a container to collect rainwater</label>
+              <label class="challenge-item"><input type="checkbox" data-habit="grey" /> Reuse laundry water for cleaning or garden</label>
+            </div>
+            <div class="challenge-progress">
+              <span id="sc-challenge-count">0</span> of 5 habits adopted
+              <div class="challenge-bar"><div class="challenge-fill" id="sc-challenge-fill" style="width:0%"></div></div>
+            </div>
+          </div>
+
+          <!-- Share & Print -->
+          <div class="share-print">
+            <button class="btn btn-outline-dark" id="sc-share" type="button">Share my savings plan</button>
+            <button class="btn btn-outline-dark" id="sc-print" type="button">Print my plan</button>
+          </div>
         </div>
       </div>
     </div>
@@ -267,6 +336,58 @@ import Comments from '../../components/Comments.astro';
   .tool-footer { text-align: center; padding: 2rem; margin-top: 3rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-light); }
   .tool-footer a { color: var(--blue); font-weight: 600; }
 
+  /* Water tank visual */
+  .tank-section { margin-top: 2rem; }
+  .tank-section h3 { font-family: var(--serif); font-size: 1.1rem; color: var(--blue-deep); margin-bottom: 1rem; }
+  .tank-wrap { display: flex; align-items: flex-end; gap: 0.5rem; height: 180px; }
+  .tank { width: 80px; height: 160px; border: 3px solid var(--blue-deep); border-radius: 0 0 10px 10px; border-top: none; position: relative; overflow: hidden; background: #f0f9ff; }
+  .tank::before { content: ''; position: absolute; top: -3px; left: -3px; right: -3px; height: 6px; background: var(--blue-deep); border-radius: 3px; }
+  .tank-fill { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, var(--blue), var(--sky)); transition: height 0.5s ease; }
+  .tank-level { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-family: var(--serif); font-size: 1rem; font-weight: 700; color: var(--white); z-index: 2; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+  .tank-labels { display: flex; flex-direction: column; justify-content: space-between; height: 160px; font-size: 0.68rem; color: var(--text-light); }
+  .tank-note { font-size: 0.78rem; color: var(--text-light); margin-top: 0.5rem; }
+
+  /* Impact cards */
+  .impact-section { margin-top: 2rem; }
+  .impact-section h3 { font-family: var(--serif); font-size: 1.1rem; color: var(--blue-deep); margin-bottom: 1rem; }
+  .impact-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+  .impact-card { text-align: center; padding: 1rem; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; }
+  .impact-num { font-family: var(--serif); font-size: 1.8rem; color: #16a34a; font-weight: 700; }
+  .impact-label { font-size: 0.72rem; color: var(--text-light); }
+
+  /* Before/After */
+  .ba-section { margin-top: 2rem; }
+  .ba-section h3 { font-family: var(--serif); font-size: 1.1rem; color: var(--blue-deep); margin-bottom: 1rem; }
+  .ba-compare { display: flex; flex-direction: column; gap: 0.6rem; }
+  .ba-row { font-size: 0.82rem; }
+  .ba-row-label { font-weight: 600; color: var(--blue-deep); margin-bottom: 0.3rem; }
+  .ba-bars { display: flex; gap: 0.3rem; align-items: center; }
+  .ba-bar { height: 18px; border-radius: 4px; display: flex; align-items: center; padding: 0 6px; font-size: 0.65rem; color: #fff; font-weight: 600; min-width: 20px; }
+  .ba-bar.current { background: #dc3545; }
+  .ba-bar.optimized { background: #16a34a; }
+  .ba-bar-label { font-size: 0.68rem; color: var(--text-light); margin-left: 0.3rem; }
+
+  /* Challenge */
+  .challenge-section { margin-top: 2rem; padding: 1.5rem; border-radius: 16px; background: #fffbeb; border: 1px solid #fde68a; }
+  .challenge-section h3 { font-family: var(--serif); font-size: 1.1rem; color: var(--blue-deep); margin-bottom: 0.5rem; }
+  .challenge-intro { font-size: 0.82rem; color: var(--text-light); margin-bottom: 1rem; }
+  .challenge-list { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .challenge-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--text); cursor: pointer; padding: 0.5rem; border-radius: 8px; transition: background 0.15s; }
+  .challenge-item:hover { background: rgba(0,0,0,0.03); }
+  .challenge-item input { width: 20px; height: 20px; accent-color: #16a34a; }
+  .challenge-progress { font-size: 0.82rem; color: var(--text-light); }
+  .challenge-bar { height: 8px; background: #e5e7eb; border-radius: 4px; margin-top: 0.4rem; overflow: hidden; }
+  .challenge-fill { height: 100%; background: #16a34a; border-radius: 4px; transition: width 0.3s; }
+
+  /* Share/Print */
+  .share-print { display: flex; gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap; }
+
+  @media print {
+    .site-header, .site-footer, .page-hero, .hero-wave, .cta-section, .tool-footer, .community-section, .share-print, .challenge-section { display: none !important; }
+    .calc-layout { grid-template-columns: 1fr !important; }
+    body { font-size: 10pt; }
+  }
+
   @media (max-width: 900px) {
     .calc-layout { grid-template-columns: 1fr; }
     .result-row { grid-template-columns: 1fr 1fr; }
@@ -340,6 +461,53 @@ import Comments from '../../components/Comments.astro';
     document.getElementById('sc-total-save-kes').textContent = 'KES ' + totalKES.toLocaleString();
     document.getElementById('sc-total-save-litres').textContent = totalLitres.toLocaleString() + ' litres / year';
 
+    // Water tank visual
+    var tankPct = Math.min(100, Math.max(5, (daily / 200) * 100));
+    document.getElementById('sc-tank-fill').style.height = tankPct + '%';
+    document.getElementById('sc-tank-level').textContent = daily + 'L';
+    var tankNote = daily <= 100 ? 'Efficient usage' : daily <= 200 ? 'Moderate usage' : 'High usage';
+    document.getElementById('sc-tank-note').textContent = tankNote + ' (' + Math.round(tankPct) + '% of a 200L tank)';
+
+    // Impact timeline
+    var impactEl = document.getElementById('sc-impact');
+    if (totalLitres > 0) {
+      impactEl.style.display = 'block';
+      document.getElementById('sc-bathtubs').textContent = Math.round(totalLitres / 300).toLocaleString();
+      document.getElementById('sc-pools').textContent = (totalLitres / 50000).toFixed(1);
+      var energySaved = Math.round(totalLitres * 0.5 / 1000);
+      var co2Saved = Math.round(energySaved * 0.4);
+      document.getElementById('sc-energy').textContent = energySaved.toLocaleString();
+      document.getElementById('sc-co2').textContent = co2Saved.toLocaleString();
+    }
+
+    // Before/After comparison
+    var baEl = document.getElementById('sc-ba');
+    var baBars = document.getElementById('sc-ba-bars');
+    baEl.style.display = 'block';
+    var activities = [
+      { name: 'Bathing', current: (habits.bath.el.checked ? habits.bath.on : habits.bath.off) * family, optimized: habits.bath.off * family },
+      { name: 'Dishes', current: habits.dish.el.checked ? habits.dish.on : habits.dish.off, optimized: habits.dish.off },
+      { name: 'Laundry', current: habits.laundry.el.checked ? habits.laundry.on : habits.laundry.off, optimized: habits.laundry.off },
+      { name: 'Toilet', current: (habits.toilet.el.checked ? habits.toilet.on : habits.toilet.off) * 5 * family, optimized: habits.toilet.off * 5 * family },
+      { name: 'Garden', current: habits.garden.el.checked ? habits.garden.on : habits.garden.off, optimized: 0 },
+    ];
+    var maxBA = Math.max.apply(null, activities.map(function(a) { return Math.max(a.current, a.optimized); })) || 1;
+    baBars.innerHTML = activities.map(function(a) {
+      var cPct = Math.round(a.current / maxBA * 100);
+      var oPct = Math.round(a.optimized / maxBA * 100);
+      return '<div class="ba-row">' +
+        '<div class="ba-row-label">' + a.name + '</div>' +
+        '<div class="ba-bars">' +
+          '<div class="ba-bar current" style="width:' + Math.max(cPct, 5) + '%">' + a.current + 'L</div>' +
+          '<span class="ba-bar-label">now</span>' +
+        '</div>' +
+        '<div class="ba-bars">' +
+          '<div class="ba-bar optimized" style="width:' + Math.max(oPct, 5) + '%">' + a.optimized + 'L</div>' +
+          '<span class="ba-bar-label">optimized</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
     // Update habit descriptions
     Object.keys(habits).forEach(function(k) {
       var h = habits[k];
@@ -351,5 +519,46 @@ import Comments from '../../components/Comments.astro';
   priceSlider.addEventListener('input', calc);
   Object.keys(habits).forEach(function(k) { habits[k].el.addEventListener('change', calc); });
   calc();
+
+  // 30-Day Challenge (localStorage)
+  var CHAL_KEY = 'mimaji-challenge';
+  function loadChallenge() {
+    try { return JSON.parse(localStorage.getItem(CHAL_KEY) || '{}'); } catch(e) { return {}; }
+  }
+  function saveChallenge(data) {
+    try { localStorage.setItem(CHAL_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+  var chalData = loadChallenge();
+  document.querySelectorAll('#sc-challenge input').forEach(function(cb) {
+    var habit = cb.dataset.habit;
+    if (chalData[habit]) cb.checked = true;
+    cb.addEventListener('change', function() {
+      chalData[habit] = cb.checked;
+      saveChallenge(chalData);
+      updateChallengeProgress();
+    });
+  });
+  function updateChallengeProgress() {
+    var count = Object.values(chalData).filter(Boolean).length;
+    document.getElementById('sc-challenge-count').textContent = count;
+    document.getElementById('sc-challenge-fill').style.width = (count / 5 * 100) + '%';
+  }
+  updateChallengeProgress();
+
+  // Share
+  document.getElementById('sc-share').addEventListener('click', function() {
+    var daily = document.getElementById('sc-daily').textContent;
+    var cost = document.getElementById('sc-cost').textContent;
+    var savings = document.getElementById('sc-total-save-kes').textContent;
+    var text = 'My household uses ' + daily + 'L of water daily, costing ' + cost + '/month. I could save ' + savings + '/year with simple changes. Check yours: https://mimaji.org/tools/savings-calculator/';
+    if (navigator.share) {
+      navigator.share({ title: 'My Water Savings Plan', text: text, url: 'https://mimaji.org/tools/savings-calculator/' });
+    } else {
+      navigator.clipboard.writeText(text).then(function() { alert('Copied to clipboard!'); });
+    }
+  });
+
+  // Print
+  document.getElementById('sc-print').addEventListener('click', function() { window.print(); });
 })();
 </script>
