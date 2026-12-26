@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
 ---
 
 <BaseLayout
@@ -160,6 +161,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KES"},
     "creator": {"@id": "https://mimaji.org/#organization"}
   })} />
+
+  <section>
+    <div class="section-inner">
+      <Comments pageId="price-calculator" />
+    </div>
+  </section>
 </BaseLayout>
 
 <style>

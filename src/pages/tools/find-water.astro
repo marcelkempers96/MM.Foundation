@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
 ---
 
 <BaseLayout
@@ -139,6 +140,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <p>Want the data behind this tool? <a href="/contact/">Contact us</a> or <a href="/data/">explore our data pages</a>.</p>
       </div>
 
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <Comments pageId="find-water" />
     </div>
   </section>
 </BaseLayout>

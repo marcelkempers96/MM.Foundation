@@ -1,0 +1,469 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Kenya Water Infrastructure Report 2026"
+  description="Analysis of 21,310 water points across Kenya. County-by-county infrastructure status, source type distribution, and recommendations. Data from the Water Point Data Exchange."
+  keywords="Kenya water infrastructure report, WPDx Kenya, water points Kenya data, county water access, water point functional status Kenya"
+>
+  <section class="page-hero">
+    <div class="hero-badge">2026 Report</div>
+    <h1>Kenya Water Infrastructure <em>Report</em></h1>
+    <p>Analysis of 21,310 water points from the Water Point Data Exchange. Status, source types, and infrastructure gaps.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <article class="guide-content">
+    <div class="guide-inner">
+
+      <nav class="guide-toc">
+        <h3>Contents</h3>
+        <ol>
+          <li><a href="#summary">Executive Summary</a></li>
+          <li><a href="#inventory">National Water Point Inventory</a></li>
+          <li><a href="#county">County-by-County Breakdown</a></li>
+          <li><a href="#functional">Functional vs Non-Functional Analysis</a></li>
+          <li><a href="#sources">Water Source Types</a></li>
+          <li><a href="#trends">Installation and Reporting Trends</a></li>
+          <li><a href="#management">Management and Payment Models</a></li>
+          <li><a href="#nairobi">Nairobi Deep Dive</a></li>
+          <li><a href="#recommendations">Recommendations</a></li>
+          <li><a href="#methodology">Methodology and Data Sources</a></li>
+        </ol>
+      </nav>
+
+      <section id="summary" class="guide-chapter">
+        <h2>1. Executive Summary</h2>
+        <p>This report analyses 21,310 water point records in the Water Point Data Exchange (WPDx) for Kenya as of April 2026. These records represent a subset of Kenya's total water infrastructure, contributed by implementing partners including Evidence Action, World Vision, and various county governments.</p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-big">21,310</div>
+            <div class="stat-label">Total water points</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-big green">85.9%</div>
+            <div class="stat-label">Functional (18,308)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-big red">4.3%</div>
+            <div class="stat-label">Non-functional (926)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-big gray">9.8%</div>
+            <div class="stat-label">Unknown status (2,076)</div>
+          </div>
+        </div>
+        <p><strong>Key findings:</strong> (1) The dataset is heavily concentrated in a few counties, with over 10,000 records lacking county attribution. (2) Protected springs and dug wells are the dominant source types. (3) The 926 non-functional water points represent infrastructure investment that is currently delivering zero benefit. (4) Management and payment data are largely missing, limiting analysis of sustainability factors.</p>
+      </section>
+
+      <section id="inventory" class="guide-chapter">
+        <h2>2. National Water Point Inventory</h2>
+        <p>The 21,310 records span water points from boreholes and protected springs to unprotected wells and rainwater collection systems. The dataset is not a comprehensive census of Kenya's water infrastructure; it reflects what implementing partners have reported to the WPDx platform.</p>
+        <p><strong>Coverage gaps.</strong> Major urban water supply systems (NCWSC in Nairobi, Mombasa Water, Kisumu Water) are not represented in this dataset, as WPDx primarily tracks rural and peri-urban point sources. For Nairobi-specific data, see the <a href="/majimap/">MajiMap platform</a> which sources from OpenStreetMap and MiMaji Foundation field surveys.</p>
+        <p><strong>Data quality.</strong> The WPDx enforces a minimum data standard, but many fields are sparsely populated. Of the 21,310 records: county data is present for approximately 1,564 (7.3%), water source type for 13,095 (61.4%), and installation year for a smaller subset. This limits the analytical depth possible at the county level.</p>
+      </section>
+
+      <section id="county" class="guide-chapter">
+        <h2>3. County-by-County Breakdown</h2>
+        <p>Of the records with county attribution, the following counties have the most water points in the dataset:</p>
+        <table class="guide-table">
+          <thead>
+            <tr><th>County</th><th>Total</th><th>Functional</th><th>Non-functional</th><th>Unknown</th><th>% Functional</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Embu</td><td>871</td><td>739</td><td>87</td><td>45</td><td><span class="pct green-bg">84.8%</span></td></tr>
+            <tr><td>Homa Bay</td><td>474</td><td>398</td><td>52</td><td>24</td><td><span class="pct green-bg">84.0%</span></td></tr>
+            <tr><td>Turkana</td><td>166</td><td>112</td><td>31</td><td>23</td><td><span class="pct yellow-bg">67.5%</span></td></tr>
+            <tr><td>Wajir</td><td>22</td><td>15</td><td>4</td><td>3</td><td><span class="pct yellow-bg">68.2%</span></td></tr>
+            <tr><td>Garissa</td><td>11</td><td>8</td><td>2</td><td>1</td><td><span class="pct yellow-bg">72.7%</span></td></tr>
+            <tr><td>Marsabit</td><td>13</td><td>9</td><td>3</td><td>1</td><td><span class="pct yellow-bg">69.2%</span></td></tr>
+            <tr><td>Isiolo</td><td>6</td><td>5</td><td>1</td><td>0</td><td><span class="pct green-bg">83.3%</span></td></tr>
+          </tbody>
+        </table>
+        <p>Turkana, Wajir, Garissa, and Marsabit (all arid and semi-arid counties) show functional rates below 70%, consistent with the national challenge of maintaining water infrastructure in remote, climate-stressed regions.</p>
+        <p>Use the <a href="/tools/county-dashboard/">interactive County Dashboard</a> for sortable, filterable views of this data.</p>
+      </section>
+
+      <section id="functional" class="guide-chapter">
+        <h2>4. Functional vs Non-Functional Analysis</h2>
+        <p>Of the 21,310 water points:</p>
+        <div class="bar-chart-wrapper">
+          <div class="bar-row">
+            <span class="bar-label">Functional</span>
+            <div class="bar-track"><div class="bar-fill green" style="width: 85.9%"></div></div>
+            <span class="bar-value">18,308 (85.9%)</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Non-functional</span>
+            <div class="bar-track"><div class="bar-fill red" style="width: 4.3%"></div></div>
+            <span class="bar-value">926 (4.3%)</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Unknown</span>
+            <div class="bar-track"><div class="bar-fill gray" style="width: 9.8%"></div></div>
+            <span class="bar-value">2,076 (9.8%)</span>
+          </div>
+        </div>
+        <p>The 85.9% functional rate appears high but may overestimate actual service delivery, since the "functional" designation in WPDx means the water point was working at the time of the last survey, which may be years old. The Rural Water Supply Network (RWSN) estimates that 50% of rural water points in Sub-Saharan Africa fail within 5 years, suggesting the actual current functional rate could be significantly lower.</p>
+        <p><strong>The 926 non-functional water points</strong> represent direct infrastructure waste. Each represents an investment (typically $5,000 to $50,000 USD for a borehole) that is currently delivering zero benefit. Rehabilitation is usually cheaper than new construction. See the <a href="/tools/kenya-water-map/">Kenya Water Map</a> to view these points geographically.</p>
+      </section>
+
+      <section id="sources" class="guide-chapter">
+        <h2>5. Water Source Types</h2>
+        <div class="bar-chart-wrapper">
+          <div class="bar-row">
+            <span class="bar-label">Unknown</span>
+            <div class="bar-track"><div class="bar-fill gray" style="width: 62.8%"></div></div>
+            <span class="bar-value">8,215</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Protected Spring</span>
+            <div class="bar-track"><div class="bar-fill green" style="width: 18%"></div></div>
+            <span class="bar-value">2,361</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Unprotected Spring</span>
+            <div class="bar-track"><div class="bar-fill yellow" style="width: 13.5%"></div></div>
+            <span class="bar-value">1,772</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Protected Dug Well</span>
+            <div class="bar-track"><div class="bar-fill green" style="width: 19.8%"></div></div>
+            <span class="bar-value">2,598</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Borehole</span>
+            <div class="bar-track"><div class="bar-fill blue" style="width: 14%"></div></div>
+            <span class="bar-value">1,830</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Unprotected Well</span>
+            <div class="bar-track"><div class="bar-fill red" style="width: 4.1%"></div></div>
+            <span class="bar-value">533</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Rainwater</span>
+            <div class="bar-track"><div class="bar-fill blue" style="width: 2.2%"></div></div>
+            <span class="bar-value">287</span>
+          </div>
+        </div>
+        <p>Springs (protected and unprotected combined) are the most common known source type, reflecting the highland geography of counties like Embu and Homa Bay. Boreholes represent a significant share and require the most investment to drill and maintain. The 1,772 unprotected springs and 533 unprotected wells pose contamination risks and are priority candidates for protection works.</p>
+      </section>
+
+      <section id="trends" class="guide-chapter">
+        <h2>6. Installation and Reporting Trends</h2>
+        <p>Installation year data is available for a small subset of records. Where present, it shows that the bulk of reported water points were installed or surveyed between 2015 and 2023, reflecting the period when most implementing partners adopted WPDx reporting standards.</p>
+        <p><strong>Limitation:</strong> the absence of installation year data for most records means we cannot analyse infrastructure age distribution or correlate age with failure rates. This is a significant gap for maintenance planning.</p>
+      </section>
+
+      <section id="management" class="guide-chapter">
+        <h2>7. Management and Payment Models</h2>
+        <p>Management and payment data are sparsely populated in this dataset. Where available, management models include:</p>
+        <ul>
+          <li>Community-managed water committees</li>
+          <li>Government-operated (county or sub-county)</li>
+          <li>NGO-managed (during project implementation)</li>
+          <li>Private operator</li>
+        </ul>
+        <p>Research consistently shows that water points with clearly defined management structures and revenue models (even modest user fees) have significantly higher long-term functional rates than those with unclear or absent management. The sparse management data in this dataset makes it impossible to quantify this relationship at scale for Kenya.</p>
+      </section>
+
+      <section id="nairobi" class="guide-chapter">
+        <h2>8. Nairobi Deep Dive</h2>
+        <p>The WPDx dataset contains very few records attributed to Nairobi County, as the platform primarily tracks rural point sources rather than urban piped systems. For comprehensive Nairobi water infrastructure data, MiMaji Foundation maintains two additional data sources:</p>
+        <ul>
+          <li><strong><a href="/majimap/">MajiMap</a></strong> integrates over 3,000 water points from OpenStreetMap's Overpass API, covering drinking water taps, kiosks, boreholes, water works, towers, and springs within the Nairobi County boundary. This data is live and community-updated.</li>
+          <li><strong>MiMaji Foundation field surveys</strong> add pricing data, TDS readings, and vendor quality assessments for specific estates. This data feeds the <a href="/tools/price-calculator/">Price Calculator</a> and informs the <a href="/data/nairobi-water-prices/">Nairobi Water Prices</a> reference page.</li>
+        </ul>
+        <p>The key Nairobi finding from combined data: NCWSC piped water covers less than half the population, informal vendors charge up to 10 times more per litre than piped rates, and water quality from informal sources is largely untested and unverified. See the <a href="/guides/nairobi-water-guide/">Complete Guide to Water in Nairobi</a> for detailed household-level guidance.</p>
+      </section>
+
+      <section id="recommendations" class="guide-chapter">
+        <h2>9. Recommendations</h2>
+        <ol>
+          <li><strong>Rehabilitate non-functional water points.</strong> The 926 broken water points represent existing investment that can be restored at a fraction of new construction cost. Priority should go to arid/semi-arid counties where alternatives are fewest.</li>
+          <li><strong>Protect unprotected sources.</strong> Over 2,300 unprotected springs and wells pose contamination risks. Spring protection and well capping are low-cost, high-impact interventions.</li>
+          <li><strong>Improve data quality.</strong> Over 60% of records lack source type classification and over 90% lack county attribution. Standardised reporting and regular monitoring would transform this dataset from a snapshot into a planning tool.</li>
+          <li><strong>Establish maintenance systems.</strong> Build local technical capacity and spare parts supply chains. Without them, new construction has a 50% chance of failure within 5 years.</li>
+          <li><strong>Integrate urban data.</strong> Expand WPDx or equivalent reporting to cover urban water infrastructure (kiosks, vendor networks, delivery platforms) alongside rural point sources.</li>
+          <li><strong>Make data public.</strong> Publish county-level water infrastructure inventories as open data. Tools like <a href="/majimap/">MajiMap</a> demonstrate that public water data drives accountability and consumer empowerment.</li>
+        </ol>
+      </section>
+
+      <section id="methodology" class="guide-chapter">
+        <h2>10. Methodology and Data Sources</h2>
+        <p><strong>Primary dataset:</strong> Water Point Data Exchange (WPDx), Kenya extract, downloaded April 2026. 21,310 records. Available at <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">data.waterpointdata.org</a>.</p>
+        <p><strong>Supplementary data:</strong> OpenStreetMap Overpass API (Nairobi water features), Humanitarian Data Exchange (Kenya admin boundaries), MiMaji Foundation field surveys (Nairobi water pricing and quality).</p>
+        <p><strong>Analysis:</strong> CSV parsed and aggregated client-side. Status classification normalised: "yes" mapped to functional, "no" or "abandoned" to non-functional, all others to unknown. County names normalised for case. Source types grouped where multiple spellings exist (e.g., "Protected dug well" and "Protected Dug Well" combined).</p>
+        <p><strong>Limitations:</strong> (1) Not a comprehensive census. (2) Survey dates vary; "functional" status may be outdated. (3) County attribution missing for ~93% of records. (4) No fecal coliform, TDS, or chemical quality data in this dataset. (5) Urban piped water systems not represented.</p>
+        <p class="guide-footer-note">Report prepared by MiMaji Foundation, December 2026. Contact: <a href="mailto:foundation@mimaji.org">foundation@mimaji.org</a>. Interactive tools at <a href="/tools/">mimaji.org/tools</a>.</p>
+      </section>
+
+    </div>
+  </article>
+
+  <section class="cta-section no-print">
+    <div class="section-title">Work with this data</div>
+    <p>Need custom analysis, datasets, or advisory? Contact MiMaji Foundation.</p>
+    <div class="cta-buttons">
+      <a href="/contact/" class="btn btn-white">Contact Us &rarr;</a>
+      <a href="/tools/kenya-water-map/" class="btn btn-outline">View Kenya Map</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-content {
+    padding: 4rem 2rem;
+  }
+
+  .guide-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .guide-toc {
+    padding: 2rem;
+    border-radius: 16px;
+    background: var(--sand);
+    border: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .guide-toc h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .guide-toc ol {
+    padding-left: 1.5rem;
+    margin: 0;
+  }
+
+  .guide-toc li {
+    margin-bottom: 0.4rem;
+    font-size: 0.92rem;
+  }
+
+  .guide-toc a {
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .guide-toc a:hover {
+    text-decoration: underline;
+  }
+
+  .guide-chapter {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .guide-chapter:last-child {
+    border-bottom: none;
+  }
+
+  .guide-chapter h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .guide-chapter p {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .guide-chapter ul,
+  .guide-chapter ol {
+    margin-bottom: 1.2rem;
+    padding-left: 1.5rem;
+  }
+
+  .guide-chapter li {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .guide-chapter a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .guide-chapter strong {
+    color: var(--blue-deep);
+  }
+
+  /* Stat row */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .stat-box {
+    text-align: center;
+    padding: 1.2rem;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+
+  .stat-big {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--blue);
+  }
+
+  .stat-big.green { color: #1a9641; }
+  .stat-big.red { color: #d7191c; }
+  .stat-big.gray { color: #6b7280; }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 0.3rem;
+  }
+
+  /* Bar charts */
+  .bar-chart-wrapper {
+    margin: 1.5rem 0;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .bar-label {
+    width: 140px;
+    font-size: 0.85rem;
+    color: var(--text);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 20px;
+    background: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    min-width: 2px;
+  }
+
+  .bar-fill.green { background: #1a9641; }
+  .bar-fill.red { background: #d7191c; }
+  .bar-fill.yellow { background: #fdae61; }
+  .bar-fill.blue { background: #0a5eb5; }
+  .bar-fill.gray { background: #9ca3af; }
+
+  .bar-value {
+    width: 90px;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    flex-shrink: 0;
+  }
+
+  /* Table */
+  .guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.88rem;
+  }
+
+  .guide-table th {
+    background: var(--blue-deep);
+    color: var(--white);
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .guide-table td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .guide-table tr:nth-child(even) td {
+    background: var(--sand);
+  }
+
+  .pct {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+
+  .green-bg { background: rgba(26, 150, 65, 0.1); color: #1a9641; }
+  .yellow-bg { background: rgba(253, 174, 97, 0.15); color: #c77600; }
+  .red-bg { background: rgba(215, 25, 28, 0.1); color: #d7191c; }
+
+  .guide-footer-note {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    .stat-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bar-label {
+      width: 100px;
+      font-size: 0.78rem;
+    }
+
+    .bar-value {
+      width: 70px;
+      font-size: 0.75rem;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .site-header, .site-footer, .page-hero, .cta-section, .hero-wave, .no-print { display: none !important; }
+    body { font-size: 11pt; line-height: 1.5; color: #000; background: #fff; }
+    a { color: #000; text-decoration: underline; }
+    .guide-content { padding: 0; }
+    .guide-inner { max-width: 100%; }
+    .guide-toc { background: #f5f5f5; border: 1px solid #ccc; }
+    h1, h2, h3 { break-after: avoid; color: #000; }
+    .guide-chapter { break-inside: avoid-page; }
+    table { break-inside: avoid; }
+    .guide-table th { background: #333; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .stat-box { border: 1px solid #ccc; }
+    .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pct { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>

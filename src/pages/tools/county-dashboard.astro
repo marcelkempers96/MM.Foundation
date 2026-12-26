@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
 ---
 
 <BaseLayout
@@ -92,10 +93,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
     </div>
   </section>
-</BaseLayout>
 
-<style>
-  .summary-bar {
+  <section>
+    <div class="section-inner">
+      <Comments pageId="county-dashboard" />
+    </div>
+  </section>
+</BaseLayout>
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;

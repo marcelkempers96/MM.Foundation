@@ -1,0 +1,346 @@
+---
+interface Props {
+  pageId: string;
+}
+const { pageId } = Astro.props;
+---
+
+<div class="community-section" data-page-id={pageId}>
+  <div class="community-header">
+    <h3>Community Discussion</h3>
+    <p>Share your water experience, report an issue, or ask a question. Your voice helps build a better water future for everyone.</p>
+  </div>
+
+  <div class="comment-form">
+    <input type="text" class="comment-name" placeholder="Your name" />
+    <input type="text" class="comment-location" placeholder="Your area/estate (optional)" />
+    <textarea class="comment-text" placeholder="Share your experience, report a water issue, or ask a question..." rows="3"></textarea>
+    <div class="comment-actions">
+      <select class="comment-type">
+        <option value="comment">General comment</option>
+        <option value="report">Report water issue</option>
+        <option value="question">Ask a question</option>
+        <option value="tip">Share a tip</option>
+      </select>
+      <button class="comment-submit">Post</button>
+    </div>
+  </div>
+
+  <div class="comments-list"></div>
+
+  <div class="community-stats">
+    <span class="stat-item"><strong class="comment-count">0</strong> posts</span>
+    <span class="stat-item"><strong class="contributor-count">0</strong> contributors</span>
+  </div>
+</div>
+
+<style>
+  .community-section {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 2px solid var(--border);
+  }
+
+  .community-header h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .community-header p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    max-width: 600px;
+  }
+
+  .comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+  }
+
+  .comment-form input,
+  .comment-form textarea,
+  .comment-form select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--white);
+  }
+
+  .comment-form input:focus,
+  .comment-form textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  .comment-actions {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+  }
+
+  .comment-actions select {
+    flex: 1;
+  }
+
+  .comment-submit {
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--blue);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+
+  .comment-submit:hover {
+    background: var(--blue-deep);
+  }
+
+  .comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .community-stats {
+    margin-top: 2rem;
+    display: flex;
+    gap: 2rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  .community-stats strong {
+    color: var(--blue);
+    font-family: var(--serif);
+    font-size: 1.1rem;
+  }
+
+  :global(.comment-card) {
+    padding: 1.2rem;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+  }
+
+  :global(.comment-card .comment-meta) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+
+  :global(.comment-card .comment-author) {
+    font-weight: 600;
+    color: var(--blue-deep);
+  }
+
+  :global(.comment-card .comment-badge) {
+    padding: 0.15rem 0.5rem;
+    border-radius: 50px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  :global(.comment-badge[data-type="report"]) {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+  }
+
+  :global(.comment-badge[data-type="question"]) {
+    background: rgba(10, 94, 181, 0.1);
+    color: var(--blue);
+  }
+
+  :global(.comment-badge[data-type="tip"]) {
+    background: rgba(26, 158, 143, 0.1);
+    color: var(--teal);
+  }
+
+  :global(.comment-badge[data-type="comment"]) {
+    background: rgba(100, 116, 139, 0.1);
+    color: #64748b;
+  }
+
+  :global(.comment-card .comment-body) {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  :global(.comment-card .comment-location-tag) {
+    font-size: 0.75rem;
+    color: var(--teal);
+    margin-top: 0.4rem;
+  }
+
+  :global(.comment-card .comment-likes) {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0.3rem 0.6rem;
+    border-radius: 50px;
+    transition: background 0.2s;
+  }
+
+  :global(.comment-card .comment-likes:hover) {
+    background: rgba(10, 94, 181, 0.08);
+    color: var(--blue);
+  }
+
+  @media (max-width: 600px) {
+    .comment-actions {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script is:inline>
+(function() {
+  document.querySelectorAll('.community-section').forEach(function(section) {
+    var pageId = section.dataset.pageId;
+    var STORAGE_KEY = 'mimaji-comments-' + pageId;
+
+    var nameInput = section.querySelector('.comment-name');
+    var locationInput = section.querySelector('.comment-location');
+    var textInput = section.querySelector('.comment-text');
+    var typeSelect = section.querySelector('.comment-type');
+    var submitBtn = section.querySelector('.comment-submit');
+    var listEl = section.querySelector('.comments-list');
+    var countEl = section.querySelector('.comment-count');
+    var contribEl = section.querySelector('.contributor-count');
+
+    function getComments() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+    }
+
+    function saveComments(comments) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(comments)); } catch(e) {}
+    }
+
+    function renderComments() {
+      var comments = getComments();
+      listEl.innerHTML = '';
+      comments.sort(function(a, b) { return b.time - a.time; });
+      comments.forEach(function(c, i) {
+        var date = new Date(c.time);
+        var timeStr = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        var typeLabels = { report: 'Issue Report', question: 'Question', tip: 'Tip', comment: 'Comment' };
+
+        var card = document.createElement('div');
+        card.className = 'comment-card';
+        card.innerHTML =
+          '<div class="comment-meta">' +
+            '<span class="comment-author">' + escHtml(c.name) + '</span>' +
+            '<span class="comment-badge" data-type="' + c.type + '">' + (typeLabels[c.type] || 'Comment') + '</span>' +
+            '<span>' + timeStr + '</span>' +
+          '</div>' +
+          '<div class="comment-body">' + escHtml(c.text) + '</div>' +
+          (c.location ? '<div class="comment-location-tag">&#x1F4CD; ' + escHtml(c.location) + '</div>' : '') +
+          '<button class="comment-likes" data-idx="' + i + '">&#x1F44D; ' + (c.likes || 0) + '</button>';
+        listEl.appendChild(card);
+      });
+
+      countEl.textContent = String(comments.length);
+      var names = {};
+      comments.forEach(function(c) { names[c.name.toLowerCase()] = true; });
+      contribEl.textContent = String(Object.keys(names).length);
+    }
+
+    function escHtml(s) {
+      var d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    submitBtn.addEventListener('click', function() {
+      var name = nameInput.value.trim();
+      var text = textInput.value.trim();
+      if (!name || !text) return;
+
+      var comments = getComments();
+      comments.push({
+        name: name,
+        location: locationInput.value.trim(),
+        text: text,
+        type: typeSelect.value,
+        time: Date.now(),
+        likes: 0
+      });
+      saveComments(comments);
+      textInput.value = '';
+      renderComments();
+
+      try { localStorage.setItem('mimaji-comment-name', name); } catch(e) {}
+      try { localStorage.setItem('mimaji-comment-location', locationInput.value.trim()); } catch(e) {}
+    });
+
+    listEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.comment-likes');
+      if (!btn) return;
+      var idx = parseInt(btn.dataset.idx);
+      var comments = getComments();
+      if (comments[idx]) {
+        comments[idx].likes = (comments[idx].likes || 0) + 1;
+        saveComments(comments);
+        renderComments();
+      }
+    });
+
+    try {
+      var savedName = localStorage.getItem('mimaji-comment-name');
+      var savedLoc = localStorage.getItem('mimaji-comment-location');
+      if (savedName) nameInput.value = savedName;
+      if (savedLoc) locationInput.value = savedLoc;
+    } catch(e) {}
+
+    if (getComments().length === 0) {
+      var seeds = {
+        'find-water': [
+          { name: 'Mary W.', location: 'Umoja', text: 'This is so useful! I found a borehole 300m from my house that I never knew about. The water is clean and cheaper than my usual vendor.', type: 'tip', time: Date.now() - 86400000 * 5, likes: 3 },
+          { name: 'James K.', location: 'Eastleigh', text: 'Can you add more water points in Eastleigh Section 3? There are several vendors not on the map yet.', type: 'question', time: Date.now() - 86400000 * 3, likes: 1 },
+        ],
+        'price-calculator': [
+          { name: 'Sarah M.', location: 'Kibera', text: 'I had no idea I was paying 8x more than Karen for the same water. This tool opened my eyes.', type: 'comment', time: Date.now() - 86400000 * 7, likes: 5 },
+          { name: 'Peter O.', location: 'Dandora', text: 'The monthly cost calculation is scary. We spend almost KES 4,000 on water for a family of 5.', type: 'report', time: Date.now() - 86400000 * 2, likes: 2 },
+        ],
+        'county-dashboard': [
+          { name: 'David N.', location: 'Embu', text: 'Good to see Embu data here. Many boreholes in my area are broken and nobody fixes them. The 50% failure stat is real.', type: 'report', time: Date.now() - 86400000 * 4, likes: 4 },
+        ],
+        'kenya-water-map': [
+          { name: 'Anne W.', location: 'Homa Bay', text: 'Great tool! I can see all the water points in my county. Some of the "functional" ones are actually broken though. How can we update the data?', type: 'question', time: Date.now() - 86400000 * 6, likes: 3 },
+          { name: 'MiMaji Foundation', location: 'Nairobi', text: 'You can report data corrections via our WhatsApp (+254 758 434 076) or contact page. We verify and update regularly.', type: 'tip', time: Date.now() - 86400000 * 5, likes: 1 },
+        ],
+      };
+
+      if (seeds[pageId]) {
+        saveComments(seeds[pageId]);
+      }
+    }
+
+    renderComments();
+  });
+})();
+</script>
