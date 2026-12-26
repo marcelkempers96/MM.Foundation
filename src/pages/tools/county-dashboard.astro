@@ -1,0 +1,529 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Kenya County Water Dashboard"
+  description="Interactive dashboard showing water point status, source types, and infrastructure coverage across Kenya counties. Data from the Water Point Data Exchange."
+  keywords="Kenya water dashboard, county water access, water points Kenya, WPDx Kenya, water infrastructure data"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Tool</div>
+    <h1>County Water <em>Dashboard</em></h1>
+    <p>Water point status and source data for every county in the WPDx Kenya dataset.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <!-- Summary bar -->
+      <div class="summary-bar" id="summary-bar">
+        <div class="summary-card">
+          <span class="summary-value" id="s-total">...</span>
+          <span class="summary-label">Total water points</span>
+        </div>
+        <div class="summary-card functional">
+          <span class="summary-value" id="s-functional">...</span>
+          <span class="summary-label">Functional</span>
+        </div>
+        <div class="summary-card broken">
+          <span class="summary-value" id="s-broken">...</span>
+          <span class="summary-label">Non-functional</span>
+        </div>
+        <div class="summary-card unknown">
+          <span class="summary-value" id="s-unknown">...</span>
+          <span class="summary-label">Unknown status</span>
+        </div>
+      </div>
+
+      <p class="dash-status" id="dash-status">Loading data...</p>
+
+      <!-- County table -->
+      <div class="table-wrap">
+        <table class="county-table" id="county-table">
+          <thead>
+            <tr>
+              <th data-sort="name">County</th>
+              <th data-sort="total">Water Points</th>
+              <th data-sort="func_pct">Functional %</th>
+              <th data-sort="broken_pct">Non-functional %</th>
+              <th data-sort="unknown_pct">Unknown %</th>
+              <th>Top Source</th>
+            </tr>
+          </thead>
+          <tbody id="county-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Detail panel (hidden until a row is clicked) -->
+      <div class="detail-panel" id="detail-panel" style="display:none;">
+        <div class="detail-header">
+          <h3 id="detail-name"></h3>
+          <button class="detail-close" id="detail-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="detail-stats" id="detail-stats"></div>
+        <div class="detail-section">
+          <h4>Water source breakdown</h4>
+          <div class="bar-chart" id="detail-sources"></div>
+        </div>
+        <div class="detail-section" id="detail-subcounties-wrap" style="display:none;">
+          <h4>Sub-counties</h4>
+          <div class="chip-list" id="detail-subcounties"></div>
+        </div>
+        <a id="detail-map-link" href="/majimap/" class="btn btn-outline-dark" style="margin-top:1rem;">View on MajiMap &rarr;</a>
+      </div>
+
+      <p class="dash-note">Data from the <a href="https://data.waterpointdata.org" target="_blank" rel="noopener noreferrer">Water Point Data Exchange (WPDx)</a>. Covers water points reported by implementing partners, not all water infrastructure. <a href="/majimap/">See the full interactive map</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .summary-card {
+    padding: 1.2rem 1rem;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .summary-card.functional { border-left: 4px solid #1a9641; }
+  .summary-card.broken { border-left: 4px solid #d7191c; }
+  .summary-card.unknown { border-left: 4px solid #6b7280; }
+
+  .summary-value {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--blue-deep);
+  }
+
+  .summary-label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .dash-status {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .county-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .county-table th {
+    background: var(--blue-deep);
+    color: var(--white);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .county-table th:hover { background: var(--blue); }
+
+  .county-table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .county-table tbody tr { cursor: pointer; transition: background 0.15s; }
+  .county-table tbody tr:hover { background: var(--blue-light); }
+  .county-table tbody tr.active { background: #dbeafe; }
+
+  .pct-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .pct-bar-bg {
+    width: 60px;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .pct-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .pct-green .pct-bar-fill { background: #1a9641; }
+  .pct-yellow .pct-bar-fill { background: #fdae61; }
+  .pct-red .pct-bar-fill { background: #d7191c; }
+  .pct-gray .pct-bar-fill { background: #6b7280; }
+
+  /* Detail panel */
+  .detail-panel {
+    margin-top: 2rem;
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--sand);
+  }
+
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-header h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--blue-deep);
+  }
+
+  .detail-close {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 0 0.3rem;
+  }
+
+  .detail-stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  .detail-stats strong {
+    color: var(--blue-deep);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .detail-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .detail-section h4 {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.8rem;
+  }
+
+  /* CSS bar chart */
+  .bar-chart { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+
+  .bar-label {
+    width: 180px;
+    flex-shrink: 0;
+    text-align: right;
+    color: var(--text-light);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 20px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 4px;
+    min-width: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 6px;
+    font-size: 0.7rem;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .bar-count {
+    width: 40px;
+    text-align: right;
+    font-weight: 600;
+    color: var(--blue-deep);
+    font-size: 0.8rem;
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 50px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--text-light);
+  }
+
+  .dash-note {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .dash-note a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  @media (max-width: 700px) {
+    .summary-bar { grid-template-columns: repeat(2, 1fr); }
+    .bar-label { width: 120px; font-size: 0.75rem; }
+    .detail-panel { padding: 1.2rem; }
+  }
+</style>
+
+<script is:inline>
+(function () {
+  function parseCSV(text) {
+    var rows = [], row = [], field = '', inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charCodeAt(i);
+      if (inQ) {
+        if (c === 34) { if (text.charCodeAt(i+1) === 34) { field += '"'; i++; } else inQ = false; }
+        else field += text[i];
+      } else {
+        if (c === 34) inQ = true;
+        else if (c === 44) { row.push(field); field = ''; }
+        else if (c === 10 || c === 13) {
+          if (c === 13 && text.charCodeAt(i+1) === 10) i++;
+          row.push(field); field = '';
+          if (row.length > 1 || row[0] !== '') rows.push(row);
+          row = [];
+        } else field += text[i];
+      }
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    if (!rows.length) return [];
+    var hdr = rows.shift().map(function(h){return h.trim();});
+    return rows.map(function(r){
+      var o = {};
+      for (var j = 0; j < hdr.length; j++) o[hdr[j]] = (r[j]||'').trim();
+      return o;
+    });
+  }
+
+  function pick(rec, keys) {
+    for (var i = 0; i < keys.length; i++) {
+      var v = rec[keys[i]];
+      if (v && v !== '') return v;
+      for (var k in rec) if (k.toLowerCase() === keys[i].toLowerCase() && rec[k]) return rec[k];
+    }
+    return '';
+  }
+
+  function statusClass(s) {
+    s = (s||'').toLowerCase();
+    if (s === 'yes' || s.indexOf('functional') !== -1) return 'func';
+    if (s === 'no' || s.indexOf('non') !== -1 || s.indexOf('abandoned') !== -1) return 'broken';
+    return 'unknown';
+  }
+
+  function topN(counts, n) {
+    return Object.entries(counts).sort(function(a,b){return b[1]-a[1];}).slice(0, n||5);
+  }
+
+  var statusEl = document.getElementById('dash-status');
+  function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+
+  fetch('/Kenya_Data_20260412.csv').then(function(r){
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    return r.text();
+  }).then(function(csv) {
+    var records = parseCSV(csv);
+    setStatus(records.length + ' water points loaded.');
+
+    // Aggregate by county
+    var counties = {};
+    var totalFunc = 0, totalBroken = 0, totalUnknown = 0;
+
+    for (var i = 0; i < records.length; i++) {
+      var rec = records[i];
+      var county = pick(rec, ['#adm1','adm1']).trim();
+      if (!county) county = 'Unknown';
+      county = county.charAt(0).toUpperCase() + county.slice(1).toLowerCase();
+
+      var st = statusClass(pick(rec, ['#status_id','status_id','status']));
+      var source = pick(rec, ['#water_source','water_source']) || 'Unknown';
+      var adm2 = pick(rec, ['#adm2','adm2']).trim();
+
+      if (!counties[county]) counties[county] = { total:0, func:0, broken:0, unknown:0, sources:{}, subcounties:{} };
+      var c = counties[county];
+      c.total++;
+      if (st === 'func') { c.func++; totalFunc++; }
+      else if (st === 'broken') { c.broken++; totalBroken++; }
+      else { c.unknown++; totalUnknown++; }
+      c.sources[source] = (c.sources[source]||0) + 1;
+      if (adm2) c.subcounties[adm2] = (c.subcounties[adm2]||0) + 1;
+    }
+
+    var total = records.length;
+
+    // Summary
+    document.getElementById('s-total').textContent = total.toLocaleString();
+    document.getElementById('s-functional').textContent = totalFunc.toLocaleString() + ' (' + Math.round(totalFunc/total*100) + '%)';
+    document.getElementById('s-broken').textContent = totalBroken.toLocaleString() + ' (' + Math.round(totalBroken/total*100) + '%)';
+    document.getElementById('s-unknown').textContent = totalUnknown.toLocaleString() + ' (' + Math.round(totalUnknown/total*100) + '%)';
+
+    // Build table data
+    var tableData = Object.entries(counties).map(function(e) {
+      var name = e[0], d = e[1];
+      var func_pct = d.total ? Math.round(d.func/d.total*100) : 0;
+      var broken_pct = d.total ? Math.round(d.broken/d.total*100) : 0;
+      var unknown_pct = d.total ? Math.round(d.unknown/d.total*100) : 0;
+      var topSrc = topN(d.sources, 1);
+      return {
+        name: name, total: d.total, func: d.func, broken: d.broken, unknown: d.unknown,
+        func_pct: func_pct, broken_pct: broken_pct, unknown_pct: unknown_pct,
+        topSource: topSrc.length ? topSrc[0][0] : '-',
+        sources: d.sources, subcounties: d.subcounties
+      };
+    }).sort(function(a,b){ return b.total - a.total; });
+
+    var tbody = document.getElementById('county-tbody');
+
+    function renderTable(data) {
+      tbody.innerHTML = '';
+      data.forEach(function(d) {
+        var tr = document.createElement('tr');
+        tr.dataset.county = d.name;
+
+        var funcColor = d.func_pct >= 80 ? 'pct-green' : d.func_pct >= 60 ? 'pct-yellow' : 'pct-red';
+
+        tr.innerHTML =
+          '<td><strong>' + d.name + '</strong></td>' +
+          '<td>' + d.total.toLocaleString() + '</td>' +
+          '<td><span class="pct-cell ' + funcColor + '"><span class="pct-bar-bg"><span class="pct-bar-fill" style="width:'+d.func_pct+'%"></span></span> ' + d.func_pct + '%</span></td>' +
+          '<td><span class="pct-cell pct-red"><span class="pct-bar-bg"><span class="pct-bar-fill" style="width:'+d.broken_pct+'%"></span></span> ' + d.broken_pct + '%</span></td>' +
+          '<td><span class="pct-cell pct-gray"><span class="pct-bar-bg"><span class="pct-bar-fill" style="width:'+d.unknown_pct+'%"></span></span> ' + d.unknown_pct + '%</span></td>' +
+          '<td>' + d.topSource + '</td>';
+
+        tr.addEventListener('click', function() { showDetail(d); });
+        tbody.appendChild(tr);
+      });
+    }
+
+    renderTable(tableData);
+
+    // Sorting
+    var sortDir = {};
+    document.querySelectorAll('.county-table th[data-sort]').forEach(function(th) {
+      th.addEventListener('click', function() {
+        var key = th.dataset.sort;
+        sortDir[key] = !sortDir[key];
+        var dir = sortDir[key] ? 1 : -1;
+        tableData.sort(function(a,b) {
+          if (typeof a[key] === 'string') return dir * a[key].localeCompare(b[key]);
+          return dir * (a[key] - b[key]);
+        });
+        renderTable(tableData);
+      });
+    });
+
+    // Detail panel
+    var panel = document.getElementById('detail-panel');
+
+    function showDetail(d) {
+      panel.style.display = 'block';
+      document.getElementById('detail-name').textContent = d.name + ' County';
+      document.getElementById('detail-stats').innerHTML =
+        '<span><strong>' + d.total.toLocaleString() + '</strong> total</span>' +
+        '<span><strong style="color:#1a9641">' + d.func + '</strong> functional</span>' +
+        '<span><strong style="color:#d7191c">' + d.broken + '</strong> non-functional</span>' +
+        '<span><strong style="color:#6b7280">' + d.unknown + '</strong> unknown</span>';
+
+      // Source chart
+      var srcBox = document.getElementById('detail-sources');
+      var sources = topN(d.sources, 8);
+      var maxSrc = sources.length ? sources[0][1] : 1;
+      srcBox.innerHTML = sources.map(function(s) {
+        var pct = Math.round(s[1]/maxSrc*100);
+        return '<div class="bar-row">' +
+          '<span class="bar-label">' + s[0] + '</span>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:'+pct+'%">' + (pct > 15 ? s[1] : '') + '</div></div>' +
+          '<span class="bar-count">' + s[1] + '</span>' +
+          '</div>';
+      }).join('');
+
+      // Sub-counties
+      var subs = Object.keys(d.subcounties).sort();
+      var subWrap = document.getElementById('detail-subcounties-wrap');
+      var subBox = document.getElementById('detail-subcounties');
+      if (subs.length) {
+        subWrap.style.display = 'block';
+        subBox.innerHTML = subs.map(function(s){ return '<span class="chip">' + s + '</span>'; }).join('');
+      } else {
+        subWrap.style.display = 'none';
+      }
+
+      document.getElementById('detail-map-link').href = '/majimap/?county=' + encodeURIComponent(d.name);
+
+      // Highlight row
+      tbody.querySelectorAll('tr').forEach(function(r){ r.classList.remove('active'); });
+      var activeRow = tbody.querySelector('tr[data-county="'+d.name+'"]');
+      if (activeRow) activeRow.classList.add('active');
+
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('detail-close').addEventListener('click', function() {
+      panel.style.display = 'none';
+      tbody.querySelectorAll('tr').forEach(function(r){ r.classList.remove('active'); });
+    });
+
+  }).catch(function(err) {
+    setStatus('Could not load data: ' + err.message);
+  });
+})();
+</script>
