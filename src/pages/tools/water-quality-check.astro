@@ -20,6 +20,7 @@ import Comments from '../../components/Comments.astro';
   <section>
     <div class="section-inner">
       <div class="checker-layout">
+        <!-- INPUT FORM -->
         <div class="checker-form" id="wq-form">
           <h3>Enter your test results</h3>
           <p class="form-hint">Fill in what you have. Leave optional fields blank.</p>
@@ -33,13 +34,13 @@ import Comments from '../../components/Comments.astro';
           <div class="form-field">
             <label for="wq-ph">pH level</label>
             <input type="number" id="wq-ph" placeholder="e.g. 7.2" min="0" max="14" step="0.1" />
-            <span class="field-help">0 = very acidic, 7 = neutral, 14 = very alkaline. Safe range: 6.5 to 8.5.</span>
+            <span class="field-help">0 = very acidic, 7 = neutral, 14 = very alkaline. Safe: 6.5 to 8.5.</span>
           </div>
 
           <div class="form-field">
             <label for="wq-turbidity">Turbidity (NTU)</label>
             <input type="number" id="wq-turbidity" placeholder="e.g. 1.5" min="0" max="1000" step="0.1" />
-            <span class="field-help">How cloudy the water is. Below 5 NTU is acceptable, below 1 is ideal.</span>
+            <span class="field-help">How cloudy the water is. Below 5 NTU acceptable, below 1 ideal.</span>
           </div>
 
           <div class="form-row">
@@ -64,66 +65,160 @@ import Comments from '../../components/Comments.astro';
             </div>
           </div>
 
-          <div class="form-field">
-            <label for="wq-source">Water source</label>
-            <select id="wq-source">
-              <option value="borehole">Borehole</option>
-              <option value="piped">Piped (NCWSC)</option>
-              <option value="vendor">Vendor / kiosk</option>
-              <option value="rain">Rainwater</option>
-              <option value="river">River / stream</option>
-            </select>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="wq-source">Water source</label>
+              <select id="wq-source">
+                <option value="borehole">Borehole</option>
+                <option value="piped">Piped (NCWSC)</option>
+                <option value="vendor">Vendor / kiosk</option>
+                <option value="rain">Rainwater</option>
+                <option value="river">River / stream</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="wq-location">Your location</label>
+              <input type="text" id="wq-location" placeholder="e.g. Umoja, Nairobi" />
+            </div>
           </div>
 
           <button class="check-btn" id="wq-submit">Check My Water</button>
         </div>
 
+        <!-- RESULTS -->
         <div class="checker-results" id="wq-results" style="display:none;">
-          <div class="verdict-card" id="wq-verdict">
-            <div class="verdict-icon" id="wq-verdict-icon"></div>
-            <div class="verdict-label" id="wq-verdict-label"></div>
-            <div class="verdict-text" id="wq-verdict-text"></div>
+
+          <!-- Score circle -->
+          <div class="score-section">
+            <div class="score-circle" id="wq-score-circle">
+              <span class="score-num" id="wq-score-num">0</span>
+              <span class="score-label">/ 100</span>
+            </div>
+            <div class="verdict-badge" id="wq-verdict-badge">SAFE</div>
+            <p class="verdict-text" id="wq-verdict-text"></p>
           </div>
 
-          <div class="param-breakdown" id="wq-params"></div>
+          <!-- Gauge meters -->
+          <div class="gauges" id="wq-gauges">
+            <h4>Parameter breakdown</h4>
+            <div class="gauge-item" id="gauge-tds">
+              <div class="gauge-label">TDS <span class="gauge-val" id="gauge-tds-val"></span></div>
+              <div class="gauge-bar">
+                <div class="gauge-zone" style="width:25%;background:#16a34a" title="Excellent (0-300)"></div>
+                <div class="gauge-zone" style="width:25%;background:#65a30d" title="Good (300-600)"></div>
+                <div class="gauge-zone" style="width:25%;background:#ca8a04" title="Fair (600-900)"></div>
+                <div class="gauge-zone" style="width:12.5%;background:#ea580c" title="Poor (900-1200)"></div>
+                <div class="gauge-zone" style="width:12.5%;background:#dc2626" title="Unsafe (1200+)"></div>
+                <div class="gauge-marker" id="gauge-tds-marker"></div>
+              </div>
+              <div class="gauge-labels"><span>0</span><span>300</span><span>600</span><span>900</span><span>1200+</span></div>
+            </div>
+            <div class="gauge-item" id="gauge-ph" style="display:none">
+              <div class="gauge-label">pH <span class="gauge-val" id="gauge-ph-val"></span></div>
+              <div class="gauge-bar">
+                <div class="gauge-zone" style="width:46.4%;background:#dc2626" title="Acidic (0-6.5)"></div>
+                <div class="gauge-zone" style="width:14.3%;background:#16a34a" title="Safe (6.5-8.5)"></div>
+                <div class="gauge-zone" style="width:39.3%;background:#dc2626" title="Alkaline (8.5-14)"></div>
+                <div class="gauge-marker" id="gauge-ph-marker"></div>
+              </div>
+              <div class="gauge-labels"><span>0</span><span>6.5</span><span>8.5</span><span>14</span></div>
+            </div>
+            <div class="gauge-item" id="gauge-turb" style="display:none">
+              <div class="gauge-label">Turbidity <span class="gauge-val" id="gauge-turb-val"></span></div>
+              <div class="gauge-bar">
+                <div class="gauge-zone" style="width:20%;background:#16a34a" title="Ideal (0-1)"></div>
+                <div class="gauge-zone" style="width:40%;background:#65a30d" title="Acceptable (1-5)"></div>
+                <div class="gauge-zone" style="width:20%;background:#ca8a04" title="Cloudy (5-25)"></div>
+                <div class="gauge-zone" style="width:20%;background:#dc2626" title="Very cloudy (25+)"></div>
+                <div class="gauge-marker" id="gauge-turb-marker"></div>
+              </div>
+              <div class="gauge-labels"><span>0</span><span>1</span><span>5</span><span>25+</span></div>
+            </div>
+          </div>
 
-          <div class="recommendations" id="wq-recs"></div>
+          <!-- Nairobi average comparison -->
+          <div class="comparison-section" id="wq-comparison">
+            <h4>How your water compares</h4>
+            <div class="compare-bar-wrap">
+              <div class="compare-label">Your TDS</div>
+              <div class="compare-bar"><div class="compare-fill user" id="compare-user"></div></div>
+              <span class="compare-val" id="compare-user-val"></span>
+            </div>
+            <div class="compare-bar-wrap">
+              <div class="compare-label">Typical for source</div>
+              <div class="compare-bar"><div class="compare-fill typical" id="compare-typical"></div></div>
+              <span class="compare-val" id="compare-typical-val"></span>
+            </div>
+          </div>
 
+          <!-- Treatment recommendations -->
+          <div class="treatments" id="wq-treatments">
+            <h4>Recommendations</h4>
+            <div id="wq-rec-cards"></div>
+          </div>
+
+          <!-- Action buttons -->
           <div class="result-actions">
-            <button class="share-btn" id="wq-share">Share Results</button>
-            <a href="/tools/find-water/" class="btn btn-outline-dark">Find Nearby Tested Water</a>
-            <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get Verified Water Delivered</a>
+            <button class="action-btn primary" id="wq-share">Share Results</button>
+            <button class="action-btn secondary" id="wq-print">Generate Report</button>
+            <button class="action-btn outline" id="wq-reset">Test Again</button>
           </div>
-
-          <button class="reset-btn" id="wq-reset">Test Another Sample</button>
+          <div class="result-links">
+            <a href="/tools/find-water/">Find nearby tested water</a>
+            <a href="https://mimaji.co.ke" target="_blank" rel="noopener noreferrer">Order verified water on MiMaji</a>
+          </div>
         </div>
       </div>
 
+      <!-- Test history -->
+      <div class="history-section" id="wq-history">
+        <h4>Your test history</h4>
+        <table class="history-table" id="wq-history-table">
+          <thead><tr><th>Date</th><th>Source</th><th>TDS</th><th>Score</th><th>Verdict</th></tr></thead>
+          <tbody id="wq-history-body"></tbody>
+        </table>
+        <p class="history-empty" id="wq-history-empty">No tests yet. Run your first test above.</p>
+        <button class="clear-history" id="wq-clear-history" style="display:none">Clear history</button>
+      </div>
+
+      <!-- Printable certificate (hidden, shown only during print) -->
+      <div class="print-certificate" id="wq-certificate">
+        <div class="cert-header">
+          <h2>WATER QUALITY TEST REPORT</h2>
+          <p>Generated by MiMaji Foundation Water Quality Tool</p>
+        </div>
+        <div class="cert-body">
+          <div class="cert-row"><strong>Date:</strong> <span id="cert-date"></span></div>
+          <div class="cert-row"><strong>Source:</strong> <span id="cert-source"></span></div>
+          <div class="cert-row"><strong>Location:</strong> <span id="cert-location"></span></div>
+          <div class="cert-row cert-score"><strong>Quality Score:</strong> <span id="cert-score"></span> / 100</div>
+          <div class="cert-row cert-verdict"><strong>Verdict:</strong> <span id="cert-verdict"></span></div>
+          <hr />
+          <div class="cert-row"><strong>TDS:</strong> <span id="cert-tds"></span> mg/L <em>(WHO limit: 600)</em></div>
+          <div class="cert-row"><strong>pH:</strong> <span id="cert-ph"></span> <em>(WHO range: 6.5-8.5)</em></div>
+          <div class="cert-row"><strong>Turbidity:</strong> <span id="cert-turb"></span> NTU <em>(WHO limit: 5)</em></div>
+          <div class="cert-row"><strong>Color:</strong> <span id="cert-color"></span></div>
+          <div class="cert-row"><strong>Smell:</strong> <span id="cert-smell"></span></div>
+          <hr />
+          <div class="cert-rec"><strong>Recommendation:</strong><br/><span id="cert-rec"></span></div>
+        </div>
+        <div class="cert-footer">
+          <p>This is an automated assessment based on WHO and KEBS guidelines. For definitive results, have your water tested by a certified laboratory.</p>
+          <p><strong>MiMaji Foundation</strong> | mimaji.org/tools/water-quality-check | foundation@mimaji.org</p>
+        </div>
+      </div>
+
+      <!-- Reference -->
       <div class="reference-box">
         <h4>Reference standards</h4>
         <div class="ref-grid">
-          <div class="ref-item">
-            <strong>TDS</strong>
-            <span>WHO: &lt;600 mg/L acceptable. KEBS: &lt;1500 mg/L maximum.</span>
-          </div>
-          <div class="ref-item">
-            <strong>pH</strong>
-            <span>WHO &amp; KEBS: 6.5 to 8.5.</span>
-          </div>
-          <div class="ref-item">
-            <strong>Turbidity</strong>
-            <span>WHO: &lt;5 NTU acceptable, &lt;1 NTU ideal. KEBS: &lt;5 NTU.</span>
-          </div>
-          <div class="ref-item">
-            <strong>Color</strong>
-            <span>Should be clear and colorless. Any tint may indicate contamination.</span>
-          </div>
-          <div class="ref-item">
-            <strong>Smell</strong>
-            <span>Should have no odor. Chlorine at low levels is normal for treated water.</span>
-          </div>
+          <div class="ref-item"><strong>TDS</strong> <span>WHO: &lt;600 mg/L acceptable. KEBS: &lt;1500 mg/L maximum.</span></div>
+          <div class="ref-item"><strong>pH</strong> <span>WHO &amp; KEBS: 6.5 to 8.5.</span></div>
+          <div class="ref-item"><strong>Turbidity</strong> <span>WHO: &lt;5 NTU acceptable, &lt;1 NTU ideal.</span></div>
+          <div class="ref-item"><strong>Color</strong> <span>Should be clear and colorless.</span></div>
+          <div class="ref-item"><strong>Smell</strong> <span>Should have no odor. Low chlorine is normal for treated water.</span></div>
         </div>
-        <p class="ref-note">Sources: WHO Guidelines for Drinking-water Quality (4th ed.), Kenya Bureau of Standards KS EAS 12:2014. This tool provides general guidance only. For definitive results, have your water tested by a certified laboratory.</p>
+        <p class="ref-note">Sources: WHO Guidelines for Drinking-water Quality (4th ed.), Kenya Bureau of Standards KS EAS 12:2014. This tool provides general guidance only.</p>
       </div>
     </div>
   </section>
@@ -135,8 +230,8 @@ import Comments from '../../components/Comments.astro';
   </section>
 
   <div class="tool-footer">
-    <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a> using WHO and KEBS water quality guidelines.</p>
-    <p>Want professional testing? <a href="/contact/">Contact us</a> about community testing events, or <a href="/programs/">learn about our Maji Safi programme</a>.</p>
+    <p>This tool is free and open. Built by <a href="/">MiMaji Foundation</a>. No data is sent to our servers. Everything runs in your browser.</p>
+    <p>Want professional testing? <a href="/contact/">Contact us</a> about community testing events.</p>
   </div>
 
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -153,303 +248,119 @@ import Comments from '../../components/Comments.astro';
 </BaseLayout>
 
 <style>
-  .checker-layout {
-    max-width: 700px;
-    margin: 0 auto 3rem;
+  .checker-layout { max-width: 700px; margin: 0 auto 3rem; }
+  .checker-form h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--blue-deep); margin-bottom: 0.3rem; }
+  .form-hint { font-size: 0.85rem; color: var(--text-light); margin-bottom: 1.5rem; }
+  .form-field { margin-bottom: 1.2rem; }
+  .form-field label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 0.3rem; }
+  .required { color: #dc3545; }
+  .form-field input, .form-field select { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 0.95rem; color: var(--text); background: #fff; box-sizing: border-box; }
+  .form-field input:focus, .form-field select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(10,94,181,0.1); }
+  .field-help { display: block; font-size: 0.75rem; color: var(--text-light); margin-top: 0.3rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .check-btn { width: 100%; padding: 0.9rem; border: none; border-radius: 10px; background: var(--blue); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s; }
+  .check-btn:hover { background: var(--blue-deep); }
+
+  /* Score circle */
+  .score-section { text-align: center; margin-bottom: 2rem; }
+  .score-circle { width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 6px solid; transition: border-color 0.3s; }
+  .score-circle.safe { border-color: #16a34a; background: #f0fdf4; }
+  .score-circle.caution { border-color: #ca8a04; background: #fefce8; }
+  .score-circle.unsafe { border-color: #dc2626; background: #fef2f2; }
+  .score-num { font-family: var(--serif); font-size: 3rem; font-weight: 700; line-height: 1; }
+  .score-circle.safe .score-num { color: #16a34a; }
+  .score-circle.caution .score-num { color: #ca8a04; }
+  .score-circle.unsafe .score-num { color: #dc2626; }
+  .score-label { font-size: 0.75rem; color: var(--text-light); }
+  .verdict-badge { display: inline-block; padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.8rem; }
+  .verdict-badge.safe { background: #dcfce7; color: #16a34a; }
+  .verdict-badge.caution { background: #fef9c3; color: #ca8a04; }
+  .verdict-badge.unsafe { background: #fce4ec; color: #dc2626; }
+  .verdict-text { font-size: 0.92rem; color: var(--text-light); max-width: 500px; margin: 0 auto; line-height: 1.6; }
+
+  /* Gauge meters */
+  .gauges { margin-bottom: 2rem; }
+  .gauges h4, .comparison-section h4, .treatments h4 { font-family: var(--serif); font-size: 1.1rem; color: var(--blue-deep); margin-bottom: 1rem; }
+  .gauge-item { margin-bottom: 1.2rem; }
+  .gauge-label { font-size: 0.85rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 0.3rem; }
+  .gauge-val { font-weight: 400; color: var(--text-light); }
+  .gauge-bar { display: flex; height: 18px; border-radius: 9px; overflow: hidden; position: relative; border: 1px solid rgba(0,0,0,0.1); }
+  .gauge-zone { height: 100%; }
+  .gauge-marker { position: absolute; top: -6px; width: 3px; height: 30px; background: var(--blue-deep); border-radius: 2px; transition: left 0.5s ease; box-shadow: 0 0 0 2px #fff; }
+  .gauge-labels { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-light); margin-top: 0.2rem; padding: 0 2px; }
+
+  /* Comparison bars */
+  .comparison-section { margin-bottom: 2rem; padding: 1.2rem; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); }
+  .compare-bar-wrap { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.6rem; }
+  .compare-label { font-size: 0.78rem; color: var(--text-light); min-width: 100px; }
+  .compare-bar { flex: 1; height: 14px; background: #e2e8f0; border-radius: 7px; overflow: hidden; }
+  .compare-fill { height: 100%; border-radius: 7px; transition: width 0.6s ease; }
+  .compare-fill.user { background: var(--blue); }
+  .compare-fill.typical { background: var(--teal); }
+  .compare-val { font-size: 0.78rem; font-weight: 600; color: var(--blue-deep); min-width: 60px; }
+
+  /* Treatment recommendation cards */
+  :global(.rec-card) { padding: 1rem 1.2rem; border-radius: 10px; margin-bottom: 0.6rem; font-size: 0.88rem; line-height: 1.6; display: flex; gap: 0.6rem; align-items: flex-start; }
+  :global(.rec-card.green) { background: #f0fdf4; border-left: 4px solid #16a34a; color: #15803d; }
+  :global(.rec-card.yellow) { background: #fefce8; border-left: 4px solid #ca8a04; color: #92400e; }
+  :global(.rec-card.red) { background: #fef2f2; border-left: 4px solid #dc2626; color: #991b1b; }
+  :global(.rec-icon) { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+  /* Action buttons */
+  .result-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+  .action-btn { padding: 0.7rem 1.4rem; border-radius: 50px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; }
+  .action-btn.primary { background: var(--blue); color: #fff; }
+  .action-btn.primary:hover { background: var(--blue-deep); }
+  .action-btn.secondary { background: var(--gold); color: var(--dark); }
+  .action-btn.secondary:hover { background: #e09920; }
+  .action-btn.outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-light); }
+  .action-btn.outline:hover { border-color: var(--blue); color: var(--blue); }
+  .result-links { display: flex; gap: 1.5rem; font-size: 0.85rem; margin-bottom: 2rem; }
+  .result-links a { color: var(--blue); font-weight: 600; }
+
+  /* History */
+  .history-section { max-width: 700px; margin: 2rem auto; }
+  .history-section h4 { font-family: var(--serif); font-size: 1.1rem; color: var(--blue-deep); margin-bottom: 0.8rem; }
+  .history-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .history-table th { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 2px solid var(--border); color: var(--blue-deep); font-weight: 600; }
+  .history-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); color: var(--text); }
+  .history-empty { font-size: 0.85rem; color: var(--text-light); font-style: italic; }
+  .clear-history { font-size: 0.78rem; color: var(--text-light); background: none; border: none; cursor: pointer; margin-top: 0.5rem; text-decoration: underline; }
+
+  /* Print certificate */
+  .print-certificate { display: none; }
+  @media print {
+    body > * { display: none !important; }
+    .print-certificate { display: block !important; position: fixed; inset: 0; background: #fff; z-index: 99999; padding: 2rem; font-family: Arial, sans-serif; color: #000; }
+    .cert-header { text-align: center; border-bottom: 3px solid #0A5EB5; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .cert-header h2 { font-size: 1.5rem; margin: 0 0 0.3rem; color: #0A5EB5; }
+    .cert-header p { font-size: 0.85rem; color: #666; margin: 0; }
+    .cert-body { font-size: 0.95rem; line-height: 1.8; }
+    .cert-row { margin-bottom: 0.3rem; }
+    .cert-row em { color: #666; font-size: 0.85rem; }
+    .cert-score { font-size: 1.2rem; }
+    .cert-verdict { font-size: 1.1rem; }
+    .cert-rec { margin-top: 1rem; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; background: #f9f9f9; }
+    .cert-footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; font-size: 0.78rem; color: #666; text-align: center; }
+    .cert-footer strong { color: #0A5EB5; }
+    hr { border: none; border-top: 1px solid #ddd; margin: 1rem 0; }
   }
 
-  .checker-form h3 {
-    font-family: var(--serif);
-    font-size: 1.3rem;
-    color: var(--blue-deep);
-    margin-bottom: 0.3rem;
-  }
-
-  .form-hint {
-    font-size: 0.85rem;
-    color: var(--text-light);
-    margin-bottom: 1.5rem;
-  }
-
-  .form-field {
-    margin-bottom: 1.2rem;
-  }
-
-  .form-field label {
-    display: block;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--blue-deep);
-    margin-bottom: 0.3rem;
-  }
-
-  .required {
-    color: #dc3545;
-  }
-
-  .form-field input,
-  .form-field select {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    color: var(--text);
-    background: #fff;
-    box-sizing: border-box;
-  }
-
-  .form-field input:focus,
-  .form-field select:focus {
-    outline: none;
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
-  }
-
-  .field-help {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--text-light);
-    margin-top: 0.3rem;
-    line-height: 1.4;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  .check-btn {
-    width: 100%;
-    padding: 0.9rem;
-    border: none;
-    border-radius: 10px;
-    background: var(--blue);
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 0.5rem;
-    transition: background 0.2s;
-  }
-
-  .check-btn:hover {
-    background: var(--blue-deep);
-  }
-
-  /* Results */
-  .verdict-card {
-    text-align: center;
-    padding: 2.5rem 2rem;
-    border-radius: 16px;
-    margin-bottom: 2rem;
-  }
-
-  .verdict-card.safe {
-    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
-    border: 2px solid #16a34a;
-  }
-
-  .verdict-card.caution {
-    background: linear-gradient(135deg, #fef9c3, #fde68a);
-    border: 2px solid #ca8a04;
-  }
-
-  .verdict-card.unsafe {
-    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
-    border: 2px solid #dc3545;
-  }
-
-  .verdict-icon {
-    font-size: 3rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .verdict-label {
-    font-family: var(--serif);
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-  }
-
-  .verdict-text {
-    font-size: 0.95rem;
-    max-width: 450px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  .safe .verdict-label { color: #16a34a; }
-  .caution .verdict-label { color: #ca8a04; }
-  .unsafe .verdict-label { color: #dc3545; }
-
-  .param-breakdown {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    margin-bottom: 2rem;
-  }
-
-  :global(.param-row) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.8rem 1rem;
-    border-radius: 10px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    font-size: 0.88rem;
-  }
-
-  :global(.param-name) {
-    font-weight: 600;
-    color: var(--blue-deep);
-  }
-
-  :global(.param-value) {
-    color: var(--text);
-  }
-
-  :global(.param-status) {
-    padding: 0.2rem 0.6rem;
-    border-radius: 50px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-
-  :global(.param-status.good) { background: #dcfce7; color: #16a34a; }
-  :global(.param-status.warn) { background: #fef9c3; color: #ca8a04; }
-  :global(.param-status.bad) { background: #fce4ec; color: #dc3545; }
-
-  .recommendations {
-    margin-bottom: 2rem;
-  }
-
-  :global(.rec-card) {
-    padding: 1rem 1.2rem;
-    border-radius: 10px;
-    background: #f0f9ff;
-    border-left: 4px solid var(--blue);
-    margin-bottom: 0.8rem;
-    font-size: 0.88rem;
-    color: var(--text);
-    line-height: 1.6;
-  }
-
-  :global(.rec-card strong) {
-    color: var(--blue-deep);
-  }
-
-  .result-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .share-btn {
-    padding: 0.7rem 1.5rem;
-    border-radius: 50px;
-    border: 1.5px solid var(--blue);
-    background: transparent;
-    color: var(--blue);
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 0.88rem;
-    transition: all 0.2s;
-  }
-
-  .share-btn:hover {
-    background: var(--blue);
-    color: #fff;
-  }
-
-  .reset-btn {
-    display: block;
-    width: 100%;
-    padding: 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--text-light);
-    font-size: 0.88rem;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .reset-btn:hover {
-    border-color: var(--blue);
-    color: var(--blue);
-  }
-
-  /* Reference */
-  .reference-box {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 2rem;
-    border-radius: 16px;
-    background: var(--sand);
-    border: 1px solid var(--border);
-  }
-
-  .reference-box h4 {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    color: var(--blue-deep);
-    margin-bottom: 1rem;
-  }
-
-  .ref-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    margin-bottom: 1rem;
-  }
-
-  .ref-item {
-    font-size: 0.82rem;
-    color: var(--text-light);
-    line-height: 1.5;
-  }
-
-  .ref-item strong {
-    color: var(--blue-deep);
-    min-width: 70px;
-    display: inline-block;
-  }
-
-  .ref-note {
-    font-size: 0.75rem;
-    color: var(--text-light);
-    font-style: italic;
-    line-height: 1.5;
-  }
-
-  .tool-footer {
-    text-align: center;
-    padding: 2rem;
-    margin-top: 3rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.82rem;
-    color: var(--text-light);
-  }
-
-  .tool-footer a {
-    color: var(--blue);
-    font-weight: 600;
-  }
+  /* Reference + footer */
+  .reference-box { max-width: 700px; margin: 0 auto; padding: 2rem; border-radius: 16px; background: var(--sand); border: 1px solid var(--border); }
+  .reference-box h4 { font-family: var(--serif); font-size: 1.1rem; color: var(--blue-deep); margin-bottom: 1rem; }
+  .ref-grid { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .ref-item { font-size: 0.82rem; color: var(--text-light); }
+  .ref-item strong { color: var(--blue-deep); min-width: 70px; display: inline-block; }
+  .ref-note { font-size: 0.75rem; color: var(--text-light); font-style: italic; }
+  .tool-footer { text-align: center; padding: 2rem; margin-top: 3rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-light); }
+  .tool-footer a { color: var(--blue); font-weight: 600; }
 
   @media (max-width: 600px) {
-    .form-row {
-      grid-template-columns: 1fr;
-    }
-
-    .result-actions {
-      flex-direction: column;
-    }
+    .form-row { grid-template-columns: 1fr; }
+    .result-actions { flex-direction: column; }
+    .result-links { flex-direction: column; gap: 0.5rem; }
+    .compare-bar-wrap { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
   }
 </style>
 
@@ -457,124 +368,205 @@ import Comments from '../../components/Comments.astro';
 (function() {
   var form = document.getElementById('wq-form');
   var results = document.getElementById('wq-results');
-  var submitBtn = document.getElementById('wq-submit');
-  var resetBtn = document.getElementById('wq-reset');
+  var HISTORY_KEY = 'mimaji-wq-history';
 
-  submitBtn.addEventListener('click', function() {
+  // Nairobi source averages (TDS ranges)
+  var sourceAvg = {
+    borehole: { min: 200, max: 800, label: 'Borehole (200-800)' },
+    piped: { min: 80, max: 200, label: 'NCWSC piped (80-200)' },
+    vendor: { min: 100, max: 500, label: 'Vendor (100-500)' },
+    rain: { min: 10, max: 50, label: 'Rainwater (10-50)' },
+    river: { min: 50, max: 400, label: 'River (50-400)' }
+  };
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function calcScore(tds, ph, turb, color, smell) {
+    var scores = [];
+    // TDS score (0-100): 0=1200+, 100=0
+    scores.push(clamp(100 - (tds / 12), 0, 100));
+    // pH score: 100 at 7, 0 at 0 or 14
+    if (!isNaN(ph)) scores.push(ph >= 6.5 && ph <= 8.5 ? 100 : (ph >= 5 && ph <= 10 ? 60 : 20));
+    // Turbidity: 100 at 0, 0 at 50+
+    if (!isNaN(turb)) scores.push(clamp(100 - (turb * 2), 0, 100));
+    // Color: clear=100, slight=70, cloudy=30, brown=10
+    var colorScores = { clear: 100, slight: 70, cloudy: 30, brown: 10 };
+    scores.push(colorScores[color] || 50);
+    // Smell: none=100, chlorine=90, earthy=50, chemical=20, rotten=5
+    var smellScores = { none: 100, chlorine: 90, earthy: 50, chemical: 20, rotten: 5 };
+    scores.push(smellScores[smell] || 50);
+
+    var avg = scores.reduce(function(a, b) { return a + b; }, 0) / scores.length;
+    return Math.round(avg);
+  }
+
+  function getVerdict(score) {
+    if (score >= 75) return { label: 'SAFE', cls: 'safe', text: 'All tested parameters are within WHO and KEBS safe limits.' };
+    if (score >= 45) return { label: 'CAUTION', cls: 'caution', text: 'Some parameters need attention. See recommendations below.' };
+    return { label: 'UNSAFE', cls: 'unsafe', text: 'Your water has parameters outside safe limits. Treatment needed.' };
+  }
+
+  function setGaugeMarker(id, value, maxVal) {
+    var marker = document.getElementById(id);
+    if (!marker) return;
+    var pct = clamp((value / maxVal) * 100, 0, 98);
+    marker.style.left = pct + '%';
+  }
+
+  function getTreatmentRecs(tds, ph, turb, color, smell, source) {
+    var recs = [];
+    if (tds > 1200) recs.push({ icon: '🚫', text: 'TDS exceeds safe limits. Use reverse osmosis or find a different source.', level: 'red' });
+    else if (tds > 600) recs.push({ icon: '🔧', text: 'Consider a reverse osmosis filter to reduce dissolved solids.', level: 'yellow' });
+    else if (tds > 300) recs.push({ icon: '💡', text: 'TDS is acceptable. A carbon filter can improve taste.', level: 'green' });
+
+    if (!isNaN(ph)) {
+      if (ph < 6.5) recs.push({ icon: '⚗️', text: 'Water is acidic (pH ' + ph.toFixed(1) + '). A neutralizing filter or small amount of baking soda can help.', level: 'yellow' });
+      else if (ph > 8.5) recs.push({ icon: '💧', text: 'Water is alkaline (pH ' + ph.toFixed(1) + '). Common in borehole water, usually safe but may taste flat.', level: 'green' });
+    }
+
+    if (!isNaN(turb) && turb > 5) recs.push({ icon: '🏺', text: 'High turbidity (' + turb.toFixed(1) + ' NTU). Let water settle for 2 hours, then filter through clean cloth before treating.', level: 'yellow' });
+
+    if (color === 'brown' || color === 'cloudy') recs.push({ icon: '🚫', text: 'Discolored water may contain iron, sediment, or contaminants. Do not drink without filtering and boiling.', level: 'red' });
+
+    if (smell === 'rotten' || smell === 'chemical') recs.push({ icon: '🚫', text: 'Unusual odor is a strong contamination signal. Do NOT drink. Find an alternative source immediately.', level: 'red' });
+    else if (smell === 'earthy') recs.push({ icon: '💡', text: 'Earthy smell usually indicates algae or organic matter. Boiling removes it. Usually not dangerous.', level: 'green' });
+
+    if (source === 'river') recs.push({ icon: '🔥', text: 'Always boil river or stream water for at least 1 minute before drinking.', level: 'yellow' });
+    if (source === 'vendor') recs.push({ icon: '📱', text: 'Vendor water quality varies widely. Consider MiMaji for verified, tested delivery.', level: 'green' });
+    if (source === 'borehole') recs.push({ icon: '📅', text: 'Test borehole water every 6 months, especially after heavy rains.', level: 'green' });
+
+    if (recs.length === 0) recs.push({ icon: '✅', text: 'Your water tests well. Continue periodic testing, especially after rains or if your source changes.', level: 'green' });
+    return recs;
+  }
+
+  // History
+  function getHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch(e) { return []; } }
+  function saveHistory(h) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h.slice(-20))); } catch(e) {} }
+  function renderHistory() {
+    var h = getHistory();
+    var body = document.getElementById('wq-history-body');
+    var empty = document.getElementById('wq-history-empty');
+    var clearBtn = document.getElementById('wq-clear-history');
+    if (!h.length) { body.innerHTML = ''; empty.style.display = ''; clearBtn.style.display = 'none'; return; }
+    empty.style.display = 'none';
+    clearBtn.style.display = '';
+    body.innerHTML = h.slice().reverse().map(function(e) {
+      var d = new Date(e.time);
+      var dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      var vColor = e.score >= 75 ? '#16a34a' : (e.score >= 45 ? '#ca8a04' : '#dc2626');
+      return '<tr><td>' + dateStr + '</td><td>' + e.source + '</td><td>' + e.tds + '</td><td>' + e.score + '</td><td style="color:' + vColor + ';font-weight:600">' + e.verdict + '</td></tr>';
+    }).join('');
+  }
+
+  document.getElementById('wq-clear-history').addEventListener('click', function() {
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+  });
+
+  renderHistory();
+
+  // Submit handler
+  document.getElementById('wq-submit').addEventListener('click', function() {
     var tds = parseFloat(document.getElementById('wq-tds').value);
     if (isNaN(tds)) { document.getElementById('wq-tds').focus(); return; }
-
     var ph = parseFloat(document.getElementById('wq-ph').value);
     var turb = parseFloat(document.getElementById('wq-turbidity').value);
     var color = document.getElementById('wq-color').value;
     var smell = document.getElementById('wq-smell').value;
     var source = document.getElementById('wq-source').value;
+    var location = document.getElementById('wq-location').value.trim();
 
-    var issues = [];
-    var warnings = [];
-    var params = [];
+    var score = calcScore(tds, ph, turb, color, smell);
+    var verdict = getVerdict(score);
 
-    // TDS assessment
-    if (tds < 300) { params.push({ name: 'TDS', value: tds + ' mg/L', status: 'good', label: 'Excellent' }); }
-    else if (tds < 600) { params.push({ name: 'TDS', value: tds + ' mg/L', status: 'good', label: 'Good' }); }
-    else if (tds < 900) { params.push({ name: 'TDS', value: tds + ' mg/L', status: 'warn', label: 'Fair' }); warnings.push('TDS is elevated. Consider a filter.'); }
-    else if (tds < 1200) { params.push({ name: 'TDS', value: tds + ' mg/L', status: 'warn', label: 'Poor' }); warnings.push('TDS is high. Use a reverse osmosis filter or find a better source.'); }
-    else { params.push({ name: 'TDS', value: tds + ' mg/L', status: 'bad', label: 'Unsafe' }); issues.push('TDS exceeds WHO limits. Do not drink without treatment.'); }
+    // Score circle
+    var circle = document.getElementById('wq-score-circle');
+    circle.className = 'score-circle ' + verdict.cls;
+    document.getElementById('wq-score-num').textContent = score;
 
-    // pH assessment
+    // Verdict badge
+    var badge = document.getElementById('wq-verdict-badge');
+    badge.className = 'verdict-badge ' + verdict.cls;
+    badge.textContent = verdict.label;
+    document.getElementById('wq-verdict-text').textContent = verdict.text;
+
+    // Gauge markers
+    document.getElementById('gauge-tds-val').textContent = tds + ' mg/L';
+    setGaugeMarker('gauge-tds-marker', tds, 1500);
+
     if (!isNaN(ph)) {
-      if (ph >= 6.5 && ph <= 8.5) { params.push({ name: 'pH', value: ph.toFixed(1), status: 'good', label: 'Normal' }); }
-      else if (ph >= 5.5 && ph < 6.5) { params.push({ name: 'pH', value: ph.toFixed(1), status: 'warn', label: 'Slightly acidic' }); warnings.push('Water is slightly acidic. May corrode pipes.'); }
-      else if (ph > 8.5 && ph <= 9.5) { params.push({ name: 'pH', value: ph.toFixed(1), status: 'warn', label: 'Slightly alkaline' }); warnings.push('Water is slightly alkaline.'); }
-      else { params.push({ name: 'pH', value: ph.toFixed(1), status: 'bad', label: 'Out of range' }); issues.push('pH is outside safe drinking range (6.5-8.5).'); }
+      document.getElementById('gauge-ph').style.display = '';
+      document.getElementById('gauge-ph-val').textContent = ph.toFixed(1);
+      setGaugeMarker('gauge-ph-marker', ph, 14);
     }
-
-    // Turbidity assessment
     if (!isNaN(turb)) {
-      if (turb < 1) { params.push({ name: 'Turbidity', value: turb.toFixed(1) + ' NTU', status: 'good', label: 'Ideal' }); }
-      else if (turb < 5) { params.push({ name: 'Turbidity', value: turb.toFixed(1) + ' NTU', status: 'good', label: 'Acceptable' }); }
-      else if (turb < 25) { params.push({ name: 'Turbidity', value: turb.toFixed(1) + ' NTU', status: 'warn', label: 'Cloudy' }); warnings.push('Water turbidity is above WHO limits. Let it settle or filter before drinking.'); }
-      else { params.push({ name: 'Turbidity', value: turb.toFixed(1) + ' NTU', status: 'bad', label: 'Very cloudy' }); issues.push('Water is very turbid. Filter and boil before use.'); }
+      document.getElementById('gauge-turb').style.display = '';
+      document.getElementById('gauge-turb-val').textContent = turb.toFixed(1) + ' NTU';
+      setGaugeMarker('gauge-turb-marker', turb, 50);
     }
 
-    // Color assessment
-    if (color === 'clear') { params.push({ name: 'Color', value: 'Clear', status: 'good', label: 'Normal' }); }
-    else if (color === 'slight') { params.push({ name: 'Color', value: 'Slightly cloudy', status: 'warn', label: 'Monitor' }); warnings.push('Slight discoloration may indicate sediment. Consider filtering.'); }
-    else { params.push({ name: 'Color', value: color === 'cloudy' ? 'Cloudy' : 'Brown/yellow', status: 'bad', label: 'Abnormal' }); issues.push('Water color indicates possible contamination. Do not drink without treatment.'); }
+    // Comparison to Nairobi averages
+    var avg = sourceAvg[source] || sourceAvg.vendor;
+    var maxBar = Math.max(tds, avg.max, 800);
+    document.getElementById('compare-user').style.width = (tds / maxBar * 100) + '%';
+    document.getElementById('compare-user-val').textContent = tds + ' mg/L';
+    document.getElementById('compare-typical').style.width = (((avg.min + avg.max) / 2) / maxBar * 100) + '%';
+    document.getElementById('compare-typical-val').textContent = avg.label;
 
-    // Smell assessment
-    if (smell === 'none') { params.push({ name: 'Smell', value: 'No odor', status: 'good', label: 'Normal' }); }
-    else if (smell === 'chlorine') { params.push({ name: 'Smell', value: 'Chlorine', status: 'good', label: 'Treated' }); }
-    else if (smell === 'earthy') { params.push({ name: 'Smell', value: 'Earthy/musty', status: 'warn', label: 'Monitor' }); warnings.push('Earthy smell may indicate algae or organic matter. Usually not dangerous but test further.'); }
-    else { params.push({ name: 'Smell', value: smell === 'chemical' ? 'Chemical' : 'Rotten eggs', status: 'bad', label: 'Unsafe' }); issues.push('Unusual odor indicates contamination. Do not drink.'); }
-
-    // Source-specific warnings
-    if (source === 'river') { warnings.push('River and stream water should always be treated before drinking. Boil for at least 1 minute.'); }
-    if (source === 'vendor') { warnings.push('Vendor water quality varies. Ask if the source has been tested. Consider using MiMaji for verified delivery.'); }
-
-    // Overall verdict
-    var verdict, verdictClass, verdictIcon, verdictText;
-    if (issues.length > 0) {
-      verdict = 'UNSAFE';
-      verdictClass = 'unsafe';
-      verdictIcon = '&#10060;';
-      verdictText = 'Your water has ' + issues.length + ' parameter(s) outside safe limits. Treatment is recommended before drinking.';
-    } else if (warnings.length > 0) {
-      verdict = 'CAUTION';
-      verdictClass = 'caution';
-      verdictIcon = '&#9888;&#65039;';
-      verdictText = 'Your water is within limits but has ' + warnings.length + ' area(s) to watch. Consider the recommendations below.';
-    } else {
-      verdict = 'SAFE';
-      verdictClass = 'safe';
-      verdictIcon = '&#9989;';
-      verdictText = 'All tested parameters are within WHO and KEBS safe limits. Your water appears safe to drink.';
-    }
-
-    // Render verdict
-    var verdictCard = document.getElementById('wq-verdict');
-    verdictCard.className = 'verdict-card ' + verdictClass;
-    document.getElementById('wq-verdict-icon').innerHTML = verdictIcon;
-    document.getElementById('wq-verdict-label').textContent = verdict;
-    document.getElementById('wq-verdict-text').textContent = verdictText;
-
-    // Render params
-    var paramsEl = document.getElementById('wq-params');
-    paramsEl.innerHTML = params.map(function(p) {
-      return '<div class="param-row"><span class="param-name">' + p.name + '</span><span class="param-value">' + p.value + '</span><span class="param-status ' + p.status + '">' + p.label + '</span></div>';
+    // Treatment recommendations
+    var recs = getTreatmentRecs(tds, ph, turb, color, smell, source);
+    document.getElementById('wq-rec-cards').innerHTML = recs.map(function(r) {
+      return '<div class="rec-card ' + r.level + '"><span class="rec-icon">' + r.icon + '</span><span>' + r.text + '</span></div>';
     }).join('');
 
-    // Render recommendations
-    var recsEl = document.getElementById('wq-recs');
-    var allRecs = issues.concat(warnings);
-    if (allRecs.length === 0) {
-      allRecs = ['Your water tests well. Continue to test periodically, especially after heavy rains or if your source changes.'];
-    }
-    // Always add source-specific tips
-    if (source === 'borehole') allRecs.push('Borehole water should be tested every 6 months for TDS, pH, and bacterial contamination.');
-    if (tds > 300 && tds < 900) allRecs.push('A basic carbon filter can improve taste. For TDS above 600, consider reverse osmosis.');
-    recsEl.innerHTML = allRecs.map(function(r) { return '<div class="rec-card">' + r + '</div>'; }).join('');
+    // Certificate data
+    var now = new Date();
+    document.getElementById('cert-date').textContent = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('cert-source').textContent = source.charAt(0).toUpperCase() + source.slice(1);
+    document.getElementById('cert-location').textContent = location || 'Not specified';
+    document.getElementById('cert-score').textContent = score;
+    document.getElementById('cert-verdict').textContent = verdict.label;
+    document.getElementById('cert-tds').textContent = tds;
+    document.getElementById('cert-ph').textContent = isNaN(ph) ? 'Not tested' : ph.toFixed(1);
+    document.getElementById('cert-turb').textContent = isNaN(turb) ? 'Not tested' : turb.toFixed(1);
+    document.getElementById('cert-color').textContent = color.charAt(0).toUpperCase() + color.slice(1);
+    document.getElementById('cert-smell').textContent = smell === 'none' ? 'No odor' : smell.charAt(0).toUpperCase() + smell.slice(1);
+    document.getElementById('cert-rec').textContent = recs.map(function(r) { return r.text; }).join(' ');
+
+    // Save to history
+    var h = getHistory();
+    h.push({ time: Date.now(), tds: tds, source: source, score: score, verdict: verdict.label });
+    saveHistory(h);
+    renderHistory();
 
     // Show results
     form.style.display = 'none';
     results.style.display = 'block';
     results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    // Share data
-    document.getElementById('wq-share').onclick = function() {
-      var text = 'My water quality check: ' + verdict + ' (TDS: ' + tds + ' mg/L). Check yours free at mimaji.org/tools/water-quality-check/';
-      if (navigator.share) {
-        navigator.share({ title: 'Water Quality Results', text: text, url: 'https://mimaji.org/tools/water-quality-check/' });
-      } else {
-        navigator.clipboard.writeText(text).then(function() { alert('Copied to clipboard!'); });
-      }
-    };
   });
 
-  resetBtn.addEventListener('click', function() {
+  // Reset
+  document.getElementById('wq-reset').addEventListener('click', function() {
     results.style.display = 'none';
     form.style.display = 'block';
+    document.getElementById('gauge-ph').style.display = 'none';
+    document.getElementById('gauge-turb').style.display = 'none';
     form.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Share
+  document.getElementById('wq-share').addEventListener('click', function() {
+    var score = document.getElementById('wq-score-num').textContent;
+    var verdict = document.getElementById('wq-verdict-badge').textContent;
+    var tds = document.getElementById('gauge-tds-val').textContent;
+    var text = 'My water quality score: ' + score + '/100 (' + verdict + '). TDS: ' + tds + '. Check yours free at mimaji.org/tools/water-quality-check/';
+    if (navigator.share) { navigator.share({ title: 'Water Quality Results', text: text, url: 'https://mimaji.org/tools/water-quality-check/' }); }
+    else { navigator.clipboard.writeText(text).then(function() { alert('Copied to clipboard!'); }); }
+  });
+
+  // Print certificate
+  document.getElementById('wq-print').addEventListener('click', function() {
+    window.print();
   });
 })();
 </script>
