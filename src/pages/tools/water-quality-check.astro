@@ -733,5 +733,93 @@ var countryStandards = {
   document.getElementById('wq-print').addEventListener('click', function() {
     window.print();
   });
+
+  // Visual check submit handler
+  document.getElementById('vis-submit').addEventListener('click', function() {
+    var clarity = document.getElementById('vis-clarity').value;
+    var smell = document.getElementById('vis-smell').value;
+    var taste = document.getElementById('vis-taste').value;
+    var sediment = document.getElementById('vis-sediment').value;
+    var source = document.getElementById('vis-source').value;
+    var location = document.getElementById('vis-location').value.trim();
+
+    // Score visual parameters 0-100
+    var clarityScores = { clear: 100, slight: 60, cloudy: 25, brown: 5 };
+    var smellScores = { none: 100, chlorine: 85, earthy: 45, metallic: 30, rotten: 5, chemical: 5 };
+    var tasteScores = { normal: 100, salty: 50, bitter: 35, metallic: 30, sweet: 25, flat: 70 };
+    var sedimentScores = { none: 100, some: 45, alot: 10 };
+    var sourceRisk = { piped: 10, bottled: 5, borehole: 0, rain: -5, vendor: -10, tanker: -5, river: -20 };
+
+    var raw = (
+      (clarityScores[clarity] || 50) +
+      (smellScores[smell] || 50) +
+      (tasteScores[taste] || 50) +
+      (sedimentScores[sediment] || 50)
+    ) / 4;
+    var score = Math.round(Math.max(5, Math.min(100, raw + (sourceRisk[source] || 0))));
+    var verdict = getVerdict(score);
+
+    // Show results using existing UI
+    var circle = document.getElementById('wq-score-circle');
+    circle.className = 'score-circle ' + verdict.cls;
+    document.getElementById('wq-score-num').textContent = score;
+    var badge = document.getElementById('wq-verdict-badge');
+    badge.className = 'verdict-badge ' + verdict.cls;
+    badge.textContent = verdict.label;
+
+    var verdictNote = score >= 75
+      ? 'Based on visual inspection, your water appears safe. For definitive results, test with a TDS meter.'
+      : score >= 45
+      ? 'Visual signs suggest possible issues. We recommend testing with a TDS meter or boiling before drinking.'
+      : 'Multiple visual warning signs detected. Do NOT drink without treatment. Get the water tested.';
+    document.getElementById('wq-verdict-text').textContent = verdictNote;
+
+    // Hide gauges for visual mode (no meter data)
+    document.getElementById('wq-gauges').style.display = 'none';
+    document.getElementById('wq-comparison').style.display = 'none';
+
+    // Visual-specific action cards
+    var actionCards = '';
+    if (score < 45) {
+      actionCards += '<div class="action-card-wq" style="background:#fef2f2;border-left:4px solid #dc3545;padding:1rem;border-radius:10px;margin-bottom:0.8rem;"><strong style="color:#dc3545;">Immediate: Do not drink</strong><br/>Your water shows multiple warning signs. Boil for at least 1 minute before any use, or find an alternative source.</div>';
+    } else if (score < 75) {
+      actionCards += '<div class="action-card-wq" style="background:#fefce8;border-left:4px solid #ca8a04;padding:1rem;border-radius:10px;margin-bottom:0.8rem;"><strong style="color:#ca8a04;">Immediate: Boil before drinking</strong><br/>Some indicators suggest contamination. Boiling kills most pathogens.</div>';
+    } else {
+      actionCards += '<div class="action-card-wq" style="background:#f0fdf4;border-left:4px solid #16a34a;padding:1rem;border-radius:10px;margin-bottom:0.8rem;"><strong style="color:#16a34a;">Immediate: Likely safe</strong><br/>No visual warning signs. For certainty, test with a TDS meter.</div>';
+    }
+
+    if (clarity !== 'clear' || sediment !== 'none') {
+      actionCards += '<div class="action-card-wq" style="background:#e0f2fe;border-left:4px solid #0A5EB5;padding:1rem;border-radius:10px;margin-bottom:0.8rem;"><strong style="color:#0A5EB5;">Treatment: Filter your water</strong><br/>Use a cloth filter, ceramic filter, or carbon filter to remove particles and improve clarity.</div>';
+    }
+
+    actionCards += '<div class="action-card-wq" style="background:#f8fafc;border-left:4px solid #64748b;padding:1rem;border-radius:10px;margin-bottom:0.8rem;"><strong style="color:#475569;">Long-term: Get a TDS meter</strong><br/>A basic TDS meter costs KES 500-1500 (USD 5-15) and gives you accurate readings. Use this tool again with meter mode for a full report.</div>';
+
+    document.getElementById('wq-rec-cards').innerHTML = actionCards;
+
+    // Save to history
+    var h = getHistory();
+    h.push({ time: Date.now(), tds: 'visual', source: source, score: score, verdict: verdict.label });
+    saveHistory(h);
+    renderHistory();
+
+    // Show results
+    document.getElementById('wq-visual-form').style.display = 'none';
+    results.style.display = 'block';
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Fix reset to handle both modes
+  var origReset = document.getElementById('wq-reset');
+  origReset.addEventListener('click', function() {
+    results.style.display = 'none';
+    document.getElementById('wq-gauges').style.display = '';
+    document.getElementById('wq-comparison').style.display = '';
+    // Show whichever mode is active
+    var meterActive = document.getElementById('mode-meter').classList.contains('active');
+    form.style.display = meterActive ? 'block' : 'none';
+    document.getElementById('wq-visual-form').style.display = meterActive ? 'none' : 'block';
+    (meterActive ? form : document.getElementById('wq-visual-form')).scrollIntoView({ behavior: 'smooth' });
+  }, true); // use capture to run before the existing handler
+
 })();
 </script>
