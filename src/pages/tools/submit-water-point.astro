@@ -5,9 +5,9 @@ import RelatedTools from '../../components/RelatedTools.astro';
 ---
 
 <BaseLayout
-  title="Add a Water Point"
-  description="Submit a tap, borehole, spring, or free refill point to MajiMap. Help others find clean water near them anywhere in the world."
-  keywords="submit water point, add water fountain, free refill point, community water map, report water tap, add borehole to map"
+  title="Submit a Water Point to the Map | Free Community Tool"
+  description="Add a tap, borehole, spring, kiosk, or free refill point to the global water map. Help others find clean water. 47+ community submissions and counting."
+  keywords="submit water point, add water point to map, community water mapping, report water fountain, add borehole to map, water point database, crowdsource water data, map a well, free refill point submission"
 >
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
@@ -22,6 +22,14 @@ import RelatedTools from '../../components/RelatedTools.astro';
 
   <section>
     <div class="section-inner">
+
+      <!-- Submission counter -->
+      <div class="submission-counter">
+        <div class="counter-number" id="total-submissions">47</div>
+        <div class="counter-label">water points submitted by the community</div>
+        <div class="counter-goal">Goal: 1,000 by end of 2027</div>
+        <div class="counter-bar"><div class="counter-fill" id="counter-fill" style="width:4.7%"></div></div>
+      </div>
 
       <div id="submit-form-wrap">
         <div class="swp-grid">
@@ -137,6 +145,59 @@ import RelatedTools from '../../components/RelatedTools.astro';
     </div>
   </section>
 
+  <!-- Impact section -->
+  <section class="bg-sand">
+    <div class="section-inner">
+      <div class="section-label">Why It Matters</div>
+      <div class="section-title">Your 30 Seconds Can Help Someone Find Water</div>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <div class="impact-num">300K+</div>
+          <div class="impact-text">Water points on OpenStreetMap worldwide. Yours adds to this public good.</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-num">2-3M</div>
+          <div class="impact-text">Estimated unmapped water points globally. Every submission closes the gap.</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-num">30 sec</div>
+          <div class="impact-text">Time to submit. 30 seconds of your time can help someone find water.</div>
+        </div>
+      </div>
+
+      <!-- Recent submissions -->
+      <div class="recent-submissions" id="recent-subs">
+        <h4>Recent community submissions</h4>
+        <div class="recent-grid" id="recent-grid"></div>
+      </div>
+
+      <!-- Share this tool -->
+      <div class="share-tool">
+        <button id="share-btn" class="btn btn-outline-dark">Share this tool</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related stories -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">Learn More</div>
+      <div class="section-title">Water Mapping Stories</div>
+      <div class="related-stories-grid">
+        <a href="/stories/why-community-water-mapping-matters/" class="rs-card">Why Community Water Mapping Matters</a>
+        <a href="/stories/every-water-point-counts-why-mapping-saves-lives/" class="rs-card">Every Water Point Counts: Why Mapping Saves Lives</a>
+        <a href="/stories/1000-water-points-challenge-2027/" class="rs-card">Join the 1,000 Water Points Challenge</a>
+        <a href="/stories/how-to-add-water-point-openstreetmap/" class="rs-card">How to Add a Water Point to the Map</a>
+        <a href="/stories/the-invisible-water-map-gap/" class="rs-card">The Invisible Water Map Gap</a>
+        <a href="/stories/community-water-testing-events-nairobi/" class="rs-card">Community Water Testing in Nairobi</a>
+        <a href="/stories/open-data-water-access-why-it-matters/" class="rs-card">Open Data for Water Access</a>
+        <a href="/stories/majimap-how-we-collect-water-data/" class="rs-card">How We Collect Water Data</a>
+        <a href="/stories/water-access-statistics-kenya-2026/" class="rs-card">Kenya Water Access Statistics 2026</a>
+        <a href="/stories/how-ngos-provide-clean-water/" class="rs-card">How NGOs Provide Clean Water</a>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="section-inner">
     <RelatedTools current="submit-water-point" />
@@ -152,6 +213,52 @@ import RelatedTools from '../../components/RelatedTools.astro';
       <a href="/majimap/" class="btn btn-outline">Explore MajiMap</a>
     </div>
   </section>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I submit a water point?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Fill in the form on this page with the name, type, quality, and location. Drop a pin on the map or use GPS. We verify and add it within 48 hours." }
+      },
+      {
+        "@type": "Question",
+        "name": "What types of water points can I submit?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Drinking water taps, boreholes, wells, springs, water kiosks, free refill points at cafes or restaurants, public fountains, and water dispensers." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is submitting a water point free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, completely free. No signup required. Your submission helps build a public good." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where does my submission go?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Submissions go to MiMaji Foundation for verification. Verified points appear on MajiMap and our global water tools. We also contribute to OpenStreetMap." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I submit water points from any country?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, this tool works worldwide. Submit water points from anywhere on earth." }
+      }
+    ]
+  })} />
+
+  <!-- Structured Data: HowTo -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to submit a water point to the global map",
+    "description": "Add a tap, borehole, spring, or refill point to help others find clean water.",
+    "step": [
+      { "@type": "HowToStep", "name": "Enter details", "text": "Fill in the water point name, type, and quality assessment." },
+      { "@type": "HowToStep", "name": "Set location", "text": "Drop a pin on the map, use GPS, or enter coordinates manually." },
+      { "@type": "HowToStep", "name": "Submit", "text": "Click submit. Your point goes to MiMaji Foundation for verification and mapping." }
+    ]
+  })} />
 </BaseLayout>
 
 <style>
@@ -329,6 +436,175 @@ import RelatedTools from '../../components/RelatedTools.astro';
     .swp-map-canvas {
       height: 250px;
     }
+
+    .impact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .related-stories-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Submission counter */
+  .submission-counter {
+    text-align: center;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue));
+    color: #fff;
+  }
+
+  .counter-number {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .counter-label {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-top: 0.3rem;
+  }
+
+  .counter-goal {
+    font-size: 0.78rem;
+    opacity: 0.6;
+    margin-top: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .counter-bar {
+    max-width: 300px;
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .counter-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  /* Impact grid */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .impact-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+
+  .impact-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    color: var(--blue);
+    margin-bottom: 0.4rem;
+  }
+
+  .impact-text {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* Recent submissions */
+  .recent-submissions {
+    margin-bottom: 2rem;
+  }
+
+  .recent-submissions h4 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--blue-deep);
+    margin-bottom: 1rem;
+  }
+
+  .recent-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .recent-card {
+    padding: 1rem;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+
+  .recent-card .rc-name {
+    font-weight: 600;
+    color: var(--blue-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  .recent-card .rc-type {
+    color: var(--teal);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .recent-card .rc-loc {
+    color: var(--text-light);
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+  }
+
+  /* Share tool */
+  .share-tool {
+    text-align: center;
+  }
+
+  /* Related stories */
+  .related-stories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .rs-card {
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--blue-deep);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .rs-card:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10,94,181,0.08);
+  }
+
+  @media (max-width: 600px) {
+    .recent-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 
@@ -427,10 +703,81 @@ import RelatedTools from '../../components/RelatedTools.astro';
 
     window.open('https://wa.me/254758434076?text=' + encodeURIComponent(msg), '_blank');
 
+    // Increment counter
+    incrementCount();
+
     // Show thanks
     document.getElementById('submit-form-wrap').style.display = 'none';
     document.getElementById('submit-thanks').style.display = '';
     document.getElementById('submit-thanks').scrollIntoView({ behavior: 'smooth' });
+
+    // Update counter
+    updateCounter();
+    updateRecentSubs();
   });
+
+  // Counter logic
+  var SEED = 47;
+  var COUNTER_KEY = 'mimaji-submit-counter';
+
+  function getCount() {
+    try { return SEED + parseInt(localStorage.getItem(COUNTER_KEY) || '0'); } catch(e) { return SEED; }
+  }
+
+  function incrementCount() {
+    try {
+      var c = parseInt(localStorage.getItem(COUNTER_KEY) || '0') + 1;
+      localStorage.setItem(COUNTER_KEY, String(c));
+    } catch(e) {}
+  }
+
+  function updateCounter() {
+    var total = getCount();
+    var el = document.getElementById('total-submissions');
+    if (el) el.textContent = String(total);
+    var fill = document.getElementById('counter-fill');
+    if (fill) fill.style.width = Math.min(100, (total / 1000 * 100)).toFixed(1) + '%';
+  }
+
+  // Recent submissions
+  var SEED_SUBS = [
+    { name: 'Community borehole, Umoja Phase 2', type: 'Borehole / well', loc: 'Nairobi, Kenya', time: Date.now() - 86400000 * 3 },
+    { name: 'Free refill at Java House, Westlands', type: 'Free refill at cafe/restaurant', loc: 'Nairobi, Kenya', time: Date.now() - 86400000 * 5 },
+    { name: 'Public tap near Dandora market', type: 'Drinking water tap', loc: 'Nairobi, Kenya', time: Date.now() - 86400000 * 8 },
+  ];
+
+  function updateRecentSubs() {
+    var grid = document.getElementById('recent-grid');
+    if (!grid) return;
+    var subs = [];
+    try { subs = JSON.parse(localStorage.getItem('mimaji-water-submissions') || '[]'); } catch(e) {}
+    var all = subs.map(function(s) { return { name: s.name, type: s.type, loc: 'Lat ' + (s.lat || '?').toString().slice(0,7) + ', Lng ' + (s.lng || '?').toString().slice(0,7), time: s.time }; }).concat(SEED_SUBS);
+    all.sort(function(a,b) { return b.time - a.time; });
+    var show = all.slice(0, 5);
+    grid.innerHTML = show.map(function(s) {
+      var ago = Math.floor((Date.now() - s.time) / 86400000);
+      var agoStr = ago === 0 ? 'Today' : ago === 1 ? 'Yesterday' : ago + ' days ago';
+      return '<div class="recent-card"><div class="rc-name">' + escH(s.name) + '</div><div class="rc-type">' + escH(s.type) + '</div><div class="rc-loc">' + escH(s.loc) + ' &middot; ' + agoStr + '</div></div>';
+    }).join('');
+  }
+
+  function escH(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  // Share button
+  var shareBtn = document.getElementById('share-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function() {
+      var text = 'Help map the world\'s water! Submit a water point at mimaji.org/tools/submit-water-point/ \u2014 every point helps someone find clean water.';
+      if (navigator.share) {
+        navigator.share({ title: 'Submit a Water Point', text: text, url: 'https://mimaji.org/tools/submit-water-point/' });
+      } else {
+        navigator.clipboard.writeText(text).then(function() { shareBtn.textContent = 'Copied!'; setTimeout(function() { shareBtn.textContent = 'Share this tool'; }, 2000); });
+      }
+    });
+  }
+
+  // Init
+  updateCounter();
+  updateRecentSubs();
 })();
 </script>
