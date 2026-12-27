@@ -147,6 +147,18 @@ const pageKeywords = story.data.tags
       )}
     </div>
   </article>
+
+  <div class="article-inner" style="max-width:720px;margin:0 auto;padding:0 2rem;">
+    <div class="story-tools-banner">
+      <h4>Try our free water tools</h4>
+      <div class="stb-links">
+        <a href="/tools/find-water/">Find Water Near Me</a>
+        <a href="/tools/water-quality-check/">Check Water Quality</a>
+        <a href="/tools/submit-water-point/">Submit a Water Point</a>
+        <a href="/tools/report-card/">Water Report Card</a>
+      </div>
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
@@ -360,5 +372,41 @@ const pageKeywords = story.data.tags
     .article-nav {
       grid-template-columns: 1fr;
     }
+  }
+
+  .story-tools-banner {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: var(--sand, #FAF6F0);
+    border: 1px solid var(--border, #e8ecf1);
+  }
+
+  .story-tools-banner h4 {
+    font-family: var(--serif, Georgia);
+    font-size: 1rem;
+    color: var(--blue-deep, #062E5A);
+    margin-bottom: 0.8rem;
+  }
+
+  .stb-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .stb-links a {
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    background: var(--blue, #0A5EB5);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .stb-links a:hover {
+    background: var(--blue-deep, #062E5A);
   }
 </style>

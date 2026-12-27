@@ -1,0 +1,620 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+---
+
+<BaseLayout
+  title="Water Knowledge Quiz"
+  description="Test your water knowledge with 15 questions on water quality, the global water crisis, and practical water safety skills. Learn as you go. Free, instant, shareable."
+  keywords="water quiz, water knowledge test, water crisis quiz, WASH quiz, water quality quiz, water facts quiz, clean water quiz, water education"
+>
+  <section class="page-hero">
+    <div class="hero-badge">Global Tool</div>
+    <h1>Water <em>Quiz</em></h1>
+    <p>15 questions. Test what you know about water access, quality, and safety.</p>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path d="M0,60 C360,100 720,20 1080,60 C1260,80 1380,50 1440,60 L1440,100 L0,100Z" fill="white"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <!-- Progress bar -->
+      <div class="quiz-progress" id="quiz-progress">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-label" id="progress-label">Question 1 of 15</span>
+      </div>
+
+      <!-- Question area -->
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback" style="display:none;"></div>
+        <button class="quiz-next" id="quiz-next" style="display:none;">Next Question &rarr;</button>
+      </div>
+
+      <!-- Start screen -->
+      <div class="quiz-start" id="quiz-start">
+        <div class="start-icon">💧</div>
+        <h2>Ready to test your water knowledge?</h2>
+        <p>15 questions about water quality, the global water crisis, and practical safety skills. Learn something new with every answer.</p>
+        <button class="quiz-begin" id="quiz-begin">Start Quiz</button>
+      </div>
+
+      <!-- Results screen -->
+      <div class="quiz-results" id="quiz-results" style="display:none;">
+        <div class="result-badge" id="result-badge"></div>
+        <div class="result-score" id="result-score"></div>
+        <div class="result-grade" id="result-grade"></div>
+        <div class="result-message" id="result-message"></div>
+        <div class="result-actions">
+          <button class="quiz-share" id="quiz-share">Share My Score</button>
+          <button class="quiz-retry" id="quiz-retry">Try Again</button>
+        </div>
+        <div class="result-cta">
+          <p>Want to make a real difference?</p>
+          <a href="/tools/submit-water-point/" class="btn btn-primary">Submit a Water Point &rarr;</a>
+          <a href="/tools/find-water/" class="btn btn-outline-dark">Find Water Near You &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <RelatedTools current="water-quiz" />
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <Comments pageId="water-quiz" />
+    </div>
+  </section>
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MiMaji Water Knowledge Quiz",
+    "url": "https://mimaji.org/tools/water-quiz/",
+    "description": "Test your knowledge about water quality, the global water crisis, and practical water safety with 15 questions.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "creator": { "@id": "https://mimaji.org/#organization" }
+  })} />
+</BaseLayout>
+
+<style>
+  .quiz-progress {
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.4rem;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+
+  .quiz-card {
+    display: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .quiz-question {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--blue-deep);
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .quiz-option {
+    display: block;
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: 48px;
+  }
+
+  .quiz-option:hover {
+    border-color: var(--blue);
+    background: var(--blue-light);
+  }
+
+  .quiz-option.correct {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #15803d;
+    font-weight: 600;
+  }
+
+  .quiz-option.wrong {
+    border-color: #dc3545;
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  .quiz-option.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .quiz-option.disabled.correct {
+    opacity: 1;
+  }
+
+  .quiz-feedback {
+    margin-top: 1.2rem;
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .quiz-feedback.correct-fb {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+  }
+
+  .quiz-feedback.wrong-fb {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+
+  .quiz-feedback a {
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .quiz-next {
+    margin-top: 1.2rem;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    border: none;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .quiz-next:hover { background: var(--blue-deep); }
+
+  /* Start screen */
+  .quiz-start {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+  }
+
+  .start-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-start h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.8rem;
+  }
+
+  .quiz-start p {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .quiz-begin {
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    border: none;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .quiz-begin:hover {
+    background: var(--blue-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(10, 94, 181, 0.25);
+  }
+
+  /* Results */
+  .quiz-results {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .result-badge {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+    animation: badgePop 0.5s ease;
+  }
+
+  @keyframes badgePop {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .result-score {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.3rem;
+  }
+
+  .result-grade {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    display: inline-block;
+  }
+
+  .result-message {
+    font-size: 0.92rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .result-actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .quiz-share, .quiz-retry {
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .quiz-share {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .quiz-share:hover { background: #158a7d; }
+
+  .quiz-retry {
+    background: var(--white);
+    color: var(--blue);
+    border: 2px solid var(--blue);
+  }
+
+  .quiz-retry:hover { background: var(--blue-light); }
+
+  .result-cta {
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: var(--sand, #FAF6F0);
+    border: 1px solid var(--border);
+  }
+
+  .result-cta p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+
+  .result-cta a {
+    margin: 0 0.3rem;
+  }
+
+  @media (max-width: 600px) {
+    .quiz-card {
+      padding: 1.5rem;
+    }
+
+    .quiz-question {
+      font-size: 1.1rem;
+    }
+
+    .quiz-option {
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+    }
+  }
+</style>
+
+<script is:inline>
+(function() {
+  var questions = [
+    {
+      q: "How many people in Sub-Saharan Africa lack access to safe drinking water?",
+      opts: ["100 million", "200 million", "400 million", "600 million"],
+      correct: 2,
+      fact: "Over 400 million people in Sub-Saharan Africa lack safe water access, the highest of any region (WHO/UNICEF JMP).",
+      link: "/the-problem/"
+    },
+    {
+      q: "What does TDS stand for in water testing?",
+      opts: ["Total Dissolved Solids", "Total Daily Supply", "Treated Drinking Source", "Turbidity Detection System"],
+      correct: 0,
+      fact: "TDS measures all dissolved minerals, salts, and metals in water. Higher TDS means more dissolved substances.",
+      link: "/tools/water-quality-check/"
+    },
+    {
+      q: "What is the WHO recommended maximum TDS for safe drinking water?",
+      opts: ["100 mg/L", "300 mg/L", "600 mg/L", "1,000 mg/L"],
+      correct: 2,
+      fact: "WHO recommends TDS below 600 mg/L for good quality drinking water. Above 1,000 is generally unpalatable.",
+      link: "/tools/water-quality-check/"
+    },
+    {
+      q: "How much more do Kibera residents pay for water compared to Karen residents in Nairobi?",
+      opts: ["2 times more", "5 times more", "10 times more", "20 times more"],
+      correct: 2,
+      fact: "Kibera residents pay up to 10x more per litre than Karen households, despite earning far less. This is the price gap MajiMap makes visible.",
+      link: "/majimap/"
+    },
+    {
+      q: "What percentage of rural water points in Sub-Saharan Africa fail within 5 years of installation?",
+      opts: ["10%", "25%", "50%", "75%"],
+      correct: 2,
+      fact: "50% of rural water points fail within 5 years (RWSN, 2021). The problem isn't building wells, it's maintaining them.",
+      link: "/the-problem/"
+    },
+    {
+      q: "Which of these is the most reliable water purification method for households?",
+      opts: ["Letting it settle", "Adding salt", "Boiling", "Stirring vigorously"],
+      correct: 2,
+      fact: "Boiling water for at least 1 minute kills virtually all pathogens. It's the cheapest and most reliable method available to any household.",
+      link: "/stories/how-to-purify-water-at-home/"
+    },
+    {
+      q: "What does WASH stand for?",
+      opts: ["A cleaning product brand", "Water, Sanitation and Hygiene", "Western Africa Safe Homes", "Water Access and Safe Housing"],
+      correct: 1,
+      fact: "WASH stands for Water, Sanitation and Hygiene. It's the global framework used by WHO, UNICEF, and NGOs to address the water crisis.",
+      link: "/programs/"
+    },
+    {
+      q: "Which UN Sustainable Development Goal focuses on clean water and sanitation?",
+      opts: ["SDG 3", "SDG 5", "SDG 6", "SDG 11"],
+      correct: 2,
+      fact: "SDG 6: 'Ensure availability and sustainable management of water and sanitation for all.' MiMaji Foundation's core mission aligns directly with this goal.",
+      link: "/impact/"
+    },
+    {
+      q: "How long do women and girls in rural East Africa typically walk each day to collect water?",
+      opts: ["30 minutes", "2 hours", "6+ hours", "12 hours"],
+      correct: 2,
+      fact: "Women and girls walk 6+ hours daily for water in many rural East African communities, sacrificing education and economic opportunity.",
+      link: "/the-problem/"
+    },
+    {
+      q: "In a coliform bacteria test, what colour indicates contamination?",
+      opts: ["Blue", "Green", "Yellow", "Red"],
+      correct: 2,
+      fact: "A yellow result in a Colilert or similar coliform test indicates the presence of E. coli or total coliforms, meaning the water is unsafe to drink.",
+      link: "/tools/water-quality-check/"
+    },
+    {
+      q: "What is the WHO recommended safe pH range for drinking water?",
+      opts: ["2.0 - 4.0", "6.5 - 8.5", "9.0 - 11.0", "12.0 - 14.0"],
+      correct: 1,
+      fact: "WHO recommends pH 6.5 to 8.5 for safe drinking water. Below 6.5 is acidic and can leach metals from pipes. Above 8.5 tastes flat.",
+      link: "/tools/water-quality-check/"
+    },
+    {
+      q: "Which kills more children under 5 in Africa annually: malaria or waterborne diseases?",
+      opts: ["Malaria", "Waterborne diseases", "They are roughly equal", "Neither is a major cause"],
+      correct: 1,
+      fact: "Waterborne diseases (diarrhoea, cholera, typhoid) kill more children under 5 in Africa than malaria. Most of these deaths are entirely preventable with clean water.",
+      link: "/the-problem/"
+    },
+    {
+      q: "What does MiMaji Foundation's MajiMap show?",
+      opts: ["Weather forecasts", "Traffic conditions", "Water pricing and quality data", "School locations"],
+      correct: 2,
+      fact: "MajiMap maps water pricing, quality, and access points across Nairobi. It makes water inequality visible and actionable.",
+      link: "/majimap/"
+    },
+    {
+      q: "How can you check water quality at home without a testing meter?",
+      opts: ["Taste it carefully", "Check colour, smell, and clarity", "Shake the bottle", "You can't without a meter"],
+      correct: 1,
+      fact: "Visual checks (colour, smell, clarity, sediment) can flag major contamination. MiMaji's Water Quality Checker has a no-meter visual check mode.",
+      link: "/tools/water-quality-check/"
+    },
+    {
+      q: "What is the cheapest way to make water safe to drink at home?",
+      opts: ["Buy a water filter", "Boiling", "UV lamp purifier", "Reverse osmosis system"],
+      correct: 1,
+      fact: "Boiling costs only fuel. It kills bacteria, viruses, and parasites. It's the most accessible method for any household worldwide.",
+      link: "/stories/how-to-purify-water-at-home/"
+    }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var answered = false;
+
+  var startEl = document.getElementById('quiz-start');
+  var cardEl = document.getElementById('quiz-card');
+  var questionEl = document.getElementById('quiz-question');
+  var optionsEl = document.getElementById('quiz-options');
+  var feedbackEl = document.getElementById('quiz-feedback');
+  var nextEl = document.getElementById('quiz-next');
+  var progressFill = document.getElementById('progress-fill');
+  var progressLabel = document.getElementById('progress-label');
+  var progressWrap = document.getElementById('quiz-progress');
+  var resultsEl = document.getElementById('quiz-results');
+
+  progressWrap.style.display = 'none';
+
+  document.getElementById('quiz-begin').addEventListener('click', function() {
+    startEl.style.display = 'none';
+    cardEl.style.display = 'block';
+    progressWrap.style.display = 'block';
+    showQuestion();
+  });
+
+  function showQuestion() {
+    answered = false;
+    var q = questions[current];
+    questionEl.textContent = q.q;
+    feedbackEl.style.display = 'none';
+    nextEl.style.display = 'none';
+    progressFill.style.width = ((current) / questions.length * 100) + '%';
+    progressLabel.textContent = 'Question ' + (current + 1) + ' of ' + questions.length;
+
+    optionsEl.innerHTML = '';
+    q.opts.forEach(function(opt, i) {
+      var btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.addEventListener('click', function() { selectAnswer(i); });
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    var q = questions[current];
+    var btns = optionsEl.querySelectorAll('.quiz-option');
+
+    btns.forEach(function(btn, i) {
+      btn.classList.add('disabled');
+      if (i === q.correct) btn.classList.add('correct');
+      if (i === idx && idx !== q.correct) btn.classList.add('wrong');
+    });
+
+    var isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    feedbackEl.style.display = 'block';
+    feedbackEl.className = 'quiz-feedback ' + (isCorrect ? 'correct-fb' : 'wrong-fb');
+    feedbackEl.innerHTML = (isCorrect ? '<strong>Correct!</strong> ' : '<strong>Not quite.</strong> ') +
+      q.fact +
+      (q.link ? ' <a href="' + q.link + '">Learn more &rarr;</a>' : '');
+
+    nextEl.style.display = 'inline-block';
+    nextEl.textContent = current < questions.length - 1 ? 'Next Question \u2192' : 'See My Results \u2192';
+  }
+
+  nextEl.addEventListener('click', function() {
+    current++;
+    if (current < questions.length) {
+      showQuestion();
+    } else {
+      showResults();
+    }
+  });
+
+  function showResults() {
+    cardEl.style.display = 'none';
+    progressWrap.style.display = 'none';
+    resultsEl.style.display = 'block';
+
+    var pct = Math.round(score / questions.length * 100);
+    var badge, grade, gradeColor, message;
+
+    if (pct >= 90) {
+      badge = '🏆'; grade = 'Water Expert'; gradeColor = '#16a34a';
+      message = 'Incredible! You know more about water than most professionals. Help spread this knowledge.';
+    } else if (pct >= 70) {
+      badge = '💧'; grade = 'Water Champion'; gradeColor = '#0A5EB5';
+      message = 'Great score! You have strong water knowledge. A few more facts and you are an expert.';
+    } else if (pct >= 50) {
+      badge = '🌊'; grade = 'Water Aware'; gradeColor = '#F4A930';
+      message = 'Good start! You know the basics. Explore our tools and stories to learn more.';
+    } else {
+      badge = '🔬'; grade = 'Water Learner'; gradeColor = '#dc3545';
+      message = 'Every expert starts somewhere. Check out our stories and tools to build your water knowledge.';
+    }
+
+    document.getElementById('result-badge').textContent = badge;
+    document.getElementById('result-score').textContent = score + ' / ' + questions.length;
+    var gradeEl = document.getElementById('result-grade');
+    gradeEl.textContent = grade;
+    gradeEl.style.background = gradeColor + '18';
+    gradeEl.style.color = gradeColor;
+    document.getElementById('result-message').textContent = message;
+
+    // Save best score
+    try {
+      var best = parseInt(localStorage.getItem('mimaji-quiz-best') || '0');
+      if (score > best) localStorage.setItem('mimaji-quiz-best', String(score));
+    } catch(e) {}
+  }
+
+  document.getElementById('quiz-share').addEventListener('click', function() {
+    var text = 'I scored ' + score + '/15 on the MiMaji Water Quiz! Test your knowledge: mimaji.org/tools/water-quiz/';
+    if (navigator.share) {
+      navigator.share({ title: 'Water Quiz Result', text: text, url: 'https://mimaji.org/tools/water-quiz/' });
+    } else {
+      navigator.clipboard.writeText(text).then(function() { alert('Copied to clipboard!'); });
+    }
+  });
+
+  document.getElementById('quiz-retry').addEventListener('click', function() {
+    current = 0;
+    score = 0;
+    resultsEl.style.display = 'none';
+    cardEl.style.display = 'block';
+    progressWrap.style.display = 'block';
+    showQuestion();
+  });
+})();
+</script>

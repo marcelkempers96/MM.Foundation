@@ -781,3 +781,46 @@ section {
     font-size: 2rem;
   }
 }
+
+/* ===== Featured Story Card ===== */
+.featured-story-card {
+  margin: 2rem 0 1.5rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 12px;
+  background: var(--blue-light);
+  border: 1px solid var(--border);
+}
+
+.fs-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.fs-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.fs-link strong {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--blue-deep);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.fs-link span {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.fs-link:hover strong {
+  color: var(--blue);
+}
