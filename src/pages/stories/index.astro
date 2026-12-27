@@ -38,14 +38,34 @@ const categoryColors: Record<string, string> = {
 
   <section>
     <div class="section-inner">
+      <div class="stories-toolbar">
+        <input type="text" id="story-search" class="story-search" placeholder="Search stories..." aria-label="Search stories" />
+        <div class="category-filter" id="category-filter">
+          <button class="cat-btn active" data-cat="all">All ({allStories.length})</button>
+          <button class="cat-btn" data-cat="explainer">Explainers</button>
+          <button class="cat-btn" data-cat="data">Data</button>
+          <button class="cat-btn" data-cat="community">Community</button>
+          <button class="cat-btn" data-cat="impact">Impact</button>
+          <button class="cat-btn" data-cat="news">News</button>
+        </div>
+      </div>
+
+      <div class="stories-count" id="stories-count">{allStories.length} stories</div>
+
       {allStories.length === 0 ? (
         <div class="empty-state">
           <p>Stories coming soon. Follow us on social media for the latest updates.</p>
         </div>
       ) : (
-        <div class="stories-grid fade-in">
-          {allStories.map(story => (
-            <a href={`/stories/${story.id.replace(/\.md$/, '')}/`} class="story-card">
+        <div class="stories-grid" id="stories-grid">
+          {allStories.map((story, i) => (
+            <a
+              href={`/stories/${story.id.replace(/\.md$/, '')}/`}
+              class={`story-card ${i >= 20 ? 'hidden-story' : ''}`}
+              data-idx={i}
+              data-cat={story.data.category}
+              data-title={story.data.title.toLowerCase()}
+            >
               {story.data.image && (
                 <div class="story-image">
                   <img src={story.data.image} alt={story.data.imageAlt || story.data.title} loading="lazy" decoding="async" />
@@ -69,6 +89,12 @@ const categoryColors: Record<string, string> = {
           ))}
         </div>
       )}
+
+      <div class="load-more-wrap" id="load-more-wrap">
+        <button id="load-more-btn" class="btn btn-outline-dark">
+          Show more stories ({Math.max(0, allStories.length - 20)} more)
+        </button>
+      </div>
     </div>
   </section>
 
@@ -94,6 +120,65 @@ const categoryColors: Record<string, string> = {
 </BaseLayout>
 
 <style>
+  .stories-toolbar {
+    margin-bottom: 1.5rem;
+  }
+
+  .story-search {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--white);
+    margin-bottom: 1rem;
+    outline: none;
+  }
+
+  .story-search:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(10, 94, 181, 0.1);
+  }
+
+  .category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cat-btn {
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .cat-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .cat-btn.active {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+  }
+
+  .stories-count {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+
   .stories-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -115,6 +200,10 @@ const categoryColors: Record<string, string> = {
   .story-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 40px rgba(10, 94, 181, 0.1);
+  }
+
+  .hidden-story {
+    display: none;
   }
 
   .story-image {
@@ -169,6 +258,11 @@ const categoryColors: Record<string, string> = {
     color: var(--text-light);
   }
 
+  .load-more-wrap {
+    text-align: center;
+    margin-top: 2.5rem;
+  }
+
   .empty-state {
     text-align: center;
     padding: 4rem 2rem;
@@ -181,3 +275,83 @@ const categoryColors: Record<string, string> = {
     }
   }
 </style>
+
+<script is:inline>
+(function() {
+  var allCards = document.querySelectorAll('.story-card');
+  var total = allCards.length;
+  var shown = Math.min(20, total);
+  var currentCat = 'all';
+  var currentSearch = '';
+  var btn = document.getElementById('load-more-btn');
+  var wrap = document.getElementById('load-more-wrap');
+  var countEl = document.getElementById('stories-count');
+
+  if (total <= 20 && wrap) wrap.style.display = 'none';
+
+  function applyFilters() {
+    var visibleCount = 0;
+    var matchCount = 0;
+    allCards.forEach(function(card) {
+      var cat = card.dataset.cat;
+      var title = card.dataset.title || '';
+      var catMatch = currentCat === 'all' || cat === currentCat;
+      var searchMatch = !currentSearch || title.indexOf(currentSearch) !== -1;
+      var match = catMatch && searchMatch;
+      if (match) {
+        matchCount++;
+        if (matchCount <= shown) {
+          card.style.display = '';
+          card.classList.remove('hidden-story');
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+          card.classList.add('hidden-story');
+        }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    if (countEl) countEl.textContent = matchCount + ' stories';
+    if (wrap) {
+      if (matchCount > shown) {
+        wrap.style.display = '';
+        if (btn) btn.textContent = 'Show more (' + (matchCount - shown) + ' more)';
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
+  }
+
+  // Load more button
+  if (btn) btn.addEventListener('click', function() {
+    shown += 20;
+    applyFilters();
+  });
+
+  // Category filter
+  document.querySelectorAll('.cat-btn').forEach(function(b) {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('.cat-btn').forEach(function(x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      currentCat = b.dataset.cat;
+      shown = 20;
+      applyFilters();
+    });
+  });
+
+  // Search
+  var searchInput = document.getElementById('story-search');
+  if (searchInput) {
+    var debounce;
+    searchInput.addEventListener('input', function() {
+      clearTimeout(debounce);
+      debounce = setTimeout(function() {
+        currentSearch = searchInput.value.trim().toLowerCase();
+        shown = 20;
+        applyFilters();
+      }, 200);
+    });
+  }
+})();
+</script>
