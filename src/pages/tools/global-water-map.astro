@@ -28,7 +28,7 @@ import RelatedTools from '../../components/RelatedTools.astro';
           <button id="gmap-search-btn">Search</button>
           <button id="gmap-locate-btn" title="My location">📍</button>
         </div>
-        <div class="gmap-status" id="gmap-status">Zoom into any area to load water points</div>
+        <div class="gmap-status" id="gmap-status">Zoom in closer to load water points (level 12+, currently 2)</div>
       </div>
 
       <div class="gmap-wrap">
@@ -83,7 +83,7 @@ import RelatedTools from '../../components/RelatedTools.astro';
 </BaseLayout>
 
 <style>
-  .tool-section { padding: 2rem 0 4rem; }
+  .tool-section { padding: 2rem var(--spacing-page, 1.5rem) 4rem; }
 
   .gmap-controls { margin-bottom: 1rem; }
 
@@ -91,11 +91,11 @@ import RelatedTools from '../../components/RelatedTools.astro';
     display: flex;
     gap: 0.5rem;
     margin-bottom: 0.8rem;
-    max-width: 600px;
   }
 
   .gmap-search input {
     flex: 1;
+    min-width: 0;
     padding: 0.75rem 1rem;
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -136,6 +136,7 @@ import RelatedTools from '../../components/RelatedTools.astro';
     font-size: 0.85rem;
     color: var(--text-light);
     padding: 0.4rem 0;
+    margin-bottom: 0.5rem;
   }
 
   .gmap-wrap {
