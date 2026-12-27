@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
 ---
 
 <BaseLayout
@@ -64,6 +65,7 @@ import Comments from '../../components/Comments.astro';
 
   <section>
     <div class="section-inner">
+    <RelatedTools current="global-water-map" />
       <Comments pageId="global-water-map" />
     </div>
   </section>

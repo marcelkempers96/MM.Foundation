@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Home"
-  description="MiMaji Foundation works to bring clean, safe, transparent water to every household in Nairobi and across East Africa. Water quality testing, community education, and the MajiMap data platform."
+  description="MiMaji Foundation: free water tools for the world. Find water near you, check water quality, explore MajiMap, calculate prices, and get your estate's water report card. 170+ articles on water access in Africa and beyond."
   keywords="clean water Kenya, water NGO Nairobi, MiMaji Foundation, water access East Africa, water transparency"
 >
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -210,6 +210,83 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     },
     "url": "https://mimaji.org/"
   })} />
+
+  <!-- SiteNavigationElement: all tools -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "SiteNavigationElement",
+    "name": "MiMaji Foundation Tools",
+    "hasPart": [
+      {"@type": "WebPage", "name": "Find Water Near Me", "url": "https://mimaji.org/tools/find-water/"},
+      {"@type": "WebPage", "name": "Water Quality Checker", "url": "https://mimaji.org/tools/water-quality-check/"},
+      {"@type": "WebPage", "name": "Global Water Map", "url": "https://mimaji.org/tools/global-water-map/"},
+      {"@type": "WebPage", "name": "MajiMap Nairobi", "url": "https://mimaji.org/majimap/"},
+      {"@type": "WebPage", "name": "Water Price Calculator", "url": "https://mimaji.org/tools/price-calculator/"},
+      {"@type": "WebPage", "name": "Water Report Card", "url": "https://mimaji.org/tools/report-card/"},
+      {"@type": "WebPage", "name": "Water Savings Calculator", "url": "https://mimaji.org/tools/savings-calculator/"},
+      {"@type": "WebPage", "name": "Kenya Water Map", "url": "https://mimaji.org/tools/kenya-water-map/"},
+      {"@type": "WebPage", "name": "County Water Dashboard", "url": "https://mimaji.org/tools/county-dashboard/"},
+      {"@type": "WebPage", "name": "Impact Tracker", "url": "https://mimaji.org/tools/impact-tracker/"},
+      {"@type": "WebPage", "name": "Submit Water Point", "url": "https://mimaji.org/tools/submit-water-point/"}
+    ]
+  })} />
+
+  <!-- BreadcrumbList: Home -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mimaji.org/"}
+    ]
+  })} />
+
+  <!-- FAQ for homepage -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can I find clean water near me?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use our free Find Water tool at mimaji.org/tools/find-water. It uses GPS to locate taps, boreholes, springs, and free refill points anywhere in the world. No app download needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I check if my water is safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use our Water Quality Checker at mimaji.org/tools/water-quality-check. Enter your TDS and pH readings, or use the visual check mode if you don't have a meter. Compares against WHO and 20 country-specific standards."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is MajiMap?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "MajiMap is a free public water data platform that maps water pricing, quality, and access points across Nairobi and Kenya. Built by MiMaji Foundation using data from OpenStreetMap and the Water Point Data Exchange."
+        }
+      }
+    ]
+  })} />
+
+  <!-- Internal links for crawlability -->
+  <div class="seo-links" aria-hidden="true">
+    <a href="/the-problem/">Water Crisis</a> · <a href="/about/">About</a> · <a href="/programs/">Programs</a> ·
+    <a href="/impact/">Impact</a> · <a href="/majimap/">MajiMap</a> · <a href="/tools/">Free Water Tools</a> ·
+    <a href="/tools/find-water/">Find Water Near Me</a> · <a href="/tools/water-quality-check/">Water Quality Checker</a> ·
+    <a href="/tools/global-water-map/">Global Water Map</a> · <a href="/tools/price-calculator/">Price Calculator</a> ·
+    <a href="/tools/report-card/">Report Card</a> · <a href="/tools/savings-calculator/">Savings Calculator</a> ·
+    <a href="/tools/county-dashboard/">County Dashboard</a> · <a href="/tools/kenya-water-map/">Kenya Water Map</a> ·
+    <a href="/tools/impact-tracker/">Impact Tracker</a> · <a href="/tools/submit-water-point/">Submit Water Point</a> ·
+    <a href="/know-your-water/">Know Your Water</a> · <a href="/stories/">Stories</a> ·
+    <a href="/take-action/">Take Action</a> · <a href="/partners/">Partners</a> ·
+    <a href="/water-in-schools/">Water in Schools</a> · <a href="/guides/">Free Guides</a> ·
+    <a href="/data/">Data &amp; Research</a> · <a href="/data/nairobi-water-prices/">Nairobi Prices</a> ·
+    <a href="/data/glossary/">WASH Glossary</a> · <a href="/contact/">Contact</a>
+  </div>
 </BaseLayout>
 
 <style>
@@ -481,6 +558,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       justify-content: center;
       text-align: center;
     }
+  }
+
+  /* SEO internal links */
+  .seo-links {
+    padding: 1rem 2rem;
+    font-size: 0.65rem;
+    color: #94a3b8;
+    line-height: 2;
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .seo-links a {
+    color: #64748b;
+    text-decoration: none;
+  }
+
+  .seo-links a:hover {
+    color: #0A5EB5;
   }
 </style>
 

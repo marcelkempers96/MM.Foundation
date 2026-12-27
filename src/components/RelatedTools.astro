@@ -1,0 +1,44 @@
+---
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+
+const allTools = [
+  { href: '/tools/find-water/', title: 'Find Water Near Me', desc: 'GPS-powered water finder', color: '#1A9E8F' },
+  { href: '/tools/water-quality-check/', title: 'Water Quality Checker', desc: 'Is your water safe?', color: '#16a34a' },
+  { href: '/tools/global-water-map/', title: 'Global Water Map', desc: 'Water points worldwide', color: '#0A5EB5' },
+  { href: '/tools/price-calculator/', title: 'Price Calculator', desc: 'What water really costs', color: '#F4A930' },
+  { href: '/tools/report-card/', title: 'Water Report Card', desc: 'Grade your area A-F', color: '#dc3545' },
+  { href: '/tools/savings-calculator/', title: 'Savings Calculator', desc: 'Save water and money', color: '#F4A930' },
+  { href: '/tools/impact-tracker/', title: 'Impact Tracker', desc: 'Track your water impact', color: '#16a34a' },
+  { href: '/tools/kenya-water-map/', title: 'Kenya Water Map', desc: '21K water points', color: '#0A5EB5' },
+  { href: '/tools/county-dashboard/', title: 'County Dashboard', desc: 'County-by-county stats', color: '#3DA5D9' },
+  { href: '/tools/submit-water-point/', title: 'Submit Water Point', desc: 'Add a point to the map', color: '#1A9E8F' },
+];
+
+const related = allTools.filter(t => !t.href.includes(current)).slice(0, 3);
+---
+
+<div class="related-tools">
+  <h3>Try Another Tool</h3>
+  <div class="related-grid">
+    {related.map(tool => (
+      <a href={tool.href} class="related-card" style={`border-left: 3px solid ${tool.color};`}>
+        <strong>{tool.title}</strong>
+        <span>{tool.desc}</span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .related-tools { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .related-tools h3 { font-family: var(--serif); font-size: 1.2rem; color: var(--blue-deep); margin-bottom: 1rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .related-card { padding: 1rem; border-radius: 10px; background: var(--sand, #FAF6F0); text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 0.3rem; transition: transform 0.2s; }
+  .related-card:hover { transform: translateY(-2px); }
+  .related-card strong { font-size: 0.9rem; color: var(--blue-deep); }
+  .related-card span { font-size: 0.78rem; color: var(--text-light); }
+  @media (max-width: 600px) { .related-grid { grid-template-columns: 1fr; } }
+</style>
