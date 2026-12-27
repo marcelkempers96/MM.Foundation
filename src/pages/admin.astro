@@ -195,6 +195,40 @@
     .activity-item .path { color: var(--white); font-weight: 500; }
     .activity-item .time { color: var(--text-light); }
 
+    /* Dashboard buttons */
+    .dash-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .dash-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.4rem; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      color: #cbd5e1; font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s; cursor: pointer;
+    }
+    .dash-btn:hover { border-color: var(--blue); color: var(--white); }
+    .dash-btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .dash-btn.primary:hover { background: #158a7e; }
+    .section-sub { font-size: 0.78rem; color: #64748b; margin-top: 1.2rem; margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+
+    /* Tool usage grid */
+    .tool-usage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    .tool-usage-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.6rem 0.8rem; border-radius: 8px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .tu-name { color: #94a3b8; }
+    .tu-count { color: var(--teal); font-weight: 700; font-size: 0.9rem; }
+    .tu-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 0.3rem; overflow: hidden; }
+    .tu-fill { height: 100%; background: var(--teal); border-radius: 2px; transition: width 0.5s; }
+
+    /* 7-day chart */
+    .chart-7day { display: flex; align-items: flex-end; gap: 4px; height: 100px; padding-top: 0.5rem; }
+    .chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .chart-bar { width: 100%; background: var(--teal); border-radius: 3px 3px 0 0; min-height: 2px; transition: height 0.5s; }
+    .chart-label { font-size: 0.6rem; color: #64748b; }
+    .chart-count { font-size: 0.65rem; color: var(--teal); font-weight: 600; }
+
     @media (max-width: 768px) {
       .dashboard.active { flex-direction: column; }
       .sidebar { width: 100%; min-height: auto; flex-direction: row; align-items: center; padding: 0.8rem; overflow-x: auto; }
@@ -234,10 +268,11 @@
     </div>
     <nav class="sidebar-nav">
       <a href="#overview" class="sidebar-link active"><span class="icon">◉</span> Overview</a>
-      <a href="#guides" class="sidebar-link"><span class="icon">◈</span> Guide Downloads</a>
-      <a href="#health" class="sidebar-link"><span class="icon">◆</span> Site Health</a>
+      <a href="#analytics" class="sidebar-link"><span class="icon">📊</span> Traffic</a>
+      <a href="#forms" class="sidebar-link"><span class="icon">✉</span> Messages</a>
+      <a href="#activity" class="sidebar-link"><span class="icon">📈</span> Page Views</a>
+      <a href="#health" class="sidebar-link"><span class="icon">✓</span> Site Health</a>
       <a href="#links" class="sidebar-link"><span class="icon">↗</span> Quick Links</a>
-      <a href="#activity" class="sidebar-link"><span class="icon">◇</span> Activity</a>
       <a href="/" class="sidebar-link"><span class="icon">←</span> Back to Site</a>
     </nav>
     <button class="sidebar-logout" id="logout-btn">Log out</button>
@@ -255,18 +290,18 @@
       <div class="stats-grid">
         <div class="stat-card">
           <div class="label">Pages</div>
-          <div class="value">450+</div>
+          <div class="value">736</div>
           <div class="sub">All indexed</div>
         </div>
         <div class="stat-card">
           <div class="label">Blog Stories</div>
-          <div class="value">105</div>
+          <div class="value">200</div>
           <div class="sub">SEO-optimized</div>
         </div>
         <div class="stat-card">
           <div class="label">Tools</div>
-          <div class="value">5</div>
-          <div class="sub">Interactive</div>
+          <div class="value">11</div>
+          <div class="sub">Interactive, global</div>
         </div>
         <div class="stat-card">
           <div class="label">Data Points</div>
@@ -275,7 +310,7 @@
         </div>
         <div class="stat-card">
           <div class="label">Outreach Templates</div>
-          <div class="value">60</div>
+          <div class="value">95+</div>
           <div class="sub">Ready to post</div>
         </div>
         <div class="stat-card">
@@ -286,51 +321,59 @@
       </div>
     </div>
 
-    <!-- ANALYTICS -->
-    <div class="section-block" id="analytics" style="border: 2px solid var(--teal); background: linear-gradient(135deg, var(--card), #1a2435);">
-      <div class="section-title" style="color: var(--teal);">Analytics (Live)</div>
-      <p style="font-size:0.85rem; color:#94a3b8; margin-bottom:1.2rem;">
-        Cloudflare Web Analytics is active. View real visitor data, top pages, countries, and referrers.
-      </p>
-      <div class="links-grid" style="margin-bottom:0;">
-        <a href="https://dash.cloudflare.com/?to=/:account/:zone/analytics/web-analytics" target="_blank" rel="noopener" class="link-card" style="background:var(--teal);color:#fff;border-color:var(--teal);">
-          <span class="icon">📊</span> View Live Analytics &rarr;
+    <!-- TRAFFIC & ANALYTICS -->
+    <div class="section-block" id="analytics">
+      <div class="section-title">Traffic &amp; Analytics</div>
+      <div class="dash-row">
+        <a href="https://dash.cloudflare.com/?to=/:account/:zone/analytics/web-analytics" target="_blank" rel="noopener" class="dash-btn primary">
+          📊 Open Cloudflare Analytics
         </a>
-        <a href="https://dash.cloudflare.com/?to=/:account/:zone/analytics/traffic" target="_blank" rel="noopener" class="link-card">
-          <span class="icon">📈</span> Traffic Overview
+        <a href="https://dash.cloudflare.com/?to=/:account/:zone/analytics/traffic" target="_blank" rel="noopener" class="dash-btn">
+          📈 Traffic Overview
         </a>
-        <a href="https://dash.cloudflare.com/?to=/:account/pages/view/mimaji-foundation" target="_blank" rel="noopener" class="link-card">
-          <span class="icon">☁</span> Pages Deployments
-        </a>
+      </div>
+      <div class="section-sub">Page views by tool (this device)</div>
+      <div class="tool-usage-grid" id="tool-usage">
+        <div class="tool-usage-item"><span class="tu-name">Loading...</span></div>
       </div>
     </div>
 
-    <!-- GUIDE DOWNLOADS -->
-    <div class="section-block" id="guides">
-      <div class="section-title">Guide Downloads &amp; Contact Form</div>
-      <p style="font-size:0.85rem; color:var(--text-light); margin-bottom:1rem;">
-        Emails collected when visitors download the MiMaji Water Guide. Data stored in Formspree.
-      </p>
-      <div class="stats-grid" style="margin-bottom:1rem;">
+    <!-- FORM SUBMISSIONS -->
+    <div class="section-block" id="forms">
+      <div class="section-title">Messages &amp; Signups</div>
+      <div class="dash-row">
+        <a href="https://formspree.io/f/xkokwopk" target="_blank" rel="noopener" class="dash-btn primary">
+          ✉ Open Formspree Inbox
+        </a>
+      </div>
+      <p style="font-size:0.82rem;color:#64748b;margin-top:0.8rem;">All contact form messages, guide download signups, and water point submissions go to Formspree. Click above to see names, emails, and messages.</p>
+      <div class="stats-grid" style="margin-top:1rem;">
         <div class="stat-card">
-          <div class="label">Total Signups</div>
+          <div class="label">Guide Signups</div>
           <div class="value" id="guide-count">0</div>
-          <div class="sub">This device (localStorage)</div>
+          <div class="sub">Tracked locally</div>
         </div>
         <div class="stat-card">
-          <div class="label">All Submissions</div>
-          <div class="value">→</div>
-          <div class="sub"><a href="https://formspree.io/f/xkokwopk" target="_blank" rel="noopener" style="color:var(--teal);">View on Formspree</a></div>
+          <div class="label">Water Points Submitted</div>
+          <div class="value" id="submit-count">0</div>
+          <div class="sub">Via form + WhatsApp</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Bottles Saved (community)</div>
+          <div class="value" id="bottles-count">0</div>
+          <div class="sub">From refill tracker</div>
         </div>
       </div>
-      <table class="guide-table" id="guide-table">
-        <thead>
-          <tr><th>Email</th><th>Downloaded</th><th>Time</th></tr>
-        </thead>
-        <tbody id="guide-tbody">
-          <tr><td colspan="3" style="color:var(--text-light);">Guide signups are stored in Formspree. Local records shown if available.</td></tr>
-        </tbody>
-      </table>
+    </div>
+
+    <!-- PAGE VIEWS CHART -->
+    <div class="section-block" id="activity">
+      <div class="section-title">Page Views (this device, last 7 days)</div>
+      <div class="chart-7day" id="chart-7day"></div>
+      <div class="section-sub" style="margin-top:1.5rem;">Recent visits</div>
+      <div class="activity-list" id="activity-list">
+        <div class="activity-item"><span class="path">No activity recorded yet</span></div>
+      </div>
     </div>
 
     <!-- SITE HEALTH -->
@@ -338,18 +381,18 @@
       <div class="section-title">Site Health</div>
       <div class="health-list">
         <div class="health-item"><span class="check">✓</span> SSL certificate active (Cloudflare)</div>
-        <div class="health-item"><span class="check">✓</span> Sitemap submitted (sitemap-index.xml)</div>
+        <div class="health-item"><span class="check">✓</span> Cloudflare Web Analytics enabled</div>
+        <div class="health-item"><span class="check">✓</span> Sitemap submitted (736 pages)</div>
         <div class="health-item"><span class="check">✓</span> robots.txt configured</div>
         <div class="health-item"><span class="check">✓</span> JSON-LD structured data (35+ schemas)</div>
-        <div class="health-item"><span class="check">✓</span> RSS feed active (/stories/rss.xml)</div>
-        <div class="health-item"><span class="check">✓</span> JSON feed active (/feed.json)</div>
+        <div class="health-item"><span class="check">✓</span> RSS + JSON feeds active</div>
         <div class="health-item"><span class="check">✓</span> IndexNow configured (Bing, Yandex)</div>
-        <div class="health-item"><span class="check">✓</span> Privacy policy (/privacy/)</div>
-        <div class="health-item"><span class="check">✓</span> Terms of use (/terms/)</div>
-        <div class="health-item"><span class="check">✓</span> security.txt (RFC 9116)</div>
-        <div class="health-item"><span class="check">✓</span> llms.txt (AI crawler discovery)</div>
-        <div class="health-item"><span class="check">✓</span> Web manifest (PWA ready)</div>
-        <div class="health-item"><span class="check">✓</span> OpenSearch XML</div>
+        <div class="health-item"><span class="check">✓</span> Privacy policy + Terms of use</div>
+        <div class="health-item"><span class="check">✓</span> security.txt + llms.txt</div>
+        <div class="health-item"><span class="check">✓</span> PWA manifest + OpenSearch</div>
+        <div class="health-item"><span class="check">✓</span> 200 blog stories published</div>
+        <div class="health-item"><span class="check">✓</span> 11 interactive tools live</div>
+        <div class="health-item"><span class="check">✓</span> 95+ outreach templates ready</div>
       </div>
     </div>
 
@@ -357,38 +400,18 @@
     <div class="section-block" id="links">
       <div class="section-title">Quick Links</div>
       <div class="links-grid">
-        <a href="https://dash.cloudflare.com" target="_blank" rel="noopener" class="link-card">
-          <span class="icon">☁</span> Cloudflare Dashboard
-        </a>
-        <a href="https://formspree.io/f/xkokwopk" target="_blank" rel="noopener" class="link-card">
-          <span class="icon">✉</span> Formspree Submissions
-        </a>
-        <a href="https://github.com/marcelkempers96/MM.Foundation" target="_blank" rel="noopener" class="link-card">
-          <span class="icon">◈</span> GitHub Repository
-        </a>
-        <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="link-card">
-          <span class="icon">G</span> Google Search Console
-        </a>
-        <a href="https://www.bing.com/webmasters" target="_blank" rel="noopener" class="link-card">
-          <span class="icon">B</span> Bing Webmaster Tools
-        </a>
-        <a href="/stories/rss.xml" target="_blank" class="link-card">
-          <span class="icon">◉</span> RSS Feed
-        </a>
-        <a href="/feed.json" target="_blank" class="link-card">
-          <span class="icon">{ }</span> JSON Feed
-        </a>
-        <a href="/sitemap-index.xml" target="_blank" class="link-card">
-          <span class="icon">◆</span> Sitemap XML
-        </a>
-      </div>
-    </div>
-
-    <!-- ACTIVITY -->
-    <div class="section-block" id="activity">
-      <div class="section-title">Recent Page Views (this device)</div>
-      <div class="activity-list" id="activity-list">
-        <div class="activity-item"><span class="path">No activity recorded yet</span></div>
+        <a href="https://dash.cloudflare.com" target="_blank" rel="noopener" class="link-card">☁ Cloudflare</a>
+        <a href="https://formspree.io/f/xkokwopk" target="_blank" rel="noopener" class="link-card">✉ Formspree</a>
+        <a href="https://github.com/marcelkempers96/MM.Foundation" target="_blank" rel="noopener" class="link-card">◈ GitHub</a>
+        <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="link-card">G Search Console</a>
+        <a href="https://www.bing.com/webmasters" target="_blank" rel="noopener" class="link-card">B Bing Webmasters</a>
+        <a href="/sitemap-index.xml" target="_blank" class="link-card">◆ Sitemap</a>
+        <a href="/stories/rss.xml" target="_blank" class="link-card">◉ RSS Feed</a>
+        <a href="/feed.json" target="_blank" class="link-card">{ } JSON Feed</a>
+        <a href="/tools/" class="link-card">🔧 All Tools</a>
+        <a href="/guides/" class="link-card">📖 Guides</a>
+        <a href="/data/" class="link-card">📊 Data Pages</a>
+        <a href="/stories/" class="link-card">📝 Stories</a>
       </div>
     </div>
   </div>
@@ -474,33 +497,102 @@
       var guideData = JSON.parse(localStorage.getItem('mimaji-guide-signups') || '[]');
       var countEl = document.getElementById('guide-count');
       if (countEl) countEl.textContent = String(guideData.length);
-
-      if (guideData.length > 0) {
-        var tbody = document.getElementById('guide-tbody');
-        tbody.innerHTML = '';
-        guideData.slice(-20).reverse().forEach(function (entry) {
-          var tr = document.createElement('tr');
-          tr.innerHTML =
-            '<td>' + (entry.email || 'Unknown') + '</td>' +
-            '<td>' + (entry.guide || 'Water Guide') + '</td>' +
-            '<td>' + (entry.time ? new Date(entry.time).toLocaleDateString('en-GB') : 'N/A') + '</td>';
-          tbody.appendChild(tr);
-        });
-      }
     } catch (e) {}
 
-    // Activity from localStorage
+    // Water point submissions
+    try {
+      var submissions = JSON.parse(localStorage.getItem('mimaji-water-submissions') || '[]');
+      var subEl = document.getElementById('submit-count');
+      if (subEl) subEl.textContent = String(submissions.length);
+    } catch (e) {}
+
+    // Bottles saved
+    try {
+      var bottles = parseInt(localStorage.getItem('mimaji-bottles-saved') || '0');
+      var botEl = document.getElementById('bottles-count');
+      if (botEl) botEl.textContent = String(bottles);
+    } catch (e) {}
+
+    // Tool usage breakdown
     try {
       var activity = JSON.parse(localStorage.getItem('mimaji-page-activity') || '[]');
+      var toolPaths = {
+        '/tools/find-water/': 'Find Water',
+        '/tools/water-quality-check/': 'Quality Checker',
+        '/tools/global-water-map/': 'Global Map',
+        '/tools/price-calculator/': 'Price Calculator',
+        '/tools/report-card/': 'Report Card',
+        '/tools/savings-calculator/': 'Savings Calculator',
+        '/tools/impact-tracker/': 'Impact Tracker',
+        '/tools/kenya-water-map/': 'Kenya Map',
+        '/tools/county-dashboard/': 'County Dashboard',
+        '/tools/submit-water-point/': 'Submit Point',
+        '/majimap/': 'MajiMap',
+        '/guides/': 'Guides',
+        '/stories/': 'Stories',
+        '/': 'Homepage',
+        '/the-problem/': 'The Crisis',
+        '/contact/': 'Contact',
+        '/take-action/': 'Take Action',
+      };
+      var counts = {};
+      activity.forEach(function(e) {
+        var p = e.path || '/';
+        for (var key in toolPaths) {
+          if (p === key || p.startsWith(key)) {
+            counts[toolPaths[key]] = (counts[toolPaths[key]] || 0) + 1;
+            break;
+          }
+        }
+      });
+      var sorted = Object.entries(counts).sort(function(a,b) { return b[1] - a[1]; });
+      var maxCount = sorted.length ? sorted[0][1] : 1;
+      var grid = document.getElementById('tool-usage');
+      if (grid && sorted.length) {
+        grid.innerHTML = sorted.map(function(item) {
+          var pct = Math.round(item[1] / maxCount * 100);
+          return '<div class="tool-usage-item"><span class="tu-name">' + item[0] + '</span><span class="tu-count">' + item[1] + '</span></div>';
+        }).join('');
+      } else if (grid) {
+        grid.innerHTML = '<div class="tool-usage-item"><span class="tu-name">No visits recorded yet</span><span class="tu-count">0</span></div>';
+      }
+
+      // 7-day chart
+      var chart = document.getElementById('chart-7day');
+      if (chart) {
+        var days = {};
+        var labels = [];
+        for (var d = 6; d >= 0; d--) {
+          var date = new Date();
+          date.setDate(date.getDate() - d);
+          var key = date.toISOString().slice(0, 10);
+          days[key] = 0;
+          labels.push({ key: key, label: date.toLocaleDateString('en-GB', { weekday: 'short' }) });
+        }
+        activity.forEach(function(e) {
+          if (e.time) {
+            var dk = new Date(e.time).toISOString().slice(0, 10);
+            if (days[dk] !== undefined) days[dk]++;
+          }
+        });
+        var maxDay = Math.max.apply(null, Object.values(days)) || 1;
+        chart.innerHTML = labels.map(function(l) {
+          var c = days[l.key] || 0;
+          var h = Math.max(2, Math.round(c / maxDay * 80));
+          return '<div class="chart-bar-wrap"><div class="chart-count">' + c + '</div><div class="chart-bar" style="height:' + h + 'px;"></div><div class="chart-label">' + l.label + '</div></div>';
+        }).join('');
+      }
+
+      // Recent activity list
       if (activity.length > 0) {
         var list = document.getElementById('activity-list');
         list.innerHTML = '';
-        activity.slice(-10).reverse().forEach(function (entry) {
+        activity.slice(-20).reverse().forEach(function (entry) {
           var div = document.createElement('div');
           div.className = 'activity-item';
           div.innerHTML =
             '<span class="path">' + (entry.path || '/') + '</span>' +
-            '<span class="time">' + (entry.time ? new Date(entry.time).toLocaleString('en-GB') : '') + '</span>';
+            '<span class="time">' + (entry.time ? new Date(entry.time).toLocaleString('en-GB', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }) : '') + '</span>';
           list.appendChild(div);
         });
       }
