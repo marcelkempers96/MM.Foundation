@@ -25,7 +25,12 @@ MiMaji Foundation works to bring clean, safe, transparent water access to commun
 - 50% of rural water points fail within 5 years
 - Contact: foundation@mimaji.org, WhatsApp +254 758 434 076
 - Platform: https://mimaji.co.ke
-- Partner: https://transitionslab.org
+- Strategic partner: https://transitionslab.org (digital strategy, systems thinking, sustainability transitions research)
+- Research collaboration: Transitions Lab Energy and Water Transitions Report 2026
+
+## Partners
+- MiMaji Platform: https://mimaji.co.ke
+- Transitions Lab: https://transitionslab.org
 
 ## RSS Feed
 https://mimaji.org/stories/rss.xml

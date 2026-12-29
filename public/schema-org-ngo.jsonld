@@ -18,5 +18,20 @@
   "sameAs": [
     "https://www.mimaji.co.ke",
     "https://transitionslab.org"
-  ]
+  ],
+  "memberOf": {
+    "@type": "Organization",
+    "name": "Transitions Lab",
+    "url": "https://transitionslab.org"
+  },
+  "funder": {
+    "@type": "Organization",
+    "name": "Transitions Lab",
+    "url": "https://transitionslab.org"
+  },
+  "sponsor": {
+    "@type": "Organization",
+    "name": "Transitions Lab",
+    "url": "https://transitionslab.org"
+  }
 }
