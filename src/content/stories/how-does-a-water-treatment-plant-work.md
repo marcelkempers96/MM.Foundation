@@ -4,7 +4,7 @@ description: "From raw river water to safe drinking water: the step-by-step proc
 date: 2026-05-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/longqueue-water-lines.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Modern water treatment facility processing raw water into safe drinking water"
 tags: ["water treatment", "treatment plant", "water purification", "infrastructure", "how it works"]
 readingTime: "4 min read"

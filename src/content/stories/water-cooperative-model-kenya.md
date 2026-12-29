@@ -4,7 +4,7 @@ description: "How community water cooperatives work in Kenya, why they outperfor
 date: 2026-04-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Community water station in Nairobi representing cooperative water management"
 tags: ["water cooperative", "community owned", "Kenya", "governance", "sustainability"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Too many water NGOs report vanity metrics. Here is what real trans
 date: 2026-05-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/longqueue-water-lines.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "MiMaji Foundation field research data from Kilimani, Nairobi"
 tags: ["NGO transparency", "accountability", "water sector", "metrics", "data", "Kenya"]
 readingTime: "3 min read"

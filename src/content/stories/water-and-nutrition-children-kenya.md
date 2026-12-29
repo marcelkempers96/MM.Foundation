@@ -4,7 +4,7 @@ description: "Clean water is foundational to child nutrition. Contaminated water
 date: 2025-12-20
 author: "MiMaji Foundation"
 category: "impact"
-image: "/longqueue-water-lines.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "A young Kenyan child drinking clean water, essential for nutrition and development"
 tags: ["nutrition", "child development", "water quality", "stunting", "Kenya", "health"]
 readingTime: "3 min read"

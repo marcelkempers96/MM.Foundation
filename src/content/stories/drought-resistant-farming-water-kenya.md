@@ -4,7 +4,7 @@ description: "How Kenyan farmers adapt to water scarcity through drought-resista
 date: 2026-10-01
 author: "MiMaji Foundation"
 category: "data"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/hand-under-tap-golden-sunset.jpg"
 imageAlt: "Split image of flooded streets and drought-cracked earth in Kenya"
 tags: ["drought", "farming", "agriculture", "irrigation", "Kenya", "climate adaptation", "water management"]
 readingTime: "4 min read"

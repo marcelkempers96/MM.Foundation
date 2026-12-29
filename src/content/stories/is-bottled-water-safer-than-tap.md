@@ -4,7 +4,7 @@ description: "Is bottled water really safer than tap water? We compare quality, 
 date: 2026-04-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/education-outreach-water-access.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "Various water bottle and tank sizes available for delivery in Nairobi"
 tags: ["bottled water", "tap water", "water safety", "water comparison", "KEBS", "cost", "environment"]
 readingTime: "4 min read"

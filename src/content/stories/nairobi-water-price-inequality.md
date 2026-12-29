@@ -5,7 +5,7 @@ date: 2025-07-15
 lastmod: 2025-07-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "A woman buying water from a vendor in Nairobi illustrating urban water pricing inequality"
 imageWidth: 410
 imageHeight: 614

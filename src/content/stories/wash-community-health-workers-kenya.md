@@ -4,7 +4,7 @@ description: "Community Health Volunteers (CHVs) are the backbone of water and h
 date: 2026-06-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/M-PESA-payment.png"
 imageAlt: "Community education outreach session on safe water access and hygiene in a Nairobi neighbourhood"
 tags: ["community health workers", "CHV", "WASH", "Kenya", "hygiene", "volunteers", "community health"]
 readingTime: "4 min read"

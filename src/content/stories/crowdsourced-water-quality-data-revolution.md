@@ -4,7 +4,7 @@ description: "Citizens around the world are collecting water quality and locatio
 date: 2026-10-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Modern water station in Nairobi"
 tags: ["crowdsourced data", "citizen science", "water quality", "mWater", "WPDx", "community mapping"]
 readingTime: "5 min read"

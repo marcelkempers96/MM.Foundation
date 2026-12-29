@@ -4,7 +4,7 @@ description: "Kibera residents pay up to 10x more for water than wealthier neigh
 date: 2025-11-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "Residents queuing for water at a collection point in Nairobi"
 tags: ["Kibera", "Nairobi", "informal settlement", "water access", "water pricing", "inequality"]
 readingTime: "4 min read"

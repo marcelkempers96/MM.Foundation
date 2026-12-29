@@ -4,7 +4,7 @@ description: "A step-by-step guide to adding water sources to the global map. Us
 date: 2026-08-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "Community education outreach on water access"
 tags: ["how to", "water mapping", "OpenStreetMap", "submit water point", "guide", "tutorial"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Without clean water and private toilets, girls miss school during 
 date: 2026-08-15
 author: "MiMaji Foundation"
 category: "impact"
-image: "/boda-carrying-water.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "Community education outreach on water and hygiene in a Nairobi school"
 tags: ["menstrual hygiene", "schools", "water access", "girls education", "WASH", "Kenya", "SDG 5"]
 readingTime: "4 min read"

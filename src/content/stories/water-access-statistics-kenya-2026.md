@@ -4,7 +4,7 @@ description: "Current statistics on water access in Kenya for 2026. Coverage rat
 date: 2026-12-10
 author: "MiMaji Foundation"
 category: "data"
-image: "/boda-carrying-water.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "Women carrying water jerrycans in rural Kenya"
 tags: ["Kenya", "water access", "statistics", "2026", "SDG 6", "data"]
 readingTime: "4 min read"

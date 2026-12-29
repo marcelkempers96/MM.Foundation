@@ -4,7 +4,7 @@ description: "Anyone with a smartphone can map water points. Use GPS to record l
 date: 2026-02-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/M-PESA-payment.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Water delivery methods in Nairobi"
 tags: ["water mapping", "smartphone", "GPS", "OpenStreetMap", "citizen science", "volunteer"]
 readingTime: "3 min read"

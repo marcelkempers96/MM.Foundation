@@ -4,7 +4,7 @@ description: "A review of PUR water purifier sachets for making contaminated wat
 date: 2026-05-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Water testing and purification equipment"
 tags: ["PUR", "water purifier", "sachets", "Kenya", "water treatment", "review"]
 readingTime: "3 min read"

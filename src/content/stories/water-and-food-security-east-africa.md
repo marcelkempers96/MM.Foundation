@@ -4,7 +4,7 @@ description: "Without water, there is no food. How water scarcity drives food in
 date: 2026-07-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/education-outreach-water-access.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "Split image of floods and drought in Kenya showing water stress extremes"
 tags: ["food security", "water scarcity", "agriculture", "irrigation", "East Africa"]
 readingTime: "4 min read"

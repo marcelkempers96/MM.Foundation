@@ -4,7 +4,7 @@ description: "Water poverty is both a cause and consequence of economic poverty.
 date: 2025-09-15
 author: "MiMaji Foundation"
 category: "impact"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Women carrying water, illustrating the economic burden of water collection"
 tags: ["poverty", "economics", "water access", "development", "SDG 6", "women"]
 readingTime: "4 min read"

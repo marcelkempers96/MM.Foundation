@@ -4,7 +4,7 @@ description: "Water footprint measures total water used to produce the goods you
 date: 2026-09-05
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "A modern Kenyan water refinery and treatment facility"
 tags: ["water footprint", "Africa", "sustainability", "consumption", "virtual water", "Kenya"]
 readingTime: "3 min read"

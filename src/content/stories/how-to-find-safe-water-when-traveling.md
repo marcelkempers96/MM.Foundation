@@ -4,7 +4,7 @@ description: "Travel water safety guide: how to find safe drinking water in any 
 date: 2026-09-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "Person drinking clean water while traveling"
 tags: ["travel", "safe water", "drinking water", "tips", "worldwide", "health"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "50% of rural water pumps in Sub-Saharan Africa break within 5 year
 date: 2026-03-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/water-shop-kenya.png"
 imageAlt: "Dry dam and broken water pipes in rural Kenya showing infrastructure failure"
 tags: ["water pump", "maintenance", "infrastructure", "rural water", "Kenya"]
 readingTime: "4 min read"

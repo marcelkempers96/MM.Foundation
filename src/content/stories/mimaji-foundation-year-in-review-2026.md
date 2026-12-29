@@ -4,7 +4,7 @@ description: "A look back at MiMaji Foundation's first full year. What we built,
 date: 2026-12-15
 author: "MiMaji Foundation"
 category: "news"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/hand-under-tap-golden-sunset.jpg"
 imageAlt: "MiMaji Foundation logo"
 tags: ["MiMaji Foundation", "2026 review", "year in review", "progress", "Kenya", "MajiMap"]
 readingTime: "5 min read"

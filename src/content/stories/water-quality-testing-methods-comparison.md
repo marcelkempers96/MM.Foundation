@@ -4,7 +4,7 @@ description: "Compare water testing methods: TDS meters, pH strips, bacteria tes
 date: 2026-08-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "Water quality testing kit"
 tags: ["water testing", "TDS", "pH", "bacteria", "water quality", "comparison"]
 readingTime: "4 min read"

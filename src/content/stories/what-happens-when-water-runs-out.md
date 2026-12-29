@@ -4,7 +4,7 @@ description: "Cape Town's Day Zero. Chennai's crisis. What happens when cities e
 date: 2026-01-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Split image showing flooded streets and cracked drought-stricken earth"
 tags: ["water shortage", "Day Zero", "Cape Town", "Chennai", "Nairobi", "urban water", "climate"]
 readingTime: "4 min read"

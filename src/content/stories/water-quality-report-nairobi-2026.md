@@ -4,7 +4,7 @@ description: "An analysis of water quality across Nairobi estates in 2026. TDS l
 date: 2026-12-01
 author: "MiMaji Foundation"
 category: "data"
-image: "/blog2-nairobi-water-costs.png"
+image: "/boda-carrying-water.png"
 imageAlt: "MiMaji Foundation water research data from Kilimani, Nairobi"
 tags: ["Nairobi", "water quality", "2026", "report", "TDS", "research", "MajiMap"]
 readingTime: "5 min read"

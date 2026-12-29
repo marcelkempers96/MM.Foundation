@@ -5,7 +5,7 @@ date: 2025-06-01
 lastmod: 2025-06-01
 author: "MiMaji Foundation"
 category: "news"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "Women carrying jerrycans of water in Kenya"
 imageWidth: 410
 imageHeight: 614

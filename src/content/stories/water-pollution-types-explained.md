@@ -4,7 +4,7 @@ description: "From chemical runoff to bacterial contamination, the main types of
 date: 2026-04-18
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/longqueue-water-lines.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "Discoloured unsafe tap water showing contamination"
 tags: ["water pollution", "contamination", "health", "environment", "water quality"]
 readingTime: "4 min read"

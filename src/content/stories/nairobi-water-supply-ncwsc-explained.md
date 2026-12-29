@@ -4,7 +4,7 @@ description: "Nairobi City Water and Sewerage Company serves less than half the 
 date: 2026-08-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "A dry dam and water supply pipes in Kenya illustrating infrastructure gaps in the water system"
 tags: ["NCWSC", "Nairobi", "water supply", "piped water", "infrastructure"]
 readingTime: "5 min read"

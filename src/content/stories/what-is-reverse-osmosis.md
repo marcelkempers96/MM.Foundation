@@ -4,7 +4,7 @@ description: "Reverse osmosis pushes water through a membrane that blocks 95-99%
 date: 2026-06-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "Modern water treatment and reverse osmosis facility"
 tags: ["reverse osmosis", "water treatment", "RO water", "water purification", "technology"]
 readingTime: "4 min read"

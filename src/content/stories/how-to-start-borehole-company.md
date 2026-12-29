@@ -4,7 +4,7 @@ description: "A guide to starting a borehole drilling business in Kenya. Equipme
 date: 2026-04-01
 author: "MiMaji Foundation"
 category: "community"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "Water infrastructure in Kenya"
 tags: ["borehole", "drilling", "business", "Kenya", "entrepreneurship", "water infrastructure"]
 readingTime: "5 min read"

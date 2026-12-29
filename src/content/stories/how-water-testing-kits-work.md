@@ -4,7 +4,7 @@ description: "Water testing kits detect contaminants in your drinking water. Her
 date: 2025-08-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/boda-carrying-water.png"
+image: "/water-testing-kit.png"
 imageAlt: "Water quality testing kit"
 tags: ["water testing kit", "how it works", "TDS meter", "bacteria test", "pH strips"]
 readingTime: "4 min read"

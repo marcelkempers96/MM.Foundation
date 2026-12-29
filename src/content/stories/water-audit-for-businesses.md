@@ -4,7 +4,7 @@ description: "A water audit reveals where your business wastes water and money. 
 date: 2025-10-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/water-shop-kenya.png"
+image: "/water-testing-kit.png"
 imageAlt: "Commercial water station for business use"
 tags: ["water audit", "business", "cost reduction", "sustainability", "efficiency"]
 readingTime: "4 min read"

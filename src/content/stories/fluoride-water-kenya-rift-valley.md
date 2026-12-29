@@ -4,7 +4,7 @@ description: "Parts of Kenya's Rift Valley have dangerously high natural fluorid
 date: 2025-11-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Discoloured tap water illustrating water quality challenges in Kenya including fluoride contamination"
 tags: ["fluoride", "Kenya", "Rift Valley", "dental fluorosis", "groundwater", "water quality", "health"]
 readingTime: "4 min read"

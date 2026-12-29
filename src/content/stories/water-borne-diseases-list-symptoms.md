@@ -4,7 +4,7 @@ description: "A comprehensive list of waterborne diseases, their symptoms, how t
 date: 2026-10-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "Child drinking water"
 tags: ["waterborne diseases", "symptoms", "prevention", "health", "cholera", "typhoid"]
 readingTime: "5 min read"

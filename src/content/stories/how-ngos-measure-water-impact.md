@@ -4,7 +4,7 @@ description: "What does real water impact look like? We explain how MiMaji Found
 date: 2026-06-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/water-shop-kenya.png"
+image: "/hand-under-tap-golden-sunset.jpg"
 imageAlt: "MiMaji Foundation field research data on water pricing in Kilimani, Nairobi"
 tags: ["impact measurement", "NGO", "water outcomes", "data", "transparency"]
 readingTime: "4 min read"

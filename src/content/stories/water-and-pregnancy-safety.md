@@ -4,7 +4,7 @@ description: "Pregnant women face higher risks from contaminated water. What to 
 date: 2025-12-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/modern-kenya-waterrefinery.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Women carrying water, illustrating the daily challenge of water access"
 tags: ["pregnancy", "safe water", "maternal health", "women", "health", "contamination"]
 readingTime: "3 min read"

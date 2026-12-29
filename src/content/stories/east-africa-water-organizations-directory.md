@@ -4,7 +4,7 @@ description: "A list of organizations working on water access, WASH, and water q
 date: 2026-09-01
 author: "MiMaji Foundation"
 category: "data"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "A young child drinking clean water, representing the goal of every water organization in East Africa"
 tags: ["water organizations", "Kenya", "East Africa", "WASH", "NGOs", "directory", "partnerships"]
 readingTime: "5 min read"

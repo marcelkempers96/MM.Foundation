@@ -4,7 +4,7 @@ description: "M-Pesa enables instant water payments across Kenya, from kiosk pur
 date: 2026-08-05
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "M-Pesa mobile money payment screen for water purchases in Kenya"
 tags: ["M-Pesa", "mobile money", "water payment", "Kenya", "digital", "fintech", "water access"]
 readingTime: "3 min read"

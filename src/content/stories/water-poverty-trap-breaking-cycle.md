@@ -4,7 +4,7 @@ description: "Water poverty is not just about thirst. It drives a cycle of disea
 date: 2025-07-25
 author: "MiMaji Foundation"
 category: "impact"
-image: "/modern-kenya-waterrefinery.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "Long queue of people waiting at a water collection point in Kenya"
 tags: ["water poverty", "poverty trap", "inequality", "economic development", "Africa"]
 readingTime: "4 min read"

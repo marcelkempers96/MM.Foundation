@@ -4,7 +4,7 @@ description: "What water access in East Africa could look like by 2030. Trends i
 date: 2025-09-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "Modern water station in Nairobi pointing toward the future of water access in East Africa"
 tags: ["future", "2030", "East Africa", "water access", "predictions", "technology", "urbanisation"]
 readingTime: "5 min read"

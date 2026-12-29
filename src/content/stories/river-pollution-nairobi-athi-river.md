@@ -4,7 +4,7 @@ description: "Nairobi's rivers are among the most polluted in East Africa. Indus
 date: 2026-05-05
 author: "MiMaji Foundation"
 category: "data"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/education-outreach-water-access.png"
 imageAlt: "Contaminated water in Nairobi illustrating river pollution reaching urban households"
 tags: ["river pollution", "Nairobi", "Athi River", "water contamination", "industrial waste", "sewage"]
 readingTime: "4 min read"

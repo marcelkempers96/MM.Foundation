@@ -4,7 +4,7 @@ description: "The WPDx is the world's largest open database of water points, cov
 date: 2026-05-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/education-outreach-water-access.png"
+image: "/hand-under-tap-golden-sunset.jpg"
 imageAlt: "Modern Kenyan water refinery"
 tags: ["WPDx", "water data", "USAID", "water infrastructure", "open data", "Global Water Challenge"]
 readingTime: "5 min read"

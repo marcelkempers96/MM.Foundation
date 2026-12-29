@@ -4,7 +4,7 @@ description: "A step-by-step guide to running a community water quality testing 
 date: 2026-01-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/boda-carrying-water.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "Community water education outreach"
 tags: ["water testing", "community event", "WASH", "TDS", "water quality", "volunteer"]
 readingTime: "4 min read"

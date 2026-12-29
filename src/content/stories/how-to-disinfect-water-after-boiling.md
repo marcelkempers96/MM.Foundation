@@ -4,7 +4,7 @@ description: "Can't boil water? Here are 5 proven methods to disinfect drinking 
 date: 2026-09-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/blog2-nairobi-water-costs.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "Woman filling water from a borehole tap"
 tags: ["water disinfection", "purification", "no boiling", "methods", "SODIS", "chlorination"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "A review of gravity water filters available in Kenya. Doulton, Ber
 date: 2026-02-01
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/boda-carrying-water.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "Water quality testing and filtration"
 tags: ["gravity filter", "water filter", "review", "Kenya", "Doulton", "Berkey"]
 readingTime: "4 min read"

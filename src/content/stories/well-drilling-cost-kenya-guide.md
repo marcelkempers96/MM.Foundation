@@ -4,7 +4,7 @@ description: "Borehole drilling costs in Kenya range from KES 500,000 to over KE
 date: 2026-06-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-shop-kenya.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "A woman filling a jerrycan from a borehole tap in Kenya"
 tags: ["borehole", "drilling cost", "Kenya", "groundwater", "water supply", "well drilling"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Rising temperatures, changing rainfall, and over-extraction are tr
 date: 2025-11-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Split image showing flooded streets and cracked drought-stricken earth in Kenya"
 tags: ["climate change", "groundwater", "Kenya", "drought", "water table", "borehole"]
 readingTime: "4 min read"

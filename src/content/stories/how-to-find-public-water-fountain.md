@@ -4,7 +4,7 @@ description: "Find free public water fountains and drinking water taps near you 
 date: 2026-09-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/boda-carrying-water.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "Child drinking clean water"
 tags: ["water fountain", "public water", "free water", "refill", "drinking water"]
 readingTime: "3 min read"

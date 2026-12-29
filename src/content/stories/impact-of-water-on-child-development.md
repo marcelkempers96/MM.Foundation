@@ -4,7 +4,7 @@ description: "Clean water access directly affects child nutrition, cognitive dev
 date: 2025-06-20
 author: "MiMaji Foundation"
 category: "impact"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "Child drinking clean water"
 tags: ["child development", "nutrition", "education", "water access", "health", "SDG"]
 readingTime: "4 min read"

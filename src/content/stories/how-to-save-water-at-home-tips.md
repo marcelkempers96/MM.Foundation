@@ -4,7 +4,7 @@ description: "Simple, effective ways to save water at home. Reduce your daily wa
 date: 2025-12-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "A Nairobi family washing dishes at the kitchen sink"
 tags: ["save water", "water saving tips", "conservation", "household tips", "reduce water use", "water bill"]
 readingTime: "4 min read"

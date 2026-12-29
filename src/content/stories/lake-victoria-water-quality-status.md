@@ -4,7 +4,7 @@ description: "Lake Victoria supplies water to 40 million people across Kenya, Ug
 date: 2026-06-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/water-testing-kit.png"
+image: "/education-outreach-water-access.png"
 imageAlt: "Water infrastructure pipes in Kenya"
 tags: ["Lake Victoria", "water quality", "Kenya", "Uganda", "Tanzania", "pollution", "East Africa"]
 readingTime: "4 min read"

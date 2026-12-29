@@ -4,7 +4,7 @@ description: "Comparing water testing strips and digital TDS meters. Cost, accur
 date: 2026-03-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/blog2-nairobi-water-costs.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Water quality testing equipment"
 tags: ["water testing", "TDS meter", "test strips", "water quality", "comparison"]
 readingTime: "3 min read"

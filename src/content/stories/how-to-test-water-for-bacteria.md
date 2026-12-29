@@ -4,7 +4,7 @@ description: "A practical guide to testing your drinking water for E. coli and c
 date: 2026-05-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "Water quality testing kit for bacteriological analysis"
 tags: ["bacteria", "E coli", "water testing", "coliform", "water safety", "DIY test", "health"]
 readingTime: "4 min read"

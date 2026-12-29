@@ -4,7 +4,7 @@ description: "Water quality in Nairobi depends on your estate, your source, and 
 date: 2026-04-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/M-PESA-payment.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "Discoloured unsafe tap water in a Nairobi apartment"
 tags: ["water quality", "Nairobi", "estates", "contamination", "testing"]
 readingTime: "4 min read"

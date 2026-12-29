@@ -4,7 +4,7 @@ description: "Automated water vending machines (water ATMs) are appearing across
 date: 2026-11-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/modern-kenya-waterrefinery.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "Modern MiMaji water station in Nairobi"
 tags: ["water ATM", "vending machine", "Nairobi", "technology", "water access", "innovation"]
 readingTime: "3 min read"

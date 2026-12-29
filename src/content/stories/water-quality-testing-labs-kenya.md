@@ -4,7 +4,7 @@ description: "Need a certified water test? Here are the main water quality testi
 date: 2026-09-28
 author: "MiMaji Foundation"
 category: "data"
-image: "/education-outreach-water-access.png"
+image: "/hand-under-tap-golden-sunset.jpg"
 imageAlt: "Laboratory water quality testing equipment"
 tags: ["water testing", "laboratory", "Kenya", "KEBS", "certified", "analysis"]
 readingTime: "4 min read"

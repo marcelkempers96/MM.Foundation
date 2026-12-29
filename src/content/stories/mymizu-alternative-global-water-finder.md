@@ -4,7 +4,7 @@ description: "Looking for a mymizu alternative? MiMaji Find Water works worldwid
 date: 2026-12-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/M-PESA-payment.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "Water delivery and access methods compared"
 tags: ["mymizu", "alternative", "water finder", "refill app", "comparison", "worldwide", "free water"]
 readingTime: "4 min read"

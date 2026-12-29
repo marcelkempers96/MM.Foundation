@@ -4,7 +4,7 @@ description: "Even treated water can become unsafe by the time it reaches your t
 date: 2025-11-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/blog2-nairobi-water-costs.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Aging water pipes and infrastructure in Kenya"
 tags: ["water pipes", "contamination", "lead", "infrastructure", "water quality"]
 readingTime: "3 min read"

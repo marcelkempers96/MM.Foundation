@@ -4,7 +4,7 @@ description: "WASH stands for Water, Sanitation, and Hygiene. Here is what it me
 date: 2026-09-05
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "MiMaji Foundation community education outreach on water access and hygiene"
 tags: ["WASH", "water", "sanitation", "hygiene", "education", "Kenya"]
 readingTime: "3 min read"

@@ -5,7 +5,7 @@ date: 2026-08-20
 author: "MiMaji Foundation"
 category: "explainer"
 tags: ["MiMaji", "water delivery", "Nairobi", "app", "how it works"]
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "The Nairobi water delivery ecosystem showing boda riders, NCWSC tankers, handcart vendors, and the MiMaji app"
 readingTime: "3 min read"
 lastmod: 2026-08-20

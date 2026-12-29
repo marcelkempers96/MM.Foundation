@@ -4,7 +4,7 @@ description: "When utilities fail, communities can manage their own water. Gover
 date: 2025-10-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/M-PESA-payment.png"
+image: "/Dam-dry-pipes-kenya-water-system.png"
 imageAlt: "Community education outreach on water access"
 tags: ["community", "water management", "governance", "sustainability", "community water"]
 readingTime: "4 min read"

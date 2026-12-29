@@ -4,7 +4,7 @@ description: "Need drinking water near you? Use MiMaji's free GPS-powered tool t
 date: 2026-12-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/modern-kenya-waterrefinery.png"
+image: "/hand-catching-water-from-pipe.jpg"
 imageAlt: "Women carrying water jerrycans in Kenya"
 tags: ["drinking water", "near me", "find water", "GPS", "water finder", "refill"]
 readingTime: "4 min read"

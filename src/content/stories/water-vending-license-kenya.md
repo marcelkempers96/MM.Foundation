@@ -4,7 +4,7 @@ description: "What licenses and permits do you need to sell water in Kenya? Requ
 date: 2026-05-05
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/longqueue-water-lines.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "Water shop in Kenya"
 tags: ["water vending", "license", "Kenya", "business", "requirements", "regulation"]
 readingTime: "3 min read"

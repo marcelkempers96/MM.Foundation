@@ -4,7 +4,7 @@ description: "How to test your drinking water at home in Kenya. TDS meters, chlo
 date: 2026-01-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/hand-catching-water-from-pipe.jpg"
 imageAlt: "MiMaji Foundation water quality testing kit"
 tags: ["water testing", "water quality", "household tips", "TDS", "Kenya", "how to"]
 readingTime: "4 min read"

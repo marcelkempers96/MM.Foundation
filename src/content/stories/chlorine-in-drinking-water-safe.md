@@ -4,7 +4,7 @@ description: "Chlorine keeps drinking water free from bacteria, but many people 
 date: 2026-08-05
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/water-shop-kenya.png"
 imageAlt: "Water quality testing for chlorine levels"
 tags: ["chlorine", "disinfection", "water treatment", "safety", "WHO", "health"]
 readingTime: "3 min read"

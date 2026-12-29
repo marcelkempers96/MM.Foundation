@@ -4,7 +4,7 @@ description: "Greywater from sinks, showers, and laundry can be recycled for irr
 date: 2025-12-10
 author: "MiMaji Foundation"
 category: "data"
-image: "/longqueue-water-lines.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "A Nairobi family washing dishes at the kitchen sink, the kind of household greywater that can be recycled"
 tags: ["greywater", "recycling", "water efficiency", "Kenya", "sustainability", "irrigation"]
 readingTime: "4 min read"

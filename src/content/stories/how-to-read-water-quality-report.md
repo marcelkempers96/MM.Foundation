@@ -4,7 +4,7 @@ description: "Water quality reports are full of numbers and acronyms. Here is ho
 date: 2026-07-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Water quality research data"
 tags: ["water quality report", "TDS", "pH", "turbidity", "coliform", "water safety"]
 readingTime: "4 min read"
