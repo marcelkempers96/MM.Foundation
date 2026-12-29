@@ -4,7 +4,7 @@ description: "Many African constitutions recognise water as a human right. But w
 date: 2025-10-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Women carrying jerrycans of water in Kenya"
 tags: ["water rights", "human right", "Africa", "constitution", "Kenya", "policy"]
 readingTime: "4 min read"

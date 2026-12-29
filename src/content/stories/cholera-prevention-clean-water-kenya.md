@@ -4,7 +4,7 @@ description: "Cholera kills hundreds in Kenya every year. Clean, tested water is
 date: 2026-03-22
 author: "MiMaji Foundation"
 category: "community"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "A young child drinking clean water in Kenya"
 tags: ["cholera", "prevention", "clean water", "Kenya", "waterborne disease", "health"]
 readingTime: "4 min read"

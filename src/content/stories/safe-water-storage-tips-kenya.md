@@ -4,7 +4,7 @@ description: "Practical tips for storing water safely at home in Kenya. Covers c
 date: 2025-09-08
 author: "MiMaji Foundation"
 category: "community"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "A woman filling a jerrycan from a borehole tap in Nairobi"
 tags: ["water storage", "WASH", "household tips", "water treatment", "Kenya"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Should water be publicly managed or privately delivered? The debat
 date: 2026-04-05
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/water-shop-kenya.png"
 imageAlt: "A modern water station in Nairobi representing the intersection of public and private water delivery"
 tags: ["water privatization", "Kenya", "water rights", "Article 43", "governance", "public vs private", "policy"]
 readingTime: "5 min read"

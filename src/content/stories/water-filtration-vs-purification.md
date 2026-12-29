@@ -4,7 +4,7 @@ description: "Filtration removes particles and some bacteria. Purification elimi
 date: 2026-07-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/water-shop-kenya.png"
 imageAlt: "Water testing and treatment equipment"
 tags: ["water filtration", "water purification", "water treatment", "health", "comparison"]
 readingTime: "3 min read"

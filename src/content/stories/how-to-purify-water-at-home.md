@@ -4,7 +4,7 @@ description: "A practical guide to purifying water at home. Boiling, chlorinatio
 date: 2026-08-18
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "Water quality testing kit for home water purification verification"
 tags: ["water purification", "home treatment", "boiling", "chlorination", "water filter", "SODIS", "clean water"]
 readingTime: "5 min read"

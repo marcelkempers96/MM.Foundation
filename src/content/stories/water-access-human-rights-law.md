@@ -4,7 +4,7 @@ description: "The UN recognizes water as a human right. Here is what that means 
 date: 2026-05-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "Women carrying water jerrycans in Kenya"
 tags: ["water rights", "human right", "UN resolution", "international law", "water access"]
 readingTime: "4 min read"

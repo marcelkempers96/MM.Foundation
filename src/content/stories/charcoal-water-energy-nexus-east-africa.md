@@ -5,7 +5,7 @@ date: 2026-11-10
 author: "MiMaji Foundation"
 category: "data"
 tags: ["energy", "water", "charcoal", "deforestation", "East Africa", "Transitions Lab"]
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Split image showing flooded streets and cracked drought-stricken earth in Kenya"
 readingTime: "5 min read"
 lastmod: 2026-11-10

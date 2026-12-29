@@ -4,7 +4,7 @@ description: "A practical guide to volunteer water mapping. Map water points via
 date: 2026-04-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/water-testing-kit.png"
 imageAlt: "A young child drinking clean water"
 tags: ["volunteer", "water mapping", "mapathon", "citizen science", "OSM", "community contribution"]
 readingTime: "5 min read"

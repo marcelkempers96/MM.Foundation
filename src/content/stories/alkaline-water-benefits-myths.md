@@ -4,7 +4,7 @@ description: "Is alkaline water healthier than regular water? We separate the pr
 date: 2026-01-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/mimaji-water-bottle-with-qr-code-label.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "Water bottle with quality verification label"
 tags: ["alkaline water", "pH", "health claims", "water quality", "myths"]
 readingTime: "3 min read"

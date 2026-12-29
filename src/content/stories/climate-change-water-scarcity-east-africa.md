@@ -4,7 +4,7 @@ description: "East Africa faces a water paradox: abundant rainfall but increasin
 date: 2026-04-22
 author: "MiMaji Foundation"
 category: "data"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "Split image showing flooded streets and drought-cracked earth in Kenya"
 tags: ["climate change", "water scarcity", "East Africa", "drought", "floods", "Kenya", "WRI Aqueduct"]
 readingTime: "5 min read"

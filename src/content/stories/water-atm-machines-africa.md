@@ -4,7 +4,7 @@ description: "Water ATM machines dispense clean water using prepaid cards or mob
 date: 2026-10-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Modern water station in Nairobi"
 tags: ["water ATM", "Africa", "water technology", "mobile money", "M-Pesa", "innovation"]
 readingTime: "3 min read"

@@ -4,7 +4,7 @@ description: "A broken water pump affects hundreds of people. Here is how to rep
 date: 2026-04-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Broken water infrastructure in Kenya"
 tags: ["broken water pump", "report borehole", "water infrastructure", "maintenance"]
 readingTime: "4 min read"

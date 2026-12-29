@@ -4,7 +4,7 @@ description: "What is a Water Quality Index? How is WQI calculated, what do the 
 date: 2026-03-18
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "Water quality testing instruments used to calculate Water Quality Index"
 tags: ["water quality index", "WQI", "water testing", "water parameters", "WHO", "water safety"]
 readingTime: "4 min read"

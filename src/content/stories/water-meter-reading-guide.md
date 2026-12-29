@@ -4,7 +4,7 @@ description: "Understanding your water meter helps you track consumption, detect
 date: 2026-05-22
 author: "MiMaji Foundation"
 category: "community"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "A household using water in an urban Nairobi home"
 tags: ["water meter", "bill", "NCWSC", "consumption", "leaks", "household"]
 readingTime: "3 min read"

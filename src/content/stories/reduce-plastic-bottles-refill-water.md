@@ -4,7 +4,7 @@ description: "Reduce plastic bottle waste by refilling reusable water bottles. F
 date: 2026-10-25
 author: "MiMaji Foundation"
 category: "impact"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "Reusable water bottles and containers"
 tags: ["plastic pollution", "reusable bottle", "refill", "environment", "sustainability", "water"]
 readingTime: "4 min read"

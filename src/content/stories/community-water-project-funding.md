@@ -4,7 +4,7 @@ description: "A guide to funding sources for community water projects in Kenya. 
 date: 2026-08-01
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "Modern water station in Nairobi"
 tags: ["community water", "funding", "Kenya", "grants", "water project", "NGO"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Practical tips to lower your NCWSC water bill and reduce overall w
 date: 2026-07-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Family using water at home in Nairobi"
 tags: ["water bill", "save money", "Kenya", "NCWSC", "tips", "water conservation"]
 readingTime: "3 min read"

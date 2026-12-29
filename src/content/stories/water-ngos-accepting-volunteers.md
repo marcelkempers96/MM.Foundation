@@ -4,7 +4,7 @@ description: "A directory of water and WASH organizations that accept volunteers
 date: 2025-09-25
 author: "MiMaji Foundation"
 category: "community"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Women carrying water jerrycans"
 tags: ["volunteer", "water NGOs", "WASH", "opportunities", "how to help"]
 readingTime: "3 min read"

@@ -4,7 +4,7 @@ description: "OpenStreetMap stores water infrastructure data using specific tags
 date: 2026-11-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/water-testing-kit.png"
 imageAlt: "MiMaji Foundation water research data from Kilimani, Nairobi"
 tags: ["OpenStreetMap", "water data", "OSM tags", "water mapping", "open data", "MajiMap"]
 readingTime: "5 min read"

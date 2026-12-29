@@ -4,7 +4,7 @@ description: "Is borehole water safe to drink in Kenya and Africa? Here is what 
 date: 2026-09-12
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "A woman filling a jerrycan from a borehole tap in Kenya"
 tags: ["borehole", "water safety", "drinking water", "water quality", "Kenya", "groundwater"]
 readingTime: "4 min read"

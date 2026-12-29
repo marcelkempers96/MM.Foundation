@@ -4,7 +4,7 @@ description: "Find water refill stations and free bottle refill points near your
 date: 2026-11-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "Water bottles and containers for refilling"
 tags: ["refill station", "water refill", "near me", "reusable bottle", "plastic free", "sustainability"]
 readingTime: "3 min read"

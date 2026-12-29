@@ -4,7 +4,7 @@ description: "The latest water technology innovations solving the global water c
 date: 2026-12-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/modern-kenya-waterrefinery.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Modern water treatment facility in Kenya"
 tags: ["water technology", "innovation", "solutions", "2026", "smart water", "AI"]
 readingTime: "5 min read"

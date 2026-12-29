@@ -4,7 +4,7 @@ description: "When water data is public, communities gain power, donors gain con
 date: 2026-10-05
 author: "MiMaji Foundation"
 category: "data"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "MiMaji Foundation water research data from Kilimani, Nairobi"
 tags: ["open data", "water access", "transparency", "MajiMap", "data platform"]
 readingTime: "4 min read"

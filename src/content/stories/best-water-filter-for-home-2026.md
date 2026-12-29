@@ -4,7 +4,7 @@ description: "Comparing the best home water filters for 2026. Ceramic, carbon, r
 date: 2026-07-22
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "Water quality testing equipment used to verify filter effectiveness"
 tags: ["water filter", "home filter", "ceramic filter", "reverse osmosis", "carbon filter", "comparison", "2026"]
 readingTime: "5 min read"

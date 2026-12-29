@@ -4,7 +4,7 @@ description: "Find free public drinking water fountains, taps, and refill points
 date: 2026-11-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "Public water station providing free drinking water"
 tags: ["free water", "drinking water", "public fountain", "water point", "near me", "refill"]
 readingTime: "3 min read"

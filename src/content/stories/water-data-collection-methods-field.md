@@ -4,7 +4,7 @@ description: "How MiMaji Foundation collects water pricing and quality data in t
 date: 2025-10-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "MiMaji Foundation field research data from Kilimani, Nairobi water pricing study"
 tags: ["data collection", "field methods", "water survey", "research", "MajiMap", "methodology"]
 readingTime: "4 min read"

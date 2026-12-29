@@ -4,7 +4,7 @@ description: "Cholera, typhoid, and diarrhoea kill thousands in East Africa ever
 date: 2026-01-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "A young Kenyan child drinking clean water from a glass"
 tags: ["waterborne diseases", "prevention", "cholera", "typhoid", "hygiene", "WASH", "Kenya"]
 readingTime: "4 min read"

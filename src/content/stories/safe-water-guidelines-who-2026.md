@@ -4,7 +4,7 @@ description: "WHO safe water guidelines explained for 2026. TDS, pH, turbidity, 
 date: 2026-06-30
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "Water quality testing kit"
 tags: ["water guidelines", "WHO", "safe water", "standards", "drinking water"]
 readingTime: "4 min read"

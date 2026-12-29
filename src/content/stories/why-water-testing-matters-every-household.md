@@ -4,7 +4,7 @@ description: "Most Kenyan households have never tested their water. Here is why 
 date: 2026-03-01
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "MiMaji Foundation water quality testing kit"
 tags: ["water testing", "household", "health", "Kenya", "water quality", "community"]
 readingTime: "3 min read"

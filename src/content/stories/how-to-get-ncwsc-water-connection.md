@@ -4,7 +4,7 @@ description: "Step-by-step guide to applying for a Nairobi City Water and Sewera
 date: 2026-08-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/education-outreach-water-access.png"
 imageAlt: "A Nairobi family using water at home"
 tags: ["NCWSC", "Nairobi", "water connection", "piped water", "application"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Water prices in Nairobi vary by up to 10x depending on where you l
 date: 2026-03-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "Different water container sizes available in Nairobi including 10L and 20L bottles and jerrycans"
 tags: ["water pricing", "Nairobi", "cost of living", "water delivery", "MiMaji"]
 readingTime: "4 min read"

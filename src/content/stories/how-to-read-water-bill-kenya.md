@@ -4,7 +4,7 @@ description: "Confused by your NCWSC water bill? Here is a simple guide to under
 date: 2025-08-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "A Nairobi family washing dishes at home"
 tags: ["water bill", "NCWSC", "Kenya", "meter reading", "household tips"]
 readingTime: "3 min read"

@@ -4,7 +4,7 @@ description: "How water NGOs like MiMaji Foundation fund their work. Grant cycle
 date: 2026-01-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/education-outreach-water-access.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "MiMaji Foundation community outreach"
 tags: ["NGO", "funding", "water projects", "grants", "donors", "transparency"]
 readingTime: "4 min read"

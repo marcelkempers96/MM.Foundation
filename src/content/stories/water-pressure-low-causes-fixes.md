@@ -4,7 +4,7 @@ description: "Low water pressure makes showers frustrating and appliances ineffi
 date: 2026-05-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "Water infrastructure pipes showing pressure system challenges"
 tags: ["water pressure", "plumbing", "infrastructure", "household", "NCWSC"]
 readingTime: "3 min read"

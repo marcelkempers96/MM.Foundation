@@ -4,7 +4,7 @@ description: "The correct Jik (bleach) dosage for purifying drinking water in Ke
 date: 2026-06-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "Water quality testing equipment"
 tags: ["Jik", "water purification", "chlorination", "Kenya", "water treatment", "dosage"]
 readingTime: "3 min read"

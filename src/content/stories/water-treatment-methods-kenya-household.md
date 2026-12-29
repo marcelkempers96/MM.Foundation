@@ -4,7 +4,7 @@ description: "Four proven ways to treat water at home in Kenya: boiling, chlorin
 date: 2026-03-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "Water quality testing kit used by MiMaji Foundation for household water treatment assessment in Kenya"
 tags: ["water treatment", "household", "Kenya", "boiling", "chlorination", "SODIS", "water purification"]
 readingTime: "4 min read"

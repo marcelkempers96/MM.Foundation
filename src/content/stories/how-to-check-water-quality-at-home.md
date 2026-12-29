@@ -4,7 +4,7 @@ description: "Learn how to test your water quality at home with and without a te
 date: 2026-11-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "Water quality testing kit for home use"
 tags: ["water quality", "home testing", "TDS", "safe water", "DIY", "health"]
 readingTime: "4 min read"

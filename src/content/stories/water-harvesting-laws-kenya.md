@@ -4,7 +4,7 @@ description: "Is rainwater harvesting legal in Kenya? The laws, building codes, 
 date: 2026-02-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "Climate and water stress in Kenya showing floods and drought"
 tags: ["rainwater", "harvesting", "Kenya", "laws", "water collection", "regulations"]
 readingTime: "3 min read"

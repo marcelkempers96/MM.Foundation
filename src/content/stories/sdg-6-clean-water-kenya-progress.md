@@ -4,7 +4,7 @@ description: "Kenya committed to universal clean water access by 2030 under SDG 
 date: 2026-06-05
 author: "MiMaji Foundation"
 category: "data"
-image: "/modern-kenya-waterrefinery.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "A modern water refinery in Kenya representing progress toward SDG 6 clean water targets"
 tags: ["SDG 6", "Kenya", "sustainable development", "clean water", "UN goals"]
 readingTime: "5 min read"

@@ -4,7 +4,7 @@ description: "A resource guide for journalists covering water access, pricing, a
 date: 2025-10-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/education-outreach-water-access.png"
 imageAlt: "MiMaji Foundation water research data"
 tags: ["journalism", "water data", "investigation", "media", "data journalism"]
 readingTime: "4 min read"

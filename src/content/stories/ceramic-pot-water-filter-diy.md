@@ -4,7 +4,7 @@ description: "Step-by-step instructions for making a ceramic pot water filter at
 date: 2025-12-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "Woman filling water from a tap"
 tags: ["ceramic filter", "DIY", "water treatment", "affordable", "homemade", "Kenya"]
 readingTime: "4 min read"

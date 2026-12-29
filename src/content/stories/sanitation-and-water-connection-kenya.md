@@ -4,7 +4,7 @@ description: "Water and sanitation are inseparable. Contaminated water causes di
 date: 2026-11-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Young Kenyan child drinking clean water"
 tags: ["sanitation", "water", "WASH", "health", "Kenya", "disease prevention"]
 readingTime: "3 min read"

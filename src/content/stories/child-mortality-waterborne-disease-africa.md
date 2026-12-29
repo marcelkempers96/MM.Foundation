@@ -4,7 +4,7 @@ description: "Nearly 300,000 children under five die annually from waterborne di
 date: 2026-03-22
 author: "MiMaji Foundation"
 category: "impact"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/water-shop-kenya.png"
 imageAlt: "A young child drinking water from a glass in Kenya"
 tags: ["child mortality", "waterborne disease", "children", "health", "Africa", "prevention", "diarrhoea"]
 readingTime: "4 min read"

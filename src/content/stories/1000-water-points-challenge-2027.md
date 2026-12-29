@@ -4,7 +4,7 @@ description: "MiMaji Foundation challenges the world to submit 1,000 community w
 date: 2026-12-27
 author: "MiMaji Foundation"
 category: "news"
-image: "/MiMaji-Foundation-Logo-512x512.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "MiMaji Foundation logo"
 tags: ["challenge", "1000 water points", "community mapping", "2027 goals", "water access", "citizen science", "crowdsource"]
 readingTime: "5 min read"

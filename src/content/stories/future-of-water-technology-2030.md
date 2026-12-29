@@ -4,7 +4,7 @@ description: "From AI-powered leak detection to atmospheric water generators, th
 date: 2025-08-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/modern-kenya-waterrefinery.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Modern water technology and treatment facility"
 tags: ["water technology", "innovation", "future", "AI", "2030", "smart water"]
 readingTime: "4 min read"

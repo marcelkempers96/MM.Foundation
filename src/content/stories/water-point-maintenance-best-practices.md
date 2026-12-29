@@ -4,7 +4,7 @@ description: "50% of rural water points in Africa fail within 5 years. Best prac
 date: 2026-03-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "Woman filling water from a borehole tap"
 tags: ["water maintenance", "infrastructure", "RWSN", "community management", "sustainability"]
 readingTime: "4 min read"

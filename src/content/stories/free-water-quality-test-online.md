@@ -4,7 +4,7 @@ description: "Use MiMaji Foundation's free online water quality checker to test 
 date: 2026-11-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "Free online water quality testing tool by MiMaji Foundation"
 tags: ["water quality", "free test", "online tool", "WHO standards", "TDS", "pH"]
 readingTime: "3 min read"

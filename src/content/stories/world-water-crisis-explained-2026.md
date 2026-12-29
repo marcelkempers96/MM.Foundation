@@ -4,7 +4,7 @@ description: "The global water crisis in numbers: 2.2 billion people lack safe w
 date: 2026-12-14
 author: "MiMaji Foundation"
 category: "data"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Women carrying water jerrycans in Kenya, illustrating the global water crisis"
 tags: ["water crisis", "global", "2026", "facts", "WHO", "UNICEF", "statistics", "SDG 6"]
 readingTime: "5 min read"

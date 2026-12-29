@@ -4,7 +4,7 @@ description: "Boreholes supply millions of Kenyans with water, but safety depend
 date: 2026-02-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/education-outreach-water-access.png"
 imageAlt: "A woman filling a jerrycan from a borehole tap in Nairobi"
 tags: ["boreholes", "water safety", "Kenya", "groundwater", "water testing", "contamination"]
 readingTime: "4 min read"

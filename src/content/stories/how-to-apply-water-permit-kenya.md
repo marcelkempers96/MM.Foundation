@@ -4,7 +4,7 @@ description: "Complete guide to applying for a water abstraction permit from Ken
 date: 2026-03-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "Kenya water infrastructure and dam system"
 tags: ["water permit", "Kenya", "WRMA", "WRA", "borehole", "regulation"]
 readingTime: "4 min read"

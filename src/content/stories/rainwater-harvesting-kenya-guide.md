@@ -4,7 +4,7 @@ description: "How to collect, store, and use rainwater in Kenya. Roof catchment,
 date: 2026-02-28
 author: "MiMaji Foundation"
 category: "community"
-image: "/modern-kenya-waterrefinery.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "Modern water infrastructure in Kenya representing advanced water collection and treatment systems"
 tags: ["rainwater harvesting", "Kenya", "Nairobi", "water collection", "storage", "sustainability", "household"]
 readingTime: "4 min read"

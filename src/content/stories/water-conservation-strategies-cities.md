@@ -4,7 +4,7 @@ description: "How cities can reduce water waste through leak detection, rainwate
 date: 2025-01-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/modern-kenya-waterrefinery.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "Modern water refinery"
 tags: ["water conservation", "urban", "cities", "water management", "infrastructure", "sustainability"]
 readingTime: "4 min read"

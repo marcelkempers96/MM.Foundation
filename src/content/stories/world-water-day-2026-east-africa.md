@@ -4,7 +4,7 @@ description: "World Water Day 2026 highlights the global water crisis. For East 
 date: 2026-03-22
 author: "MiMaji Foundation"
 category: "news"
-image: "/modern-kenya-waterrefinery.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "A modern Kenyan water refinery and treatment facility"
 tags: ["World Water Day", "2026", "East Africa", "water crisis", "UN", "SDG 6"]
 readingTime: "3 min read"

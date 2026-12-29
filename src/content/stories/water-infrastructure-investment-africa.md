@@ -4,7 +4,7 @@ description: "Africa needs $114 billion annually to meet water and sanitation ta
 date: 2026-09-12
 author: "MiMaji Foundation"
 category: "data"
-image: "/modern-kenya-waterrefinery.png"
+image: "/Dam-dry-pipes-kenya-water-system.png"
 imageAlt: "Modern water treatment facility in Kenya representing infrastructure investment"
 tags: ["infrastructure", "investment", "Africa", "water funding", "SDG 6"]
 readingTime: "4 min read"

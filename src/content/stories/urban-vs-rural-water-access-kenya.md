@@ -4,7 +4,7 @@ description: "Kenya's water crisis looks different in Nairobi than in Turkana. U
 date: 2025-08-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/water-shop-kenya.png"
 imageAlt: "A dry dam and broken water pipes in rural Kenya"
 tags: ["urban", "rural", "water access", "Kenya", "infrastructure", "NCWSC", "Nairobi"]
 readingTime: "4 min read"

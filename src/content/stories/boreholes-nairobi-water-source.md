@@ -4,7 +4,7 @@ description: "Boreholes supply water to millions in Nairobi. But over-extraction
 date: 2026-07-01
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "Discoloured tap water in a Nairobi apartment showing contamination risk from unregulated water sources"
 tags: ["boreholes", "Nairobi", "groundwater", "water source", "contamination", "water quality"]
 readingTime: "4 min read"

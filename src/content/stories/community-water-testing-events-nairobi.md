@@ -4,7 +4,7 @@ description: "MiMaji Foundation runs free water quality testing events across Na
 date: 2026-08-01
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "MiMaji Foundation water quality testing kit with TDS meter and bacteriological test supplies"
 tags: ["water testing", "Nairobi", "community events", "free testing", "TDS", "water quality", "Maji Safi"]
 readingTime: "3 min read"

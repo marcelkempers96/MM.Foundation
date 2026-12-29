@@ -4,7 +4,7 @@ description: "How to tell if your tap water is safe to drink. When to trust it, 
 date: 2026-10-30
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "Tap water flowing from a faucet with potential quality concerns"
 tags: ["tap water", "safe water", "water quality", "drinking water", "health", "testing"]
 readingTime: "4 min read"

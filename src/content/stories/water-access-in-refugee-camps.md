@@ -4,7 +4,7 @@ description: "Refugee camps often have the worst water access of any human settl
 date: 2026-01-28
 author: "MiMaji Foundation"
 category: "impact"
-image: "/longqueue-water-lines.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Long queues for water collection showing access challenges"
 tags: ["refugees", "water access", "humanitarian", "UNHCR", "Kakuma", "Dadaab", "Kenya"]
 readingTime: "4 min read"

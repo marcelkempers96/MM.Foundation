@@ -4,7 +4,7 @@ description: "Babies are especially vulnerable to waterborne disease. How to pre
 date: 2026-04-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/Dam-dry-pipes-kenya-water-system.png"
 imageAlt: "Young child drinking clean water"
 tags: ["babies", "infant health", "safe water", "formula", "parenting", "health"]
 readingTime: "3 min read"

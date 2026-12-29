@@ -4,7 +4,7 @@ description: "Every dollar invested in water access generates four dollars in ec
 date: 2026-02-14
 author: "MiMaji Foundation"
 category: "data"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "A Nairobi family using water at home, illustrating the economic value of household water access"
 tags: ["economic development", "water access", "GDP", "investment", "World Bank", "Africa", "productivity"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Top water purifiers available in Kenya for 2026. Ceramic filters, 
 date: 2026-01-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Water testing and purification equipment"
 tags: ["water purifier", "Kenya", "filter", "2026", "buying guide", "home water"]
 readingTime: "5 min read"

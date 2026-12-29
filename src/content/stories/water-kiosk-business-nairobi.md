@@ -4,7 +4,7 @@ description: "Water kiosks serve millions of Nairobi residents who lack piped wa
 date: 2025-09-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-shop-kenya.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "An informal water shop in Kenya"
 tags: ["water kiosk", "Nairobi", "water business", "informal sector", "water pricing", "Kenya"]
 readingTime: "3 min read"

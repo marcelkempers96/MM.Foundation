@@ -4,7 +4,7 @@ description: "Ceramic water filters are one of the most affordable and effective
 date: 2025-11-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "A woman filling water from a tap, the kind of household source ceramic filters can treat"
 tags: ["ceramic filter", "water treatment", "Kenya", "affordable", "household", "POU"]
 readingTime: "3 min read"

@@ -4,7 +4,7 @@ description: "Women and girls walking long distances for water face heightened r
 date: 2026-02-20
 author: "MiMaji Foundation"
 category: "impact"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "Women carrying jerrycans of water in Kenya, facing daily risks during water collection"
 tags: ["gender", "violence", "water collection", "women", "safety", "Kenya", "SDG 5"]
 readingTime: "4 min read"

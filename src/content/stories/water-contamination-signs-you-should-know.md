@@ -4,7 +4,7 @@ description: "How to spot contaminated water before you drink it. Visual, smell,
 date: 2026-03-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "Discoloured unsafe tap water in a Nairobi apartment"
 tags: ["water contamination", "water safety", "health", "Kenya", "water quality", "signs"]
 readingTime: "3 min read"

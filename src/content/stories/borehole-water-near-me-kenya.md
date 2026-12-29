@@ -4,7 +4,7 @@ description: "Locate boreholes, wells, water kiosks, and community taps near you
 date: 2026-09-25
 author: "MiMaji Foundation"
 category: "community"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "Woman filling water from a borehole tap in Kenya"
 tags: ["borehole", "water point", "near me", "Kenya", "MajiMap", "water kiosk"]
 readingTime: "3 min read"

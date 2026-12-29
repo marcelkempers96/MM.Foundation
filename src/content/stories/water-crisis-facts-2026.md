@@ -5,7 +5,7 @@ date: 2026-10-15
 author: "MiMaji Foundation"
 category: "data"
 tags: ["water crisis", "Africa", "facts", "WHO", "UNICEF", "statistics"]
-image: "/longqueue-water-lines.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Long queue of residents waiting at a water collection point in Kenya"
 readingTime: "4 min read"
 lastmod: 2026-10-15

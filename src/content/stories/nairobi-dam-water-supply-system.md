@@ -4,7 +4,7 @@ description: "Nairobi gets most of its water from dams like Ndakaini and Sasumua
 date: 2026-01-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "A dam and water supply pipes in Kenya showing the infrastructure that supplies Nairobi's water"
 tags: ["Nairobi", "dam", "Ndakaini", "Sasumua", "water supply", "infrastructure", "NCWSC"]
 readingTime: "4 min read"

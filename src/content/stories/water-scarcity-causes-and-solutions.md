@@ -4,7 +4,7 @@ description: "What causes water scarcity? The main drivers of the global water c
 date: 2026-01-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/water-shop-kenya.png"
 imageAlt: "Split image showing flooding and drought in Kenya illustrating water scarcity extremes"
 tags: ["water scarcity", "water crisis", "causes", "solutions", "climate change", "Africa", "SDG 6"]
 readingTime: "5 min read"

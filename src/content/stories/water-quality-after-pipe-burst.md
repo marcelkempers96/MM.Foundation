@@ -4,7 +4,7 @@ description: "A burst pipe can allow soil, sewage, and bacteria into your water 
 date: 2026-03-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "Discoloured water from a tap in a Nairobi apartment after pipe repair"
 tags: ["pipe burst", "contamination", "water quality", "NCWSC", "safety", "boil water"]
 readingTime: "3 min read"

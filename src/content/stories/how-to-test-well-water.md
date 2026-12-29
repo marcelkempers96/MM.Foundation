@@ -4,7 +4,7 @@ description: "Testing well water is essential for safe drinking. Learn what to t
 date: 2026-08-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/M-PESA-payment.png"
 imageAlt: "Water quality testing kit for well and borehole testing"
 tags: ["well water", "water testing", "borehole", "water quality", "how to"]
 readingTime: "4 min read"

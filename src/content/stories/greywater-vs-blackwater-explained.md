@@ -4,7 +4,7 @@ description: "Greywater from sinks and showers can be reused. Blackwater from to
 date: 2026-04-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "Household water use showing sink and kitchen activities"
 tags: ["greywater", "blackwater", "recycling", "reuse", "sanitation", "conservation"]
 readingTime: "3 min read"

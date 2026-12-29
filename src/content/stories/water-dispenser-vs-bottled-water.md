@@ -4,7 +4,7 @@ description: "Comparing water dispensers and bottled water on cost, quality, con
 date: 2026-05-30
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "Various water bottle and tank sizes for home delivery"
 tags: ["water dispenser", "bottled water", "comparison", "cost", "environment"]
 readingTime: "3 min read"

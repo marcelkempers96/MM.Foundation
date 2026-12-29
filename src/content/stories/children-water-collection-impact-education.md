@@ -4,7 +4,7 @@ description: "Millions of children in East Africa spend hours collecting water e
 date: 2025-09-01
 author: "MiMaji Foundation"
 category: "impact"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Women and girls carrying water jerrycans in Kenya"
 tags: ["children", "education", "water collection", "school attendance", "gender", "Kenya"]
 readingTime: "4 min read"

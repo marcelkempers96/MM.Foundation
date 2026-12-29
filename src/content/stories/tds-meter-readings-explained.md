@@ -4,7 +4,7 @@ description: "Complete TDS meter reading chart for drinking water. What TDS leve
 date: 2026-10-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "TDS meter measuring water quality"
 tags: ["TDS", "water quality", "meter readings", "WHO guidelines", "safe water", "testing"]
 readingTime: "5 min read"

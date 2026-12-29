@@ -4,7 +4,7 @@ description: "The global movement to offer free water refills is growing. mymizu
 date: 2026-06-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/Dam-dry-pipes-kenya-water-system.png"
 imageAlt: "Water delivery ecosystem in Nairobi"
 tags: ["refill movement", "free water", "mymizu", "Refill UK", "plastic reduction", "refill revolution"]
 readingTime: "5 min read"

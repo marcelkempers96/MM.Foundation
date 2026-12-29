@@ -4,7 +4,7 @@ description: "Water kiosks are small vending stations selling treated water by t
 date: 2026-11-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-shop-kenya.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "A water kiosk in Kenya"
 tags: ["water kiosk", "urban water", "Kenya", "water access", "water business"]
 readingTime: "3 min read"

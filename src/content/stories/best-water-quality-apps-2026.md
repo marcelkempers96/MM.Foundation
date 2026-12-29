@@ -4,7 +4,7 @@ description: "The best apps and tools for testing water quality, finding safe wa
 date: 2026-12-05
 author: "MiMaji Foundation"
 category: "data"
-image: "/water-testing-kit.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Water quality testing tools and apps"
 tags: ["water quality app", "water testing", "best apps", "2026", "tools", "comparison"]
 readingTime: "5 min read"

@@ -4,7 +4,7 @@ description: "How much water should you drink daily? The science behind daily wa
 date: 2026-02-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "A young child drinking clean water from a glass"
 tags: ["daily water intake", "hydration", "health", "drinking water", "WHO recommendation", "water needs"]
 readingTime: "3 min read"

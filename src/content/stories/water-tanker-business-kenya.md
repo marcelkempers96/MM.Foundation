@@ -4,7 +4,7 @@ description: "How to start a water tanker (bowser) delivery business in Kenya. V
 date: 2026-03-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/Dam-dry-pipes-kenya-water-system.png"
 imageAlt: "Water delivery methods in Nairobi"
 tags: ["water tanker", "business", "Kenya", "bowser", "delivery", "entrepreneurship"]
 readingTime: "4 min read"

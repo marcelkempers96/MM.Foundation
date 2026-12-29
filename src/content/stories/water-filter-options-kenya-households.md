@@ -4,7 +4,7 @@ description: "Comparing water filters available in Kenya: ceramic, biosand, reve
 date: 2026-07-12
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Modern water treatment station in Nairobi"
 tags: ["water filter", "Kenya", "Nairobi", "household", "ceramic filter", "reverse osmosis", "water treatment"]
 readingTime: "4 min read"

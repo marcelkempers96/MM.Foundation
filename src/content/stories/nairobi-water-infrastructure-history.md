@@ -4,7 +4,7 @@ description: "From colonial-era dams to today's crisis: how Nairobi's water infr
 date: 2025-09-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Dam and water supply infrastructure in Kenya"
 tags: ["Nairobi", "water infrastructure", "history", "NCWSC", "urban planning"]
 readingTime: "5 min read"

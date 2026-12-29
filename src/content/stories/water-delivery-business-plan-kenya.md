@@ -4,7 +4,7 @@ description: "Step-by-step guide to starting a water delivery business in Kenya.
 date: 2026-04-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "Water delivery methods in Nairobi including boda boda and MiMaji"
 tags: ["water business", "Kenya", "delivery", "entrepreneurship", "MiMaji", "business plan"]
 readingTime: "5 min read"

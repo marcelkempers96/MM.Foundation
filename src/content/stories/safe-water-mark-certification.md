@@ -4,7 +4,7 @@ description: "What is the Safe Water Mark certification? How water vendors and d
 date: 2026-03-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/mimaji-water-bottle-with-qr-code-label.png"
+image: "/M-PESA-payment.png"
 imageAlt: "MiMaji water bottle with QR code label for verification"
 tags: ["safe water", "certification", "quality", "water vendor", "verification"]
 readingTime: "3 min read"

@@ -4,7 +4,7 @@ description: "Not all water vendors in Nairobi are equal. Here is how to evaluat
 date: 2026-10-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/boda-carrying-water.png"
+image: "/Dam-dry-pipes-kenya-water-system.png"
 imageAlt: "Boda boda water delivery rider in Nairobi, one of many informal water vendors"
 tags: ["water vendor", "Nairobi", "safe water", "how to choose", "water quality", "consumer guide"]
 readingTime: "3 min read"

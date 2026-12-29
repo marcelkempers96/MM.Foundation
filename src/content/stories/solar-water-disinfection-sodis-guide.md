@@ -4,7 +4,7 @@ description: "Solar water disinfection (SODIS) uses UV light from the sun to kil
 date: 2026-02-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "Water treatment and testing equipment"
 tags: ["SODIS", "solar", "disinfection", "UV", "purification", "low-cost", "WHO"]
 readingTime: "3 min read"

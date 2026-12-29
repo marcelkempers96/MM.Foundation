@@ -4,7 +4,7 @@ description: "A complete guide to UV water purification systems. How ultraviolet
 date: 2026-05-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Water testing and purification equipment"
 tags: ["UV", "water purification", "ultraviolet", "water treatment", "guide"]
 readingTime: "4 min read"

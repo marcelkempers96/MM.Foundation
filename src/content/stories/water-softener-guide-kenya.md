@@ -4,7 +4,7 @@ description: "Is your water hard? A guide to water softeners in Kenya. What caus
 date: 2026-04-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/water-testing-kit.png"
 imageAlt: "Water quality issues in urban Kenya"
 tags: ["hard water", "water softener", "Kenya", "limescale", "TDS", "treatment"]
 readingTime: "3 min read"

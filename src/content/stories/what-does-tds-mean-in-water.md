@@ -4,7 +4,7 @@ description: "TDS stands for Total Dissolved Solids. Learn what TDS means in dri
 date: 2026-06-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "TDS meter being used to test drinking water quality"
 tags: ["TDS", "water quality", "total dissolved solids", "WHO guidelines", "water testing", "drinking water"]
 readingTime: "4 min read"

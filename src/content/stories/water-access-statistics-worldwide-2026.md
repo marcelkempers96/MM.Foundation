@@ -4,7 +4,7 @@ description: "The latest global water access statistics for 2026. 2.2 billion pe
 date: 2026-12-10
 author: "MiMaji Foundation"
 category: "data"
-image: "/longqueue-water-lines.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "Long queue at a water collection point"
 tags: ["statistics", "global", "water access", "WHO", "UNICEF", "JMP"]
 readingTime: "4 min read"

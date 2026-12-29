@@ -4,7 +4,7 @@ description: "Whether you are hiking, traveling, or living in an area without re
 date: 2026-11-08
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/M-PESA-payment.png"
 imageAlt: "Portable water filtration and testing equipment"
 tags: ["water filter", "portable", "travel", "hiking", "survival", "purification"]
 readingTime: "4 min read"
