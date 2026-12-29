@@ -4,7 +4,7 @@ description: "How smart meters, IoT sensors, and digital platforms are transform
 date: 2026-08-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/education-outreach-water-access.png"
+image: "/boy-splashing-face-water-pump.jpg"
 imageAlt: "A modern Kenyan water refinery and treatment facility"
 tags: ["smart meters", "IoT", "digital water", "technology", "Kenya", "water management", "innovation"]
 readingTime: "4 min read"

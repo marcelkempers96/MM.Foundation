@@ -4,7 +4,7 @@ description: "What does pH mean in drinking water? What pH levels are safe? A si
 date: 2026-04-05
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "pH testing of drinking water"
 tags: ["pH", "water quality", "drinking water", "WHO guidelines", "water testing", "acidity"]
 readingTime: "3 min read"

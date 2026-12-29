@@ -4,7 +4,7 @@ description: "Looking for a water quality test near you? Learn how to test your 
 date: 2026-11-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/education-outreach-water-access.png"
+image: "/schoolchildren-handwashing-africa.jpg"
 imageAlt: "Water quality testing kit"
 tags: ["water quality", "water test", "near me", "TDS", "water safety", "testing"]
 readingTime: "4 min read"

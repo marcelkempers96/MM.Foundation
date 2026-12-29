@@ -4,7 +4,7 @@ description: "The global water crisis in 2026: 2.2 billion people lack safe wate
 date: 2026-12-01
 author: "MiMaji Foundation"
 category: "data"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Long queue at a water collection point in Kenya"
 tags: ["water crisis", "2026", "global", "statistics", "SDG 6", "Africa"]
 readingTime: "5 min read"

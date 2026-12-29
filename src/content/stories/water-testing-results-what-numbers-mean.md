@@ -4,7 +4,7 @@ description: "Your water test shows TDS, pH, turbidity, and E. coli numbers. Her
 date: 2026-07-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/blog2-nairobi-water-costs.png"
+image: "/education-outreach-water-access.png"
 imageAlt: "MiMaji Foundation water quality testing kit showing TDS meter and testing supplies"
 tags: ["water testing", "TDS", "pH", "turbidity", "E. coli", "water quality", "results explained"]
 readingTime: "5 min read"

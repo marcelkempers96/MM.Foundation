@@ -4,7 +4,7 @@ description: "Should you rely on NCWSC piped water or order a water truck? A com
 date: 2026-05-30
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/hand-catching-water-from-pipe.jpg"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "Water delivery methods in Nairobi including NCWSC tanker, boda boda, handcart, and MiMaji app"
 tags: ["water truck", "piped water", "NCWSC", "Nairobi", "water delivery", "comparison"]
 readingTime: "4 min read"

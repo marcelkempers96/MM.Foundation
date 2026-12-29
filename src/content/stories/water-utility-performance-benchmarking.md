@@ -4,7 +4,7 @@ description: "African water utilities serve growing cities with ageing infrastru
 date: 2026-09-10
 author: "MiMaji Foundation"
 category: "data"
-image: "/hand-under-tap-golden-sunset.jpg"
+image: "/longqueue-water-lines.png"
 imageAlt: "Modern water refinery in Kenya representing improved utility performance"
 tags: ["water utility", "performance", "benchmarking", "Africa", "non-revenue water", "NCWSC"]
 readingTime: "4 min read"

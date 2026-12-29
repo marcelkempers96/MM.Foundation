@@ -4,7 +4,7 @@ description: "What the Kenya Water Act 2016 means for water access, rights, and 
 date: 2026-07-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/boda-carrying-water.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "A modern Kenyan water refinery and treatment facility"
 tags: ["Kenya Water Act", "water law", "water rights", "governance", "NCWSC", "regulation"]
 readingTime: "4 min read"

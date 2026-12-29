@@ -4,7 +4,7 @@ description: "A complete guide to buying water testing kits. TDS meters, pH stri
 date: 2026-02-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "Water quality testing equipment"
 tags: ["water testing", "kit", "buying guide", "TDS meter", "pH test", "bacteria"]
 readingTime: "4 min read"

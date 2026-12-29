@@ -4,7 +4,7 @@ description: "Agriculture uses 70% of freshwater globally. Here are practical wa
 date: 2026-07-08
 author: "MiMaji Foundation"
 category: "data"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/hand-under-tap-golden-sunset-2.jpg"
 imageAlt: "Agricultural water infrastructure in Kenya"
 tags: ["farming", "irrigation", "conservation", "agriculture", "water efficiency", "Kenya"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Step-by-step guide for reporting contaminated or unsafe water in N
 date: 2026-05-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/hand-under-tap-golden-sunset.jpg"
+image: "/longqueue-water-lines.png"
 imageAlt: "Discoloured tap water in a Nairobi apartment showing contamination risk"
 tags: ["water contamination", "report", "Kenya", "Nairobi", "NCWSC", "WASREB", "consumer rights"]
 readingTime: "3 min read"

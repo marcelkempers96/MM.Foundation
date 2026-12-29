@@ -4,7 +4,7 @@ description: "Comparing single-use plastic water bottles with refillable options
 date: 2026-05-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/M-PESA-payment.png"
+image: "/water-testing-kit.png"
 imageAlt: "MiMaji 10 litre and 20 litre water bottles and tanks in Nairobi"
 tags: ["plastic bottles", "refill", "environment", "Kenya", "water delivery", "sustainability"]
 readingTime: "3 min read"

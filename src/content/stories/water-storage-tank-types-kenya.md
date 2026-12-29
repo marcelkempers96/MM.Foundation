@@ -4,7 +4,7 @@ description: "Plastic, concrete, steel, or polyethylene? A guide to water storag
 date: 2026-09-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "Different water container types used in Nairobi including 10L and 20L bottles and tanks"
 tags: ["water storage", "tanks", "Kenya", "buyer guide", "household water"]
 readingTime: "4 min read"

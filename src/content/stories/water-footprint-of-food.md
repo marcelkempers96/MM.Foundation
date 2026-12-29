@@ -4,7 +4,7 @@ description: "How much water does it take to produce your food? The water footpr
 date: 2026-08-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/schoolchildren-handwashing-africa.jpg"
 imageAlt: "Family using water in the kitchen"
 tags: ["water footprint", "food", "virtual water", "sustainability", "agriculture", "diet", "conservation"]
 readingTime: "4 min read"

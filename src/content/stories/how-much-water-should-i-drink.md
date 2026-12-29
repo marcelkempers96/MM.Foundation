@@ -4,7 +4,7 @@ description: "How much water should you drink daily? A simple guide based on bod
 date: 2026-05-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "Person drinking clean water"
 tags: ["daily water intake", "how much water", "hydration", "health", "body weight", "water calculator"]
 readingTime: "4 min read"

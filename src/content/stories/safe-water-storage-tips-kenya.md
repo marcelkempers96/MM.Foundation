@@ -4,7 +4,7 @@ description: "Practical tips for storing water safely at home in Kenya. Covers c
 date: 2025-09-08
 author: "MiMaji Foundation"
 category: "community"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/girl-collecting-water-river.jpg"
 imageAlt: "A woman filling a jerrycan from a borehole tap in Nairobi"
 tags: ["water storage", "WASH", "household tips", "water treatment", "Kenya"]
 readingTime: "4 min read"

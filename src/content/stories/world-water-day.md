@@ -4,7 +4,7 @@ description: "World Water Day is celebrated every March 22. Learn what it means,
 date: 2026-03-22
 author: "MiMaji Foundation"
 category: "news"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "Women carrying water jerrycans in Kenya on World Water Day"
 tags: ["World Water Day", "UN", "water access", "SDG 6", "take action", "clean water"]
 readingTime: "5 min read"

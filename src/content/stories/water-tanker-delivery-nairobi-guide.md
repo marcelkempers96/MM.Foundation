@@ -4,7 +4,7 @@ description: "How water tanker (bowser) delivery works in Nairobi. Costs, orderi
 date: 2026-05-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "The Nairobi water delivery ecosystem including NCWSC tankers, boda boda riders, handcart vendors, and MiMaji verified delivery"
 tags: ["water tanker", "bowser", "Nairobi", "water delivery", "bulk water", "MiMaji"]
 readingTime: "4 min read"

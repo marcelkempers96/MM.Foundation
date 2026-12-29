@@ -4,7 +4,7 @@ description: "A complete guide to using water purification tablets. Types, dosag
 date: 2026-05-12
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "Water purification and testing supplies"
 tags: ["water purification", "tablets", "chlorine", "emergency water", "safe water", "treatment"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Internet of Things sensors can monitor water quality in real time.
 date: 2025-03-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Water quality testing equipment"
 tags: ["IoT", "water quality monitoring", "sensors", "technology", "real-time data", "innovation"]
 readingTime: "4 min read"

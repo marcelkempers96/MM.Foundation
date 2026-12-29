@@ -4,7 +4,7 @@ description: "From boda boda vendors to water kiosks to delivery apps, here are 
 date: 2026-05-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "The Nairobi water delivery ecosystem showing boda boda riders, NCWSC tankers, handcart vendors, and the MiMaji app"
 tags: ["water delivery", "Nairobi", "MiMaji", "app", "comparison", "water vendors"]
 readingTime: "4 min read"

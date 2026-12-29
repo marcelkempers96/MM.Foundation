@@ -4,7 +4,7 @@ description: "How lack of clean water disproportionately affects women's health 
 date: 2025-07-15
 author: "MiMaji Foundation"
 category: "impact"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "Women carrying water jerrycans in Kenya"
 tags: ["women's health", "gender", "water access", "maternal health", "menstrual hygiene", "Africa"]
 readingTime: "4 min read"

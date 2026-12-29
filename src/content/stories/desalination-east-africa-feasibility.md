@@ -4,7 +4,7 @@ description: "Desalination could provide unlimited freshwater from the Indian Oc
 date: 2026-11-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/boda-carrying-water.png"
+image: "/community-water-collection-buckets.jpg"
 imageAlt: "Modern water treatment facility representing advanced water technology in Kenya"
 tags: ["desalination", "East Africa", "water technology", "Mombasa", "Indian Ocean", "cost"]
 readingTime: "4 min read"

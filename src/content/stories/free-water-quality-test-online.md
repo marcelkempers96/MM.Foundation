@@ -4,7 +4,7 @@ description: "Use MiMaji Foundation's free online water quality checker to test 
 date: 2026-11-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/hand-under-tap-golden-sunset.jpg"
 imageAlt: "Free online water quality testing tool by MiMaji Foundation"
 tags: ["water quality", "free test", "online tool", "WHO standards", "TDS", "pH"]
 readingTime: "3 min read"

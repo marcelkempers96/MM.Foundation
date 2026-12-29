@@ -4,7 +4,7 @@ description: "WHO safe water guidelines explained for 2026. TDS, pH, turbidity, 
 date: 2026-06-30
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/hand-under-tap-golden-sunset.jpg"
+image: "/lake-cleanup-water-pollution.jpg"
 imageAlt: "Water quality testing kit"
 tags: ["water guidelines", "WHO", "safe water", "standards", "drinking water"]
 readingTime: "4 min read"

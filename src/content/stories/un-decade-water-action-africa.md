@@ -4,7 +4,7 @@ description: "The UN declared 2018-2028 the Water Action Decade. What progress h
 date: 2026-09-18
 author: "MiMaji Foundation"
 category: "data"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "People queuing for water in Kenya, illustrating the gap between UN goals and ground reality"
 tags: ["UN", "Water Action Decade", "SDG 6", "Africa", "global goals", "WASH", "2028"]
 readingTime: "4 min read"

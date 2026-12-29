@@ -4,7 +4,7 @@ description: "What does TDS mean for choosing a water filter? Which filters redu
 date: 2026-05-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/girl-filling-bottle-water-pump.jpg"
 imageAlt: "TDS meter measuring water filter output"
 tags: ["TDS", "water filter", "reverse osmosis", "activated carbon", "water treatment", "filtration"]
 readingTime: "4 min read"

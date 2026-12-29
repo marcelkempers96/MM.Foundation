@@ -4,7 +4,7 @@ description: "Step-by-step guide to applying for a Nairobi City Water and Sewera
 date: 2026-08-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "A Nairobi family using water at home"
 tags: ["NCWSC", "Nairobi", "water connection", "piped water", "application"]
 readingTime: "4 min read"

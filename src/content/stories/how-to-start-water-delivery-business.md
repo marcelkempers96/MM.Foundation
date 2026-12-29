@@ -4,7 +4,7 @@ description: "Water delivery is a growing business in Kenyan cities. Here is wha
 date: 2026-06-18
 author: "MiMaji Foundation"
 category: "community"
-image: "/longqueue-water-lines.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Different water delivery methods in Nairobi including boda boda and app-based delivery"
 tags: ["business", "water delivery", "entrepreneurship", "Kenya", "Nairobi", "MiMaji"]
 readingTime: "5 min read"

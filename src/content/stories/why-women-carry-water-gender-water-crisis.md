@@ -4,7 +4,7 @@ description: "Women and girls in Sub-Saharan Africa spend 6+ hours daily collect
 date: 2026-04-22
 author: "MiMaji Foundation"
 category: "impact"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/children-at-water-standpipe-arid.jpg"
 imageAlt: "Women carrying heavy water jerrycans on their backs in rural Kenya"
 tags: ["gender", "women", "water collection", "education", "SDG 5", "Kenya"]
 readingTime: "5 min read"

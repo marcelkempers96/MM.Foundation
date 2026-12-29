@@ -4,7 +4,7 @@ description: "A buying guide for home water testing kits. Compare test strips, d
 date: 2026-06-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/M-PESA-payment.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Water testing kit with TDS meter and test strips"
 tags: ["water testing kit", "TDS meter", "test strips", "water quality", "home testing", "buying guide"]
 readingTime: "5 min read"

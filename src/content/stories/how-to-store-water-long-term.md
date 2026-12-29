@@ -4,7 +4,7 @@ description: "A complete guide to long-term water storage for emergencies. How m
 date: 2026-01-25
 author: "MiMaji Foundation"
 category: "community"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Water storage containers including jerrycans and bottles"
 tags: ["water storage", "emergency preparedness", "long term storage", "prepping", "water treatment", "survival"]
 readingTime: "5 min read"

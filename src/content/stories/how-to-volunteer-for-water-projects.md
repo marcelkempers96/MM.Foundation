@@ -4,7 +4,7 @@ description: "Want to help with clean water access? Here are practical ways to v
 date: 2025-11-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-shop-kenya.png"
+image: "/schoolchildren-handwashing-africa.jpg"
 imageAlt: "Water education outreach"
 tags: ["volunteer", "water projects", "how to help", "NGO", "community service"]
 readingTime: "3 min read"

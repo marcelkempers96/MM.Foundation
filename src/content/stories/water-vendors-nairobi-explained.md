@@ -4,7 +4,7 @@ description: "Millions of Nairobi residents buy water from informal vendors dail
 date: 2026-01-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/longqueue-water-lines.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "A boda boda rider delivering water jerrycans in Nairobi, part of the informal water vendor network"
 tags: ["water vendors", "Nairobi", "informal sector", "boda boda", "water delivery"]
 readingTime: "5 min read"

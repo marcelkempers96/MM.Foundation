@@ -4,7 +4,7 @@ description: "Drilling a borehole or digging a hand-dug well is a major investme
 date: 2026-10-12
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-testing-kit.png"
+image: "/hand-under-tap-golden-sunset-2.jpg"
 imageAlt: "A woman filling a container from a borehole tap in Kenya"
 tags: ["borehole", "well drilling", "groundwater", "Kenya", "WRMA", "water source"]
 readingTime: "5 min read"

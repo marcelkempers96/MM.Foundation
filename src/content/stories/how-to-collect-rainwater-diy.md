@@ -4,7 +4,7 @@ description: "Build a simple rainwater harvesting system for your home. Material
 date: 2026-03-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/boy-splashing-face-water-pump.jpg"
 imageAlt: "Water infrastructure and collection systems in Kenya"
 tags: ["rainwater", "harvesting", "DIY", "water collection", "sustainability"]
 readingTime: "4 min read"

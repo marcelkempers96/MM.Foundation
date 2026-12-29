@@ -4,7 +4,7 @@ description: "As droughts intensify and water sources dry up, millions are force
 date: 2026-01-12
 author: "MiMaji Foundation"
 category: "data"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "Split image of flooding and drought in Kenya showing climate extremes"
 tags: ["climate change", "migration", "drought", "water scarcity", "displacement", "East Africa"]
 readingTime: "4 min read"

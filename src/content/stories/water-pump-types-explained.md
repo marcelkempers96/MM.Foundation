@@ -4,7 +4,7 @@ description: "A guide to water pump types for Kenya homes and farms. Submersible
 date: 2026-06-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/hand-under-tap-golden-sunset.jpg"
 imageAlt: "Water infrastructure in Kenya"
 tags: ["water pump", "types", "Kenya", "submersible", "solar pump", "guide"]
 readingTime: "4 min read"

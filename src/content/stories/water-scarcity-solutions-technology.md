@@ -4,7 +4,7 @@ description: "From satellite monitoring to mobile water delivery platforms, thes
 date: 2026-04-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/hand-under-tap-golden-sunset-2.jpg"
 imageAlt: "Modern Kenyan water treatment facility representing technology-driven water solutions"
 tags: ["technology", "water scarcity", "innovation", "Africa", "solutions", "MiMaji"]
 readingTime: "4 min read"

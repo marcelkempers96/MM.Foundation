@@ -4,7 +4,7 @@ description: "East Africa's rivers and lakes cross national borders. How Kenya, 
 date: 2026-11-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/blog2-nairobi-water-costs.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "Preview of the Transitions Lab Energy and Water Transitions report"
 tags: ["transboundary water", "East Africa", "Lake Victoria", "Nile Basin", "water cooperation", "water governance"]
 readingTime: "5 min read"

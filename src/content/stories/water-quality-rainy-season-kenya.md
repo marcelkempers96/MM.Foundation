@@ -4,7 +4,7 @@ description: "Rainy season brings floods, runoff, and contamination to Nairobi's
 date: 2026-04-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/blog2-nairobi-water-costs.png"
+image: "/water-testing-kit.png"
 imageAlt: "Flooded streets and drought-cracked earth showing Kenya's water stress extremes"
 tags: ["rainy season", "water quality", "contamination", "Nairobi", "floods", "Kenya"]
 readingTime: "3 min read"

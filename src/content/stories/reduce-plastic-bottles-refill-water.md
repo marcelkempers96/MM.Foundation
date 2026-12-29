@@ -4,7 +4,7 @@ description: "Reduce plastic bottle waste by refilling reusable water bottles. F
 date: 2026-10-25
 author: "MiMaji Foundation"
 category: "impact"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/child-drinking-water-tank-refugee.jpg"
 imageAlt: "Reusable water bottles and containers"
 tags: ["plastic pollution", "reusable bottle", "refill", "environment", "sustainability", "water"]
 readingTime: "4 min read"

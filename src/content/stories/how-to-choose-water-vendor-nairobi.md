@@ -4,7 +4,7 @@ description: "Not all water vendors in Nairobi are equal. Here is how to evaluat
 date: 2026-10-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/community-water-collection-buckets.jpg"
 imageAlt: "Boda boda water delivery rider in Nairobi, one of many informal water vendors"
 tags: ["water vendor", "Nairobi", "safe water", "how to choose", "water quality", "consumer guide"]
 readingTime: "3 min read"

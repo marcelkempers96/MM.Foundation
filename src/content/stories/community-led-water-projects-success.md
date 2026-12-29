@@ -4,7 +4,7 @@ description: "The most sustainable water projects in Africa are owned by communi
 date: 2025-11-15
 author: "MiMaji Foundation"
 category: "impact"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/child-drinking-water-tank-refugee.jpg"
 imageAlt: "MiMaji Foundation community outreach session on water access in Nairobi"
 tags: ["community", "water project", "sustainability", "Africa", "local ownership", "WASH"]
 readingTime: "4 min read"

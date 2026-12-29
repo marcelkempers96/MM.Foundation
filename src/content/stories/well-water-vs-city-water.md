@@ -4,7 +4,7 @@ description: "Should you drink well water or city water? Compare safety, cost, t
 date: 2026-04-18
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/water-testing-kit.png"
 imageAlt: "Woman filling water from a borehole tap"
 tags: ["well water", "city water", "water comparison", "borehole", "municipal water", "water quality"]
 readingTime: "5 min read"

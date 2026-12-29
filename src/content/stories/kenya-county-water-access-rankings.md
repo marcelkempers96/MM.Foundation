@@ -4,7 +4,7 @@ description: "Kenya's 47 counties have vastly different water access rates. From
 date: 2026-07-10
 author: "MiMaji Foundation"
 category: "data"
-image: "/blog2-nairobi-water-costs.png"
+image: "/hand-under-tap-golden-sunset-2.jpg"
 imageAlt: "A long queue of residents waiting at a water collection point in Kenya"
 tags: ["Kenya counties", "water access", "data", "rankings", "WASH", "devolution"]
 readingTime: "5 min read"

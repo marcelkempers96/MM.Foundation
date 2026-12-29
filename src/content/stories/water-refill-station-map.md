@@ -4,7 +4,7 @@ description: "Find water refill stations near you on the MiMaji global map. Free
 date: 2026-10-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/longqueue-water-lines.png"
+image: "/child-joy-water-tap-africa.jpg"
 imageAlt: "Water delivery ecosystem in Nairobi"
 tags: ["water refill", "refill station", "map", "mymizu alternative", "free refill", "reusable bottle"]
 readingTime: "4 min read"

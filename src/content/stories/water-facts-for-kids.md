@@ -4,7 +4,7 @@ description: "Fun water facts for kids! Learn about the water cycle, ocean water
 date: 2026-06-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "A young child drinking clean water"
 tags: ["water facts", "kids", "education", "fun facts", "water cycle", "quiz"]
 readingTime: "4 min read"

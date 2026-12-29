@@ -4,7 +4,7 @@ description: "Floods contaminate water supplies with sewage, chemicals, and bact
 date: 2026-03-18
 author: "MiMaji Foundation"
 category: "community"
-image: "/M-PESA-payment.png"
+image: "/Dam-dry-pipes-kenya-water-system.png"
 imageAlt: "Flooding in Kenya showing contaminated water and drought aftermath"
 tags: ["flooding", "contamination", "emergency", "water safety", "Kenya", "disaster"]
 readingTime: "4 min read"

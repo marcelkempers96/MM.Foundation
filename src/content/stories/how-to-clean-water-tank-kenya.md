@@ -4,7 +4,7 @@ description: "Water tanks collect sediment, algae, and bacteria over time. Here 
 date: 2026-09-12
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-shop-kenya.png"
+image: "/children-at-water-standpipe-arid.jpg"
 imageAlt: "Water quality testing equipment used to check tank water safety"
 tags: ["water tank", "cleaning", "storage", "maintenance", "Kenya", "household"]
 readingTime: "4 min read"

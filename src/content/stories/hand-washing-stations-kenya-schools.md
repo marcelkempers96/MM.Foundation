@@ -4,7 +4,7 @@ description: "Handwashing stations reduce disease transmission in schools by up 
 date: 2026-09-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "MiMaji Foundation community education outreach session"
 tags: ["handwashing", "schools", "WASH", "hygiene", "Kenya", "disease prevention"]
 readingTime: "3 min read"

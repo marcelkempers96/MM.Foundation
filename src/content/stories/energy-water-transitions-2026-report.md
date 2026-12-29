@@ -5,7 +5,7 @@ date: 2026-12-21
 lastmod: 2026-12-21
 author: "MiMaji Foundation"
 category: "data"
-image: "/longqueue-water-lines.png"
+image: "/M-PESA-payment.png"
 imageAlt: "Preview of the Transitions Lab Energy and Water Transitions 2026 Report showing clean cooking adoption data by region and the report cover"
 imageWidth: 1080
 imageHeight: 1350

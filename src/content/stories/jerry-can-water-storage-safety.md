@@ -4,7 +4,7 @@ description: "How to safely store water in jerrycans. Cleaning, disinfection, an
 date: 2026-04-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/M-PESA-payment.png"
+image: "/children-at-water-standpipe-arid.jpg"
 imageAlt: "Women carrying yellow water jerrycans in Kenya"
 tags: ["jerrycan", "water storage", "safety", "household tips", "Kenya", "WASH", "chlorine"]
 readingTime: "3 min read"

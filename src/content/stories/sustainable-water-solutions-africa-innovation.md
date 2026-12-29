@@ -4,7 +4,7 @@ description: "From solar-powered boreholes to mobile water quality monitoring, h
 date: 2026-10-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "A modern water station in Nairobi representing sustainable water innovation and technology in Africa"
 tags: ["sustainable water", "innovation", "Africa", "technology", "solar water", "IoT", "mobile monitoring"]
 readingTime: "5 min read"

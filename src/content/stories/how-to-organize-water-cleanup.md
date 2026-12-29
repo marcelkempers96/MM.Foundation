@@ -4,7 +4,7 @@ description: "A practical guide to organizing a cleanup of a polluted river, spr
 date: 2025-02-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/M-PESA-payment.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Water infrastructure in Kenya"
 tags: ["water cleanup", "community action", "pollution", "environment", "volunteer"]
 readingTime: "3 min read"

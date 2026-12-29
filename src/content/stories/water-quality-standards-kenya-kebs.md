@@ -4,7 +4,7 @@ description: "Understanding Kenya's water quality standards set by KEBS. What KS
 date: 2026-06-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "MiMaji Foundation water quality research data from Kilimani, Nairobi"
 tags: ["KEBS", "Kenya standards", "KS EAS", "water quality", "regulations", "compliance", "drinking water"]
 readingTime: "4 min read"

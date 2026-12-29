@@ -4,7 +4,7 @@ description: "How the water crisis disproportionately affects people with disabi
 date: 2026-02-14
 author: "MiMaji Foundation"
 category: "impact"
-image: "/education-outreach-water-access.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Women carrying water jerrycans in rural Kenya"
 tags: ["disability", "inclusion", "water access", "Kenya", "SDG 6", "human rights"]
 readingTime: "4 min read"

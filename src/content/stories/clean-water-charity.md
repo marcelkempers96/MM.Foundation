@@ -4,7 +4,7 @@ description: "The most effective clean water charities and NGOs you can donate t
 date: 2026-08-01
 author: "MiMaji Foundation"
 category: "community"
-image: "/education-outreach-water-access.png"
+image: "/water-testing-kit.png"
 imageAlt: "Community water education outreach"
 tags: ["clean water", "charity", "donate", "NGO", "water access", "giving"]
 readingTime: "5 min read"

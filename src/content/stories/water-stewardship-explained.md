@@ -4,7 +4,7 @@ description: "Water stewardship goes beyond reducing your own water use. It mean
 date: 2025-08-05
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/Dam-dry-pipes-kenya-water-system.png"
 imageAlt: "Water station representing responsible water management"
 tags: ["water stewardship", "corporate", "sustainability", "ESG", "business", "water management"]
 readingTime: "3 min read"

@@ -4,7 +4,7 @@ description: "From water kiosks to delivery apps, the water business in Kenya is
 date: 2026-12-01
 author: "MiMaji Foundation"
 category: "community"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "Water shop in Kenya selling water by the litre"
 tags: ["water business", "entrepreneurship", "Kenya", "water kiosk", "MiMaji"]
 readingTime: "4 min read"

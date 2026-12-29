@@ -4,7 +4,7 @@ description: "Water access statistics by country. See which countries have the b
 date: 2026-10-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "Global water access showing drought and flood extremes"
 tags: ["water access", "statistics", "global", "WHO", "UNICEF", "country data", "SDG 6"]
 readingTime: "5 min read"

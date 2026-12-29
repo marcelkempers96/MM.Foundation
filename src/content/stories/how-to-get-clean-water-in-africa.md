@@ -4,7 +4,7 @@ description: "A comprehensive guide to finding, testing, treating, and accessing
 date: 2026-11-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/M-PESA-payment.png"
 imageAlt: "Women carrying water jerrycans in rural Africa"
 tags: ["clean water Africa", "water access", "Africa", "water crisis", "safe water", "water solutions"]
 readingTime: "5 min read"

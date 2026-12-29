@@ -4,7 +4,7 @@ description: "Learn how to test your water quality at home with and without a te
 date: 2026-11-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/girl-collecting-water-river.jpg"
 imageAlt: "Water quality testing kit for home use"
 tags: ["water quality", "home testing", "TDS", "safe water", "DIY", "health"]
 readingTime: "4 min read"

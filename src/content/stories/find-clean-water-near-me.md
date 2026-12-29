@@ -4,7 +4,7 @@ description: "Find the nearest clean water point, tap, borehole, kiosk, or fount
 date: 2026-12-01
 author: "MiMaji Foundation"
 category: "community"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "Woman filling water from a borehole tap"
 tags: ["find water", "clean water", "near me", "water point", "GPS", "worldwide"]
 readingTime: "3 min read"

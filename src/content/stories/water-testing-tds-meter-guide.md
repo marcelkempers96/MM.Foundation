@@ -4,7 +4,7 @@ description: "A step-by-step guide to using a TDS meter for water quality testin
 date: 2026-04-01
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/hand-under-tap-golden-sunset.jpg"
 imageAlt: "MiMaji Foundation water quality testing kit with TDS meter"
 tags: ["TDS meter", "water testing", "how to", "water quality", "guide", "Kenya"]
 readingTime: "3 min read"

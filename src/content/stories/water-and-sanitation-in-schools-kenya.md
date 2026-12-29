@@ -4,7 +4,7 @@ description: "The state of water, sanitation, and hygiene (WASH) in Kenyan schoo
 date: 2025-11-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-shop-kenya.png"
+image: "/girl-filling-bottle-water-pump.jpg"
 imageAlt: "Community education and water access outreach"
 tags: ["WASH", "schools", "Kenya", "education", "hygiene", "water access"]
 readingTime: "4 min read"

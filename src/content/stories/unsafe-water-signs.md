@@ -4,7 +4,7 @@ description: "How to tell if water is unsafe to drink without a testing kit. 10 
 date: 2026-09-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Discoloured unsafe tap water showing contamination signs"
 tags: ["unsafe water", "water safety", "contamination signs", "water quality", "visual check", "health"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Rainwater is free and abundant during the wet season. But is it sa
 date: 2026-04-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/girl-collecting-water-river.jpg"
 imageAlt: "Rainfall and water collection systems in Kenya"
 tags: ["rainwater", "harvesting", "safe water", "treatment", "Kenya", "drinking water"]
 readingTime: "3 min read"

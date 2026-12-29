@@ -4,7 +4,7 @@ description: "Find free public drinking water fountains, taps, and refill points
 date: 2026-11-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-shop-kenya.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "Public water station providing free drinking water"
 tags: ["free water", "drinking water", "public fountain", "water point", "near me", "refill"]
 readingTime: "3 min read"

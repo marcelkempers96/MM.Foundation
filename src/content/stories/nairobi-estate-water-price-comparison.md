@@ -4,7 +4,7 @@ description: "What residents pay for water across Nairobi estates in 2026. MajiM
 date: 2026-06-01
 author: "MiMaji Foundation"
 category: "data"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/hand-under-tap-golden-sunset.jpg"
 imageAlt: "A woman buying water from a vendor in Nairobi"
 tags: ["water pricing", "Nairobi", "estates", "comparison", "MajiMap", "2026 data"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Excess fluoride in water causes dental and skeletal fluorosis. Her
 date: 2026-06-30
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/education-outreach-water-access.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "Water treatment equipment for fluoride removal"
 tags: ["fluoride", "water treatment", "Rift Valley", "Kenya", "defluoridation", "health"]
 readingTime: "4 min read"

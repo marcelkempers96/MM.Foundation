@@ -4,7 +4,7 @@ description: "Hard water, chlorine, and contaminants can cause dry skin, eczema,
 date: 2026-01-28
 author: "MiMaji Foundation"
 category: "community"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "Woman filling water from a borehole tap"
 tags: ["water quality", "skin health", "hair", "hard water", "chlorine", "health"]
 readingTime: "3 min read"

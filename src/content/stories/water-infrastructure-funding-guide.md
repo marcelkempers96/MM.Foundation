@@ -4,7 +4,7 @@ description: "A guide to funding sources for water projects: grants, government 
 date: 2025-05-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/lake-cleanup-water-pollution.jpg"
 imageAlt: "Modern water refinery in Kenya"
 tags: ["water funding", "grants", "infrastructure", "water projects", "financing"]
 readingTime: "4 min read"

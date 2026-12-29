@@ -4,7 +4,7 @@ description: "Water NGOs use different approaches to bring clean water to commun
 date: 2026-02-22
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/hand-under-kitchen-faucet.jpg"
+image: "/man-washing-hands-outdoor-tap.jpg"
 imageAlt: "Modern water treatment infrastructure supported by NGOs"
 tags: ["NGO", "clean water", "development", "sustainability", "WASH", "models"]
 readingTime: "4 min read"

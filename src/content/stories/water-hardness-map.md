@@ -4,7 +4,7 @@ description: "What is water hardness? How does it vary by location? Learn what h
 date: 2026-07-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/child-drinking-water-tank-refugee.jpg"
 imageAlt: "Testing water hardness with a TDS meter"
 tags: ["water hardness", "hard water", "soft water", "calcium", "magnesium", "TDS", "water quality"]
 readingTime: "4 min read"

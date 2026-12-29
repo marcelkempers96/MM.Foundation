@@ -4,7 +4,7 @@ description: "How to design water systems that withstand droughts, floods, and c
 date: 2024-12-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/women-carrying-water-jerrycans-kenya.png"
 imageAlt: "Floods and drought in Kenya showing climate water stress"
 tags: ["climate change", "resilience", "water systems", "adaptation", "infrastructure", "Africa"]
 readingTime: "4 min read"

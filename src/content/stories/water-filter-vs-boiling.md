@@ -4,7 +4,7 @@ description: "Should you filter or boil your water? A detailed comparison of wat
 date: 2026-09-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-shop-kenya.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Water quality testing equipment"
 tags: ["water filter", "boiling water", "water purification", "water treatment", "safe water"]
 readingTime: "4 min read"

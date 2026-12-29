@@ -4,7 +4,7 @@ description: "When a water source is mapped, maintenance teams can find it, comm
 date: 2026-09-20
 author: "MiMaji Foundation"
 category: "impact"
-image: "/modern-kenya-waterrefinery.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "Women carrying jerrycans of water in rural Kenya"
 tags: ["water mapping", "impact", "water access", "infrastructure", "lives saved", "community mapping"]
 readingTime: "5 min read"

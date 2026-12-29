@@ -4,7 +4,7 @@ description: "What do pH levels in drinking water mean? Learn the safe range, WH
 date: 2026-06-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/education-outreach-water-access.png"
+image: "/hand-under-tap-golden-sunset-2.jpg"
 imageAlt: "Water quality testing kit used by MiMaji Foundation to measure pH, TDS, and other indicators in Nairobi"
 tags: ["pH levels", "water quality", "drinking water", "WHO guidelines", "health", "Kenya"]
 readingTime: "3 min read"

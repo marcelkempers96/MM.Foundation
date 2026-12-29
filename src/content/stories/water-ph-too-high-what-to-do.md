@@ -4,7 +4,7 @@ description: "If your water pH is above 8.5, it may taste flat, leave scale depo
 date: 2026-08-18
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/hand-catching-water-from-pipe.jpg"
+image: "/Dam-dry-pipes-kenya-water-system.png"
 imageAlt: "TDS and pH testing equipment for household water quality"
 tags: ["pH", "water quality", "alkaline water", "water treatment", "testing"]
 readingTime: "3 min read"

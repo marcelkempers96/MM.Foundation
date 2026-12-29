@@ -4,7 +4,7 @@ description: "Complete guide to applying for a water abstraction permit from Ken
 date: 2026-03-10
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/modern-kenya-waterrefinery.png"
+image: "/child-joy-water-tap-africa.jpg"
 imageAlt: "Kenya water infrastructure and dam system"
 tags: ["water permit", "Kenya", "WRMA", "WRA", "borehole", "regulation"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "Greywater from your sink, shower, and laundry can be safely reused
 date: 2026-02-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/community-water-collection-buckets.jpg"
 imageAlt: "Family washing dishes at kitchen sink in urban Nairobi home"
 tags: ["water reuse", "greywater", "sustainability", "saving water", "household"]
 readingTime: "3 min read"

@@ -4,7 +4,7 @@ description: "Cholera, typhoid, and diarrhoea kill thousands in East Africa ever
 date: 2026-01-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/children-at-water-standpipe-arid.jpg"
 imageAlt: "A young Kenyan child drinking clean water from a glass"
 tags: ["waterborne diseases", "prevention", "cholera", "typhoid", "hygiene", "WASH", "Kenya"]
 readingTime: "4 min read"

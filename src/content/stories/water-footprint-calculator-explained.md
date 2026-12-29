@@ -4,7 +4,7 @@ description: "Understanding your water footprint. How to calculate your total wa
 date: 2026-01-05
 author: "MiMaji Foundation"
 category: "data"
-image: "/water-testing-kit.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "Family using water at home"
 tags: ["water footprint", "calculator", "consumption", "virtual water", "sustainability"]
 readingTime: "4 min read"

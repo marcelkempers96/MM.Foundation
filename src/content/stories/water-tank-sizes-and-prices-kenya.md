@@ -4,7 +4,7 @@ description: "Complete guide to water tank sizes, prices, and brands in Kenya. F
 date: 2026-07-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/M-PESA-payment.png"
 imageAlt: "Water containers and tanks used in Kenya"
 tags: ["water tank", "Kenya", "prices", "storage", "home water"]
 readingTime: "4 min read"

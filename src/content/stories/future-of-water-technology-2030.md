@@ -4,7 +4,7 @@ description: "From AI-powered leak detection to atmospheric water generators, th
 date: 2025-08-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "Modern water technology and treatment facility"
 tags: ["water technology", "innovation", "future", "AI", "2030", "smart water"]
 readingTime: "4 min read"

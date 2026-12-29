@@ -4,7 +4,7 @@ description: "Symptoms of water contamination and waterborne illness. How to tel
 date: 2026-03-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/M-PESA-payment.png"
 imageAlt: "Discoloured unsafe tap water"
 tags: ["water contamination", "symptoms", "waterborne disease", "illness", "water quality", "health"]
 readingTime: "5 min read"

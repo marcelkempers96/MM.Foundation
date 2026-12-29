@@ -4,7 +4,7 @@ description: "Community Health Volunteers are the frontline of water safety in K
 date: 2026-08-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/schoolchildren-handwashing-africa.jpg"
 imageAlt: "MiMaji Foundation community education outreach on water access in Nairobi"
 tags: ["community health volunteers", "CHV", "water safety", "Kenya", "WASH"]
 readingTime: "3 min read"

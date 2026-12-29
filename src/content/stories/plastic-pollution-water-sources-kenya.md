@@ -4,7 +4,7 @@ description: "Plastic waste contaminates rivers, boreholes, and water treatment 
 date: 2026-10-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Contaminated tap water in a Nairobi apartment"
 tags: ["plastic pollution", "water contamination", "Kenya", "environment", "Nairobi River", "microplastics"]
 readingTime: "4 min read"

@@ -5,7 +5,7 @@ date: 2025-07-15
 lastmod: 2025-07-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/water-station-nairobi-2026-2027.png"
+image: "/kenya-floods-droughts-water-stress-climate.png"
 imageAlt: "A woman buying water from a vendor in Nairobi illustrating urban water pricing inequality"
 imageWidth: 410
 imageHeight: 614

@@ -4,7 +4,7 @@ description: "When water prices are hidden, the poorest pay the most. Pricing tr
 date: 2025-10-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
+image: "/close-up-shot-young-child-drinking-water.png"
 imageAlt: "A woman buying water from a vendor in Nairobi"
 tags: ["water pricing", "transparency", "MajiMap", "Nairobi", "consumer rights", "inequality"]
 readingTime: "3 min read"

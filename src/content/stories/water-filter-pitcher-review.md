@@ -4,7 +4,7 @@ description: "Compare the best water filter pitchers for home use in 2026. Featu
 date: 2026-08-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/modern-kenya-waterrefinery.png"
+image: "/water-shop-kenya.png"
 imageAlt: "Clean water filtration and purification systems"
 tags: ["water filter pitcher", "best water filter", "Brita", "water filtration", "home filter", "comparison"]
 readingTime: "5 min read"

@@ -4,7 +4,7 @@ description: "Need free water? Find public taps, fountains, and free refill poin
 date: 2026-11-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/hand-catching-water-from-pipe.jpg"
 imageAlt: "A young child drinking clean water"
 tags: ["free water", "near me", "public fountain", "refill", "drinking water", "GPS"]
 readingTime: "3 min read"

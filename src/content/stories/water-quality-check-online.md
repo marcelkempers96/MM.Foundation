@@ -4,7 +4,7 @@ description: "Free online water quality checker. Enter your TDS and pH results o
 date: 2026-09-05
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
 imageAlt: "Water quality testing kit"
 tags: ["water quality", "online checker", "free tool", "TDS", "pH", "WHO", "water test"]
 readingTime: "3 min read"

@@ -4,7 +4,7 @@ description: "Is tap water safe to drink in your country? A guide to tap water s
 date: 2026-10-25
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/community-water-collection-buckets.jpg"
 imageAlt: "Discoloured tap water in a Nairobi apartment"
 tags: ["tap water", "water safety", "drinking water", "country guide", "travel", "water quality"]
 readingTime: "5 min read"

@@ -4,7 +4,7 @@ description: "TDS (Total Dissolved Solids) measures what's dissolved in your wat
 date: 2025-11-20
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/man-washing-hands-outdoor-tap.jpg"
 imageAlt: "MiMaji Foundation water quality testing kit with TDS meter for community testing events"
 tags: ["water quality", "TDS", "water testing", "health", "drinking water"]
 readingTime: "4 min read"

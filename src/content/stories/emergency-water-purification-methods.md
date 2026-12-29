@@ -4,7 +4,7 @@ description: "When floods hit, pipes break, or contamination strikes, here are 5
 date: 2026-02-28
 author: "MiMaji Foundation"
 category: "community"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
 imageAlt: "Water quality testing kit used by MiMaji Foundation"
 tags: ["emergency", "water purification", "survival", "Kenya", "disaster", "treatment"]
 readingTime: "4 min read"

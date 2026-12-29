@@ -4,7 +4,7 @@ description: "An estimated 2 to 3 million water points worldwide are not on any 
 date: 2026-11-25
 author: "MiMaji Foundation"
 category: "data"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/MiMaji-research-kilimani-water.png"
 imageAlt: "People queuing for water at a water point in Kenya"
 tags: ["water mapping", "data gap", "OpenStreetMap", "water access", "invisible infrastructure"]
 readingTime: "4 min read"

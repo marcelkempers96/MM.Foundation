@@ -4,7 +4,7 @@ description: "Which countries have safe tap water? A country-by-country guide to
 date: 2026-08-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/nairobi-home-family-4-washing-dishes-by-the-sink-urban-homes.png"
 imageAlt: "Global water access and quality varies dramatically by country"
 tags: ["water quality", "country guide", "safe tap water", "worldwide", "travel", "drinking water"]
 readingTime: "5 min read"

@@ -4,7 +4,7 @@ description: "Creative save water poster ideas, slogans, and messages for school
 date: 2026-03-10
 author: "MiMaji Foundation"
 category: "community"
-image: "/education-outreach-water-access.png"
+image: "/children-at-water-standpipe-arid.jpg"
 imageAlt: "Water education outreach in a school community"
 tags: ["save water", "poster ideas", "slogans", "schools", "water conservation", "education", "WASH"]
 readingTime: "4 min read"

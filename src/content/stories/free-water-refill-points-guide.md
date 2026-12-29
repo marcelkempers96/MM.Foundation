@@ -4,7 +4,7 @@ description: "Where to refill your water bottle for free. Public fountains, part
 date: 2026-11-05
 author: "MiMaji Foundation"
 category: "community"
-image: "/women-carrying-water-jerrycans-kenya.png"
+image: "/hand-under-kitchen-faucet.jpg"
 imageAlt: "Water refill station with clean water"
 tags: ["free refill", "water bottle", "public water", "sustainability", "refill points", "worldwide"]
 readingTime: "4 min read"

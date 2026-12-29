@@ -4,7 +4,7 @@ description: "Fog collection nets capture water from air in arid regions of Afri
 date: 2026-07-05
 author: "MiMaji Foundation"
 category: "data"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/man-washing-hands-outdoor-tap.jpg"
 imageAlt: "Contrasting wet and dry conditions in East Africa where fog collection can bridge the gap"
 tags: ["fog collection", "innovation", "water technology", "arid regions", "Africa", "climate"]
 readingTime: "3 min read"

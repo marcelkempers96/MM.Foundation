@@ -4,7 +4,7 @@ description: "Free, open source tools for collecting, mapping, and analyzing wat
 date: 2025-04-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/water-shop-kenya.png"
 imageAlt: "Water research data"
 tags: ["open source", "water tools", "OpenStreetMap", "data", "technology", "free tools"]
 readingTime: "3 min read"

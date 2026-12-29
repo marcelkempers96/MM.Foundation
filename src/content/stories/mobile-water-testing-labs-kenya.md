@@ -4,7 +4,7 @@ description: "Mobile water testing laboratories bring TDS meters, bacteriologica
 date: 2026-06-10
 author: "MiMaji Foundation"
 category: "data"
-image: "/kenya-floods-droughts-water-stress-climate.png"
+image: "/boda-carrying-water.png"
 imageAlt: "Portable water testing equipment used in MiMaji Foundation mobile testing events"
 tags: ["water testing", "mobile lab", "Kenya", "TDS", "bacteriological", "community testing"]
 readingTime: "3 min read"

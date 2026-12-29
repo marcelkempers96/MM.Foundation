@@ -4,7 +4,7 @@ description: "A practical guide to launching a water-focused non-profit organisa
 date: 2026-04-15
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/modern-kenya-waterrefinery.png"
+image: "/water-shop-kenya.png"
 imageAlt: "Community outreach session in Nairobi for water access education"
 tags: ["NGO", "Kenya", "how to", "non-profit", "water charity", "registration"]
 readingTime: "4 min read"

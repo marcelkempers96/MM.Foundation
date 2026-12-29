@@ -4,7 +4,7 @@ description: "Hard water contains high levels of calcium and magnesium. Soft wat
 date: 2026-07-22
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/close-up-shot-young-child-drinking-water.png"
+image: "/children-at-water-standpipe-arid.jpg"
 imageAlt: "Water testing to determine hardness levels"
 tags: ["hard water", "soft water", "calcium", "magnesium", "TDS", "water quality"]
 readingTime: "3 min read"

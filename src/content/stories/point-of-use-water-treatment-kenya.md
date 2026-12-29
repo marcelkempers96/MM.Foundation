@@ -4,7 +4,7 @@ description: "Household water treatment methods available in Kenya: chlorination
 date: 2026-03-15
 author: "MiMaji Foundation"
 category: "community"
-image: "/MiMaji-research-kilimani-water.png"
+image: "/woman-filling-jug-from-borehole-tap.png"
 imageAlt: "Water quality testing kit used for point-of-use treatment verification in Kenya"
 tags: ["water treatment", "point of use", "Kenya", "chlorination", "household", "POU"]
 readingTime: "4 min read"

@@ -4,7 +4,7 @@ description: "How to tell if your tap water is safe to drink. When to trust it, 
 date: 2026-10-30
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/child-joy-water-tap-africa.jpg"
 imageAlt: "Tap water flowing from a faucet with potential quality concerns"
 tags: ["tap water", "safe water", "water quality", "drinking water", "health", "testing"]
 readingTime: "4 min read"

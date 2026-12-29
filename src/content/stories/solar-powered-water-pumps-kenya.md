@@ -4,7 +4,7 @@ description: "Solar water pumps are expanding access in rural Kenya. But mainten
 date: 2026-08-05
 author: "MiMaji Foundation"
 category: "data"
-image: "/unsafe-tap-nairobi-water-urban-areas-apartments-homes-dirty-water.png"
+image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
 imageAlt: "A dry dam and broken water supply pipes in rural Kenya"
 tags: ["solar", "water pumps", "rural Kenya", "renewable energy", "infrastructure", "sustainability"]
 readingTime: "4 min read"

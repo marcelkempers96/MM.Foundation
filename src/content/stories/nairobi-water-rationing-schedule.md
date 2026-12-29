@@ -4,7 +4,7 @@ description: "Current NCWSC water rationing schedule for Nairobi estates. When w
 date: 2026-11-01
 author: "MiMaji Foundation"
 category: "community"
-image: "/water-testing-kit.png"
+image: "/longqueue-water-lines.png"
 imageAlt: "Long queue of people waiting at a water collection point in Kenya"
 tags: ["Nairobi", "water rationing", "NCWSC", "schedule", "water supply"]
 readingTime: "3 min read"

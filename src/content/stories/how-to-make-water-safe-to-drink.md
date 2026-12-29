@@ -4,7 +4,7 @@ description: "Seven proven methods to make water safe to drink at home or while 
 date: 2026-08-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/Kinds-of-water-delivery-in-Nairobi-including-link-to-MiMaji.png"
+image: "/blog2-nairobi-water-costs.png"
 imageAlt: "A woman filling a jerrycan from a borehole tap"
 tags: ["safe water", "water purification", "water treatment", "boiling", "filtration", "chlorination"]
 readingTime: "5 min read"

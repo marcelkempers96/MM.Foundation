@@ -4,7 +4,7 @@ description: "MajiMap data comes from estate-level field surveys, water quality 
 date: 2026-06-15
 author: "MiMaji Foundation"
 category: "data"
-image: "/hand-catching-water-from-pipe.jpg"
+image: "/M-PESA-payment.png"
 imageAlt: "MiMaji Foundation field research data on water pricing in Kilimani, Nairobi"
 tags: ["MajiMap", "data collection", "water quality", "Nairobi", "field research", "surveys"]
 readingTime: "4 min read"

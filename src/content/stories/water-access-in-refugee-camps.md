@@ -4,7 +4,7 @@ description: "Refugee camps often have the worst water access of any human settl
 date: 2026-01-28
 author: "MiMaji Foundation"
 category: "impact"
-image: "/hand-under-tap-golden-sunset.jpg"
+image: "/water-station-nairobi-2026-2027.png"
 imageAlt: "Long queues for water collection showing access challenges"
 tags: ["refugees", "water access", "humanitarian", "UNHCR", "Kakuma", "Dadaab", "Kenya"]
 readingTime: "4 min read"

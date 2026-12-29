@@ -4,7 +4,7 @@ description: "How much does it cost to drill a borehole in Kenya in 2026? A comp
 date: 2026-09-01
 author: "MiMaji Foundation"
 category: "explainer"
-image: "/woman-filling-jug-from-borehole-tap.png"
+image: "/girl-collecting-water-river.jpg"
 imageAlt: "Kenya water infrastructure including dam and pipes"
 tags: ["borehole", "Kenya", "cost", "drilling", "water infrastructure", "2026"]
 readingTime: "4 min read"

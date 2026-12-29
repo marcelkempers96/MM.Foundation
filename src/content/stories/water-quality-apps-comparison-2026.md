@@ -4,7 +4,7 @@ description: "Compare the best free water quality apps and tools available in 20
 date: 2025-12-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/modern-kenya-waterrefinery.png"
 imageAlt: "MiMaji water bottle with QR code"
 tags: ["water quality app", "comparison", "mymizu", "water tools", "2026"]
 readingTime: "4 min read"

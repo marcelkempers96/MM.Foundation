@@ -4,7 +4,7 @@ description: "Find free water bottle refill points near you. Cafes, restaurants,
 date: 2026-04-20
 author: "MiMaji Foundation"
 category: "community"
-image: "/20L-10L-bottles-tanks-nairobi-water-types.png"
+image: "/boy-splashing-face-water-pump.jpg"
 imageAlt: "Water bottles and containers"
 tags: ["water refill", "near me", "reusable bottle", "refill point", "free water", "sustainability"]
 readingTime: "3 min read"

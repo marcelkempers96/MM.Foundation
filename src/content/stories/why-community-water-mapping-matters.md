@@ -4,7 +4,7 @@ description: "Community-contributed water point data has transformed access to c
 date: 2026-12-20
 author: "MiMaji Foundation"
 category: "data"
-image: "/Dam-dry-pipes-kenya-water-system.png"
+image: "/child-joy-water-tap-africa.jpg"
 imageAlt: "Water quality testing kit used in community water mapping"
 tags: ["community mapping", "citizen data", "water access", "OpenStreetMap", "WPDx", "crowdsourced data"]
 readingTime: "5 min read"
